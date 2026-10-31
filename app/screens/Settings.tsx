@@ -19,11 +19,17 @@ import { useUser } from "../contexts/user.context";
 import { Icons } from "../config/theme";
 import { useTranslation } from "react-i18next";
 import { useExitAppOnBack } from "../utils/appBack";
+import { isClarityEnabled, useAnalyticsConsent } from "../observability";
 
 function Settings({ navigation }) {
   const { userData: user } = useUser();
   const { t } = useTranslation();
   const { theme, toggleTheme } = useAppTheme();
+  const { consent: analyticsConsent, setConsent: setAnalyticsConsent } =
+    useAnalyticsConsent();
+  const analyticsOn = analyticsConsent === "granted";
+  const toggleAnalytics = () =>
+    setAnalyticsConsent(analyticsOn ? "denied" : "granted");
   useExitAppOnBack();
 
   const profileImgUrl = user?.profileImage || "";
@@ -135,6 +141,41 @@ function Settings({ navigation }) {
             />
           </View>
         </TouchableOpacity>
+
+        {isClarityEnabled() && (
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={toggleAnalytics}
+            style={[
+              styles.card,
+              {
+                backgroundColor: theme.mode === "dark" ? Colors.black4 : Colors.progressBarEmpty,
+                borderColor: theme.mode === "dark" ? Colors.greyDark : Colors.blueLight3,
+              },
+            ]}
+          >
+            <View style={styles.listItem}>
+              <View
+                style={[
+                  styles.iconContainer,
+                  { backgroundColor: theme.mode === "dark" ? Colors.greyDark7 : theme.primary + "15" },
+                ]}
+              >
+                <Feather name="bar-chart-2" size={18} color={theme.heading} />
+              </View>
+              <Text style={[styles.title, { color: theme.heading }]}>
+                {t("analyticsConsent.settingsToggle")}
+              </Text>
+              <ToggleSwitch
+                isOn={analyticsOn}
+                onColor={Colors.primary}
+                offColor={Colors.switch}
+                size="small"
+                onToggle={toggleAnalytics}
+              />
+            </View>
+          </TouchableOpacity>
+        )}
 
         {/* General Settings List */}
         <View

@@ -222,7 +222,9 @@
     "txt11": "more",
     "txt12": "Accept Task",
     "txt13": "Category",
-    "txt14": "Avg Rating"
+    "txt14": "Avg Rating",
+    "txt16": "Location not specified",
+    "txt17": "Not specified"
   },
   "offerDetail": {
     "helpersNeeded": "Helpers Needed",
@@ -918,5 +920,13 @@
     "title": "Something went wrong",
     "message": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "analyticsConsent": {
+    "title": "Help us improve Buez",
+    "body": "With your permission, we use Microsoft Clarity to record how you use the app (screens, taps and scrolls) so we can fix problems and improve Buez. Login, payment, chat and profile screens are never recorded.",
+    "note": "You can change this anytime in Settings.",
+    "allow": "Allow",
+    "deny": "Don't allow",
+    "settingsToggle": "Share usage analytics"
   }
 }

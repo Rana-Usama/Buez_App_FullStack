@@ -32,6 +32,7 @@ import Toast from "react-native-toast-message";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import { getAvatarColors } from "../config/avatarColors";
 import FounderBadge from "../components/common/FounderBadge";
+// import { captureError } from "../observability";
 
 // ─── Category master list (always English — source of truth) ──────────────────
 const taskOptions = [
@@ -288,6 +289,12 @@ function Profile({ navigation }: any) {
   const [modalChipLabels, setModalChipLabels] = useState<
     Record<string, string>
   >({});
+
+
+
+  //  useEffect(() => {
+  //    captureError(new Error("Client Sentry test"));
+  //  }, []);
 
   const [modalTx, setModalTx] = useState({
     title: "Edit Interests",

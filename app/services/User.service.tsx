@@ -9,6 +9,7 @@ import {
   where,
   query,
   getDocs,
+  serverTimestamp,
 } from "firebase/firestore";
 // FIREBASE config
 import { FIREBASE_DB, FIREBASE_AUTH } from "../../firebaseConfig";
@@ -47,6 +48,36 @@ export const addUser = async (
     console.log("add user error", error);
     throw error;
   }
+};
+
+// Loads users/{uid}; if the Auth account exists but the profile doc is missing
+// (e.g. signup's addUser failed or the doc was removed), recreate a minimal
+// profile so an authenticated user is never routed back to OnBoarding.
+export const getOrCreateUserProfile = async (authUser: {
+  uid: string;
+  email?: string | null;
+  displayName?: string | null;
+}): Promise<any> => {
+  const userRef = doc(db, "users", authUser.uid);
+  const snap = await getDoc(userRef);
+  if (snap.exists()) return snap.data();
+
+  console.warn(
+    "[User] Profile doc missing for authenticated user, recreating:",
+    authUser.uid,
+  );
+  const profile = {
+    userName: authUser.displayName ?? authUser.email?.split("@")[0] ?? "",
+    phoneNumber: "",
+    profileImage: "",
+    email: authUser.email ?? "",
+    isSubscribed: false,
+    token: null,
+    createdAt: serverTimestamp(),
+    userId: authUser.uid,
+  };
+  await setDoc(userRef, profile);
+  return profile;
 };
 
 // Returns true only when the user's account has been explicitly deleted

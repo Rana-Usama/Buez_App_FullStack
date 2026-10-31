@@ -216,7 +216,9 @@
     "txt11": "mehr",
     "txt12": "Aufgabe annehmen",
     "txt13": "Kategorie",
-    "txt14": "Durchschnittsbewertung"
+    "txt14": "Durchschnittsbewertung",
+    "txt16": "Kein Standort angegeben",
+    "txt17": "Nicht angegeben"
   },
   "offerDetail": {
     "helpersNeeded": "Helfer benötigt",
@@ -900,5 +902,13 @@
     "title": "Etwas ist schiefgelaufen",
     "message": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
     "retry": "Erneut versuchen"
+  },
+  "analyticsConsent": {
+    "title": "Hilf uns, Buez zu verbessern",
+    "body": "Mit deiner Zustimmung nutzen wir Microsoft Clarity, um aufzuzeichnen, wie du die App verwendest (Bildschirme, Tippen und Scrollen), damit wir Fehler beheben und Buez verbessern können. Anmelde-, Zahlungs-, Chat- und Profilbildschirme werden nie aufgezeichnet.",
+    "note": "Du kannst das jederzeit in den Einstellungen ändern.",
+    "allow": "Erlauben",
+    "deny": "Nicht erlauben",
+    "settingsToggle": "Nutzungsdaten teilen"
   }
 }

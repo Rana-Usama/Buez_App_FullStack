@@ -25,7 +25,10 @@ import Screen from "../components/Screen";
 import MyAppButton from "../components/common/MyAppButton";
 import InputFieldNew from "../components/common/NewField";
 import Toast from "react-native-toast-message";
-import { updateUserToken } from "../services/User.service";
+import {
+  updateUserToken,
+  getOrCreateUserProfile,
+} from "../services/User.service";
 import { registerForPushNotificationsAsync } from "../utils/notificationService";
 import Colors from "../config/Colors";
 import { Icons } from "../config/theme";
@@ -36,8 +39,6 @@ import GoogleLoginButton from "../utils/googleLogin";
 import { useAppTheme } from "../contexts/themeContext";
 import { BlurView } from "expo-blur";
 import { decideUserRoute } from "../utils/decideLoginRoute";
-import { doc, getDoc } from "firebase/firestore";
-import { FIREBASE_DB } from "../../firebaseConfig";
 import AppleLoginButton from "../utils/appleLogin";
 import { LinearGradient } from "expo-linear-gradient";
 import DeviceInfo from "react-native-device-info";
@@ -120,14 +121,20 @@ function Login({ navigation }) {
         await saveCredentials(email, password);
       }
 
+      // Load (or self-heal) the profile BEFORE the token update — updateDoc
+      // throws on a missing doc, and a null profile routed to OnBoarding.
+      const userData = await getOrCreateUserProfile(user);
+
       const pushToken = await registerForPushNotificationsAsync();
-      if (user && pushToken) {
-        await updateUserToken(user.uid, pushToken);
+      if (pushToken) {
+        try {
+          await updateUserToken(user.uid, pushToken);
+        } catch (tokenError) {
+          // Non-fatal: a push-token failure must not block login.
+          console.warn("[Login] Push token update failed:", tokenError);
+        }
       }
 
-      const userRef = doc(FIREBASE_DB, "users", user.uid);
-      const userSnap = await getDoc(userRef);
-      const userData = userSnap.exists() ? userSnap.data() : null;
       const nextRoute = await decideUserRoute(userData);
 
       Toast.show({

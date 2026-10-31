@@ -216,7 +216,9 @@
     "txt11": "altro",
     "txt12": "Accetta attività",
     "txt13": "Categoria",
-    "txt14": "Valutazione media"
+    "txt14": "Valutazione media",
+    "txt16": "Posizione non specificata",
+    "txt17": "Non specificato"
   },
   "offerDetail": {
     "helpersNeeded": "Aiuto richiesto",
@@ -900,5 +902,13 @@
     "title": "Qualcosa è andato storto",
     "message": "Si è verificato un errore imprevisto. Riprova.",
     "retry": "Riprova"
+  },
+  "analyticsConsent": {
+    "title": "Aiutaci a migliorare Buez",
+    "body": "Con il tuo consenso, utilizziamo Microsoft Clarity per registrare come usi l'app (schermate, tocchi e scorrimenti), così possiamo correggere i problemi e migliorare Buez. Le schermate di accesso, pagamento, chat e profilo non vengono mai registrate.",
+    "note": "Puoi modificare questa scelta in qualsiasi momento nelle Impostazioni.",
+    "allow": "Consenti",
+    "deny": "Non consentire",
+    "settingsToggle": "Condividi dati di utilizzo"
   }
 }

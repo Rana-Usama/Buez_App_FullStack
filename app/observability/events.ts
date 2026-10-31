@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/react-native";
 
+import { clarityEvent } from "./clarity";
+
 export type AppEvent =
   | "signup_success"
   | "login_success"
@@ -8,6 +10,8 @@ export type AppEvent =
   | "task_posted"
   | "task_reposted"
   | "task_edited"
+  | "task_applied"
+  | "task_completed"
   | "subscription_started"
   | "subscription_upgraded"
   | "subscription_cancelled";
@@ -23,4 +27,5 @@ export const trackEvent = (name: AppEvent, data?: AppEventData): void => {
     message: name,
     data,
   });
+  clarityEvent(name);
 };

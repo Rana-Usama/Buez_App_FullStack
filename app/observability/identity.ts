@@ -3,15 +3,19 @@ import * as SecureStore from "expo-secure-store";
 import * as Sentry from "@sentry/react-native";
 
 import { FIREBASE_AUTH } from "../../firebaseConfig";
+import { clarityClearIdentity, clarityIdentify } from "./clarity";
 
 // Bumped on every explicit identify/clear so a slower async check started
 // earlier can't overwrite a newer decision.
 let identitySequence = 0;
+let identifiedUid: string | null = null;
 
 export const identifyUser = (uid?: string | null): void => {
   identitySequence += 1;
   if (!uid) return;
   Sentry.setUser({ id: uid });
+  if (uid !== identifiedUid) clarityIdentify(uid);
+  identifiedUid = uid;
 };
 
 /** Call right after a successful login/signup (Firebase is signed in by then). */
@@ -23,6 +27,10 @@ export const identifyCurrentUser = (): void => {
 export const clearUserIdentity = (): void => {
   identitySequence += 1;
   Sentry.setUser(null);
+  // Only a real logout (someone was identified) starts a new Clarity session —
+  // not every app start where nobody is logged in.
+  if (identifiedUid) clarityClearIdentity();
+  identifiedUid = null;
 };
 
 

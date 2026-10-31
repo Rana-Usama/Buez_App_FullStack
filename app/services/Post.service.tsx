@@ -28,6 +28,7 @@ import { REQUEST_STATUS } from "../utils/gloabals";
 import { removeMemberFromGroupChat } from "./GroupChat.service";
 import { WithId } from "../types/firestore.types";
 import { sendPushToUser } from "../utils/pushNotify";
+import { trackEvent } from "../observability/events";
 
 const db = FIREBASE_DB;
 const PAGE_SIZE = 10;
@@ -433,6 +434,7 @@ export const updateReqestStatus = async (taskId, status, taskData) => {
       }
     }
 
+    if (status === REQUEST_STATUS.Completed) trackEvent("task_completed");
     console.log("Task status updated successfully");
   } catch (error) {
     console.error("Error updating task status:", error);

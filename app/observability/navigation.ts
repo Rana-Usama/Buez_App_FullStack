@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/react-native";
 
 import { navigationRef } from "../router/navigationRef";
 import { toScreenKey } from "./screens";
+import { clarityScreenChanged } from "./clarity";
 
 let currentScreen: string | undefined;
 
@@ -25,6 +26,7 @@ const trackCurrentRoute = (): void => {
     data: { from: previous ?? null, to: next },
   });
   Sentry.setTag("screen", next);
+  clarityScreenChanged(next);
 };
 
 export const onNavigationReady = (): void => trackCurrentRoute();

@@ -3,7 +3,7 @@
 > How crash & error reporting is set up in the Buez app, how to read the Sentry
 > dashboard, and how to find and fix problems. Written in plain language.
 >
-> Dashboard: **https://sana-asghar.sentry.io** → project **buez-app**
+> Dashboard: **https://buez-solution-jeyaraja.sentry.io** → project **buez**
 > Last updated: October 2026 · SDK: `@sentry/react-native` 8.30.0
 
 ---
@@ -192,7 +192,7 @@ Debug / dev builds skip the upload.
 - iOS: `com.adamburg.Buez@2.0+3` (version 2.0, build 3)
 - Android: `com.adamburg.buez@2.0+7` (version 2.0, versionCode 7)
 
-**Check it worked:** Sentry → **Settings → buez-app → Source Maps** (one upload
+**Check it worked:** Sentry → **Settings → buez → Source Maps** (one upload
 per platform per release) and **Debug Files** (iOS dSYMs).
 
 > ⚠️ If the upload fails (no internet, invalid token), **the release build
@@ -207,7 +207,7 @@ In `.env` (not committed):
 
 | Variable | Meaning |
 |---|---|
-| `EXPO_PUBLIC_SENTRY_DSN` | Where errors are sent. Copy **only** from Sentry → Settings → buez-app → **Client Keys (DSN)** |
+| `EXPO_PUBLIC_SENTRY_DSN` | Where errors are sent. Copy **only** from Sentry → Settings → buez → **Client Keys (DSN)** |
 | `EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV` | `true` = dev builds also report (environment `development`). **Set `false` before store releases.** Store builds always report regardless |
 
 After changing `.env`: `npx expo start --clear`.
@@ -217,8 +217,8 @@ never commit**):
 
 ```
 defaults.url=https://sentry.io
-defaults.org=sana-asghar
-defaults.project=buez-app
+defaults.org=buez-solution-jeyaraja
+defaults.project=buez
 auth.token=<organization auth token>
 ```
 
@@ -231,9 +231,9 @@ auth.token=<organization auth token>
 | Page | What it shows |
 |---|---|
 | **Issues** | All errors, grouped. 100 users hitting the same bug = 1 issue with 100 events |
-| **Projects → buez-app** / **Releases** | Each app version and its **crash-free sessions %** (stability) |
-| **Settings → buez-app → Source Maps** | Uploaded source maps per release |
-| **Settings → buez-app → Debug Files** | iOS dSYMs |
+| **Projects → buez** / **Releases** | Each app version and its **crash-free sessions %** (stability) |
+| **Settings → buez → Source Maps** | Uploaded source maps per release |
+| **Settings → buez → Debug Files** | iOS dSYMs |
 | **Alerts** | Email notifications |
 
 ### 6.2 Filters on the Issues page
@@ -389,6 +389,6 @@ Before each App Store / Play Store release:
 2. Add Sentry values to `.env` (DSN from Client Keys, `ENABLE_IN_DEV` as needed)
 3. Create `ios/sentry.properties` and `android/sentry.properties` with the
    content shown in [section 5](#5-settings-you-control). Get an auth token from
-   **https://sana-asghar.sentry.io/settings/auth-tokens/** (Organization Token)
+   **https://buez-solution-jeyaraja.sentry.io/settings/auth-tokens/** (Organization Token)
 4. Verify: `cd ios && SENTRY_PROPERTIES=sentry.properties npx sentry-cli info`
-   → should show org `sana-asghar`, project `buez-app`
+   → should show org `buez-solution-jeyaraja`, project `buez`

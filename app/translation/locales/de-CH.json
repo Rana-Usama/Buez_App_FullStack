@@ -216,7 +216,9 @@
     "txt11": "meh",
     "txt12": "Ufgabe akzeptiere",
     "txt13": "Kategorie",
-    "txt14": "Durchschnittsbewertig"
+    "txt14": "Durchschnittsbewertig",
+    "txt16": "Kein Standort angegeben",
+    "txt17": "Nicht angegeben"
   },
   "offerDetail": {
     "helpersNeeded": "Hilfe bruucht",
@@ -900,5 +902,13 @@
     "title": "Öppis isch schief gloffe",
     "message": "En unerwartete Fehler isch passiert. Bitte versuechs nomol.",
     "retry": "Nomol versueche"
+  },
+  "analyticsConsent": {
+    "title": "Hilf eus, Buez z'verbessere",
+    "body": "Mit dinere Zuestimmig bruuched mir Microsoft Clarity, zum ufzeichne, wie du d'App bruuchsch (Bildschirm, Tippe und Scrolle), damit mir Fehler chönd behebe und Buez besser mache. Aamelde-, Zahligs-, Chat- und Profilbildschirm werded nie ufzeichnet.",
+    "note": "Du chasch das jederzit i de Istellige ändere.",
+    "allow": "Erlaube",
+    "deny": "Nöd erlaube",
+    "settingsToggle": "Nutzigsdate teile"
   }
 }

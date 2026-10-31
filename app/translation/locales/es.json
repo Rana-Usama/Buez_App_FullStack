@@ -216,7 +216,9 @@
     "txt11": "más",
     "txt12": "Aceptar tarea",
     "txt13": "Categoría",
-    "txt14": "Calificación promedio"
+    "txt14": "Calificación promedio",
+    "txt16": "Ubicación no especificada",
+    "txt17": "No especificado"
   },
   "offerDetail": {
     "helpersNeeded": "Ayudantes necesarios",
@@ -900,5 +902,13 @@
     "title": "Algo salió mal",
     "message": "Se produjo un error inesperado. Por favor, inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "analyticsConsent": {
+    "title": "Ayúdanos a mejorar Buez",
+    "body": "Con tu permiso, usamos Microsoft Clarity para registrar cómo usas la app (pantallas, toques y desplazamientos) y así corregir errores y mejorar Buez. Las pantallas de inicio de sesión, pago, chat y perfil nunca se graban.",
+    "note": "Puedes cambiarlo en cualquier momento en Configuración.",
+    "allow": "Permitir",
+    "deny": "No permitir",
+    "settingsToggle": "Compartir datos de uso"
   }
 }

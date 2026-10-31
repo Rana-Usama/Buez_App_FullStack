@@ -26,6 +26,14 @@ export default function InfoGrid({
 
   const isMonetary = postRequest?.compensationType === "Monitarely";
 
+  // Prefer the saved address name; fall back to city/country before the
+  // generic "not specified" label (older tasks or failed geocoding).
+  const address = postRequest?.address;
+  const locationLabel =
+    address?.name?.trim() ||
+    [address?.city, address?.country].filter(Boolean).join(", ") ||
+    t("details.txt16");
+
   return (
     <View style={styles.grid}>
       {/* Location */}
@@ -43,7 +51,7 @@ export default function InfoGrid({
           {t("details.txt4")}
         </Text>
         <Text style={[styles.value, { color: theme.heading }]} numberOfLines={2}>
-          {postRequest?.address?.name || t("details.txt16")}
+          {locationLabel}
         </Text>
       </View>
 

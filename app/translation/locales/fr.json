@@ -216,7 +216,9 @@
     "txt11": "plus",
     "txt12": "Accepter la tâche",
     "txt13": "Catégorie",
-    "txt14": "Note moyenne"
+    "txt14": "Note moyenne",
+    "txt16": "Lieu non précisé",
+    "txt17": "Non précisé"
   },
   "offerDetail": {
     "helpersNeeded": "Aides nécessaires",
@@ -900,5 +902,13 @@
     "title": "Quelque chose s'est mal passé",
     "message": "Une erreur inattendue s'est produite. Veuillez réessayer.",
     "retry": "Réessayer"
+  },
+  "analyticsConsent": {
+    "title": "Aidez-nous à améliorer Buez",
+    "body": "Avec votre accord, nous utilisons Microsoft Clarity pour enregistrer la façon dont vous utilisez l'application (écrans, appuis et défilements) afin de corriger les problèmes et d'améliorer Buez. Les écrans de connexion, de paiement, de chat et de profil ne sont jamais enregistrés.",
+    "note": "Vous pouvez modifier ce choix à tout moment dans les Paramètres.",
+    "allow": "Autoriser",
+    "deny": "Ne pas autoriser",
+    "settingsToggle": "Partager les données d'utilisation"
   }
 }

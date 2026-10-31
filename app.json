@@ -130,8 +130,8 @@
         "@sentry/react-native/expo",
         {
           "url": "https://sentry.io/",
-          "organization": "sana-asghar",
-          "project": "buez-app"
+          "organization": "buez-solution-jeyaraja",
+          "project": "buez"
         }
       ]
     ],

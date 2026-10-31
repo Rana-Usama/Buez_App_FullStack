@@ -70,6 +70,7 @@ const { width } = Dimensions.get("window");
 import { StyleProp, ViewStyle, TextStyle } from "react-native";
 import { ShareButton } from "../job-sharing/ShareButton";
 import { deepLinkState } from "../job-sharing/deepLinkState";
+import { trackEvent } from "../observability/events";
 
 interface CustomAppButtonProps {
   title: string;
@@ -939,6 +940,7 @@ function OfferDetail({ navigation, route }) {
       await sendApplicationNotification();
       setAppliedWorkers(updatedAppliedWorkers);
       setHasApplied(true);
+      trackEvent("task_applied");
 
       Toast.show({
         type: "success",

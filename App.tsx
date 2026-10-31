@@ -37,16 +37,15 @@ import { navigate } from "./app/router/navigationRef";
 import { initLiveRates } from "./app/utils/currencyChange";
 import { applyGlobalFontScaling } from "./app/utils/fontScaling";
 import { markFirstScreenReady } from "./app/utils/launchMetrics";
-import { AppErrorBoundary, useObservabilityIdentity } from "./app/observability";
+import {
+  AnalyticsConsentModal,
+  AppErrorBoundary,
+  useObservabilityIdentity,
+} from "./app/observability";
 
 LogBox.ignoreAllLogs();
-
-// Cap OS-level text scaling app-wide so large accessibility font/display
-// settings don't break layouts. Runs once at module load, before first render.
 applyGlobalFontScaling();
 
-// Global safety net: log uncaught JS errors instead of letting them stall the
-// JS thread, while preserving React Native's default handling.
 const _ErrorUtils: any =
   typeof (global as any).ErrorUtils !== "undefined"
     ? (global as any).ErrorUtils
@@ -209,6 +208,7 @@ export default function App() {
                       visible={showModal}
                       onDone={handleDone}
                     />
+                    <AnalyticsConsentModal blocked={showModal} />
                   </Provider>
                   <Toast config={toastConfig} />
                 </ExpoStripeProvider>
