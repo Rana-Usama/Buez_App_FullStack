@@ -16,6 +16,11 @@ import Colors from "../config/Colors";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import CustomNav from "../components/common/CustomNav";
+import ChristmasFaqCard from "../components/christmas/ChristmasFaqCard";
+import {
+  isChristmasCampaignActive,
+  isChristmasYearlyDealActive,
+} from "../config/christmas";
 
 function FAQ() {
   const { t } = useTranslation();
@@ -160,6 +165,10 @@ function FAQ() {
   ]);
 
   const [expandedItems, setExpandedItems] = useState({});
+  // Christmas offer questions sit on top while the campaign and the $59 deal run.
+  const [showChristmasOffer] = useState(
+    () => isChristmasCampaignActive() && isChristmasYearlyDealActive(),
+  );
 
   const toggleFAQ = (sectionIndex : number, questionIndex : number) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -242,6 +251,7 @@ function FAQ() {
 
         {/* FAQ Sections */}
         <View style={styles.faqContainer}>
+          {showChristmasOffer && <ChristmasFaqCard />}
           {faqSections.map((section, sectionIndex) => (
             <View key={sectionIndex} style={styles.section}>
               {/* Section Header */}

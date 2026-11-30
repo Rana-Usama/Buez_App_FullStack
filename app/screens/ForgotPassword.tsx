@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   View,
   Text,
@@ -22,6 +22,8 @@ import { Formik } from "formik";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import CustomNav from "../components/common/CustomNav";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasAuthHeader from "../components/christmas/ChristmasAuthHeader";
 
 const { width } = Dimensions.get("window");
 
@@ -335,6 +337,7 @@ function ForgotPassword(props: any) {
   const { t } = useTranslation();
   const { theme } = useAppTheme();
   const isDark = theme.mode === "dark";
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
 
   const validationSchema = yup.object({
     email: yup
@@ -376,12 +379,20 @@ function ForgotPassword(props: any) {
   return (
     <View style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar
-        barStyle={isDark ? "light-content" : "dark-content"}
+        barStyle={isChristmas || isDark ? "light-content" : "dark-content"}
         backgroundColor="transparent"
         translucent
       />
 
-      <CustomNav showBack title={`${t("forgetPassword.txt1")}`} />
+      {isChristmas ? (
+        <ChristmasAuthHeader
+          showLogo={false}
+          navTitle={`${t("forgetPassword.txt1")}`}
+          onBack={() => props.navigation.goBack()}
+        />
+      ) : (
+        <CustomNav showBack title={`${t("forgetPassword.txt1")}`} />
+      )}
 
       <ScrollView contentContainerStyle={styles.content} >
         {/* Lock icon */}

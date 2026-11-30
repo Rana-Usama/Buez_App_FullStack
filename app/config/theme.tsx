@@ -65,4 +65,5 @@ export const Icons: { [key: string]: ImageRequireSource } = {
   upgrade: require("../../assets/Images/upgrade.png"),
   groupChat: require("../../assets/Images/group-chat.png"),
   founderBadge: require("../../assets/Images/founder-badge.png"),
+  christmasFounder: require("../../assets/Images/christmas-founder.png"),
 };

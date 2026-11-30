@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Settings – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 24px 20px 12px; text-align: center"><span style="font-size: 20px; font-weight: 600">Settings</span></div>
+
+  <div style="flex: 1; padding: 6px 20px; display: flex; flex-direction: column; gap: 14px">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; color: #64748B; letter-spacing: 0.04em">{{g.h}}</span>
+        <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; overflow: hidden">
+          <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+            <a href="{{r.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #F1F5F9; text-decoration: none; color: #1F2433; font-size: 14px">
+              <span>{{r.t}}</span>
+              <span style="display: flex; align-items: center; gap: 8px">
+                <sc-if value="{{r.pill}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #fff; background: #C8283C; padding: 3px 8px; border-radius: 999px">Christmas deal</span></sc-if>
+                <sc-if value="{{r.toggle}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 26px; border-radius: 13px; background: #E0E0E3; display: flex; align-items: center; padding: 3px; box-sizing: border-box"><span style="width: 20px; height: 20px; border-radius: 10px; background: #fff"></span></span></sc-if>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <span style="font-size: 11px; color: #94A3B8; text-align: center">Only the Upgrade Plan pill is new; it shows for monthly users during the campaign</span>
+  </div>
+
+  <nav aria-label="Main" style="flex-shrink: 0; height: 78px; background: #fff; border-top: 1px solid #E6EAF2; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; font-size: 10px">
+    <a href="MyRequests.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">My Req</a>
+    <a href="PostDashboard.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Post Req</a>
+    <a href="Main.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Home</a>
+    <a href="Messages.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Messages</a>
+    <a href="#" aria-current="page" style="color: #253275; font-weight: 600; text-decoration: none; min-width: 44px; text-align: center">Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const r = (t, href, pill, toggle) => ({ t, href: href || '#', pill: !!pill, toggle: !!toggle });
+    return { groups: [
+      { h: 'SUBSCRIPTION', rows: [r('Upgrade Plan', 'UpgradePlan.dc.html', true), r('Cancel Subscription', 'MySubscription.dc.html')] },
+      { h: 'PREFERENCES', rows: [r('Change Language'), r('Dark Theme', '#', false, true), r('Change Password')] },
+      { h: 'HELP & SECURITY', rows: [r("FAQ's", 'FAQ.dc.html'), r('Terms & Conditions'), r('Privacy Policy')] }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

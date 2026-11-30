@@ -44,14 +44,21 @@ import { LinearGradient } from "expo-linear-gradient";
 import DeviceInfo from "react-native-device-info";
 import { identifyCurrentUser } from "../observability/identity";
 import { trackEvent } from "../observability/events";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasAuthHeader, {
+  ChristmasAuthGreeting,
+} from "../components/christmas/ChristmasAuthHeader";
 
-function Login({ navigation }) {
+function Login({ navigation } : { navigation: any }) {
   const [indicator, showIndicator] = useState(false);
   const [remember, setRemember] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const { t } = useTranslation();
   const { theme } = useAppTheme();
   const scrollViewRef = useRef();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+  // Christmas band runs under the status bar, so skip Screen's top safe area.
+  const ScreenContainer: React.ComponentType<any> = isChristmas ? View : Screen;
 
   const validationSchema = yup.object({
     email: yup
@@ -72,7 +79,7 @@ function Login({ navigation }) {
     fetchId();
   }, []);
 
-  const signInWithEmail = async (email, password) => {
+  const signInWithEmail = async (email: string, password: string) => {
     try {
       const userCredential = await signInWithEmailAndPassword(
         FIREBASE_AUTH,
@@ -100,7 +107,7 @@ function Login({ navigation }) {
     }
   };
 
-  const handleLogin = async (values) => {
+  const handleLogin = async (values : { email: string; password: string }) => {
     console.log();
     showIndicator(true);
     try {
@@ -164,35 +171,36 @@ function Login({ navigation }) {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, backgroundColor: theme.white }}
-      // Android is deliberately left with NO behavior. The manifest sets
-      // android:windowSoftInputMode="adjustPan", so the OS already pans the
-      // window to keep the focused field visible. Stacking behavior="height"
-      // on top of that made KeyboardAvoidingView also shrink itself by the
-      // keyboard height, and on hide it doesn't reliably restore — which is
-      // exactly the blank strip left at the bottom after dismissing the
-      // keyboard. iOS has no adjustPan equivalent, so it keeps "padding".
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <TouchableWithoutFeedback onPress={dismissKeyboard} accessible={false}>
-        <Screen style={[styles.screen, { backgroundColor: theme.white }]}>
-          <LinearGradient
-            colors={[
-              Colors.blue7,
-              Colors.teal,
-              Colors.teal6,
-              Colors.green4,
-              Colors.blue8,
-              Colors.purpleLight,
-            ]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
-            style={styles.meshGradientTopLeft}
-          />
+        <ScreenContainer
+          style={[styles.screen, { backgroundColor: theme.white }]}
+        >
+          {!isChristmas && (
+            <LinearGradient
+              colors={[
+                Colors.blue7,
+                Colors.teal,
+                Colors.teal6,
+                Colors.green4,
+                Colors.blue8,
+                Colors.purpleLight,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+              style={styles.meshGradientTopLeft}
+            />
+          )}
 
           <StatusBar
-            barStyle={theme.mode === "dark" ? "light-content" : "dark-content"}
-            backgroundColor={theme.white}
+            barStyle={
+              isChristmas || theme.mode === "dark"
+                ? "light-content"
+                : "dark-content"
+            }
+            backgroundColor={isChristmas ? "transparent" : theme.white}
             translucent={true}
           />
 
@@ -202,14 +210,27 @@ function Login({ navigation }) {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Image
-              style={theme.mode === "dark" ? styles.darkImg : styles.logo}
-              source={theme.mode === "dark" ? Icons.dark_logo : Icons.logo}
-            />
-            <Image style={styles.crown} source={Icons.crown} />
-            <Text style={[styles.welcomeText, { color: theme.heading }]}>
-              {t("login.txt1")}
-            </Text>
+            {isChristmas ? (
+              <>
+                <ChristmasAuthHeader />
+                <ChristmasAuthGreeting
+                  title={t("login.txt1")}
+                  greeting={t("login.xmas.greeting")}
+                  isDark={theme.mode === "dark"}
+                />
+              </>
+            ) : (
+              <>
+                <Image
+                  style={theme.mode === "dark" ? styles.darkImg : styles.logo}
+                  source={theme.mode === "dark" ? Icons.dark_logo : Icons.logo}
+                />
+                <Image style={styles.crown} source={Icons.crown} />
+                <Text style={[styles.welcomeText, { color: theme.heading }]}>
+                  {t("login.txt1")}
+                </Text>
+              </>
+            )}
 
             <Formik
               initialValues={{ email: "", password: "" }}
@@ -352,7 +373,15 @@ function Login({ navigation }) {
                 {t("login.txt5")}
               </Text>
               <TouchableOpacity onPress={() => navigation.navigate("Signup")}>
-                <Text style={[styles.signupLink, { color: theme.mode === "dark" ? Colors.white : theme.primary }]}>
+                <Text
+                  style={[
+                    styles.signupLink,
+                    {
+                      color:
+                        theme.mode === "dark" ? Colors.white : theme.primary,
+                    },
+                  ]}
+                >
                   {t("buttons.signup")}
                 </Text>
               </TouchableOpacity>
@@ -419,7 +448,7 @@ function Login({ navigation }) {
               </BlurView>
             </TouchableWithoutFeedback>
           </Modal>
-        </Screen>
+        </ScreenContainer>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );

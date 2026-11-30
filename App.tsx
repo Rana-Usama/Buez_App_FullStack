@@ -21,11 +21,12 @@ import Toast from "react-native-toast-message";
 import { toastConfig } from "./app/utils/ToastConfig";
 import StackNavigator from "./app/router/StackNavigator";
 import "./app/translation/i18n"; // side effect only: triggers i18next init at module load
-import { ThemeProvider, useAppTheme } from "./app/contexts/themeContext";
+import { ThemeProvider } from "./app/contexts/themeContext";
 import "react-native-get-random-values";
 import { Provider } from "react-redux";
 import store from "./app/redux/store";
 import * as SplashScreen from "expo-splash-screen";
+import { ChristmasColors } from "./app/config/christmas";
 import { UnreadMessagesProvider } from "./app/contexts/unread-messages.context";
 import messaging from "@react-native-firebase/messaging";
 import LanguageOnboardingModal, {
@@ -91,7 +92,6 @@ async function getFCMToken() {
 }
 
 function MainApp() {
-  const { theme } = useAppTheme();
   const [appReady, setAppReady] = useState(false);
   const { userData, authUser, loading: userLoading } = useUser();
   useObservabilityIdentity(authUser?.uid);
@@ -103,10 +103,12 @@ function MainApp() {
     },
   });
 
-  const splashImage =
-    theme.mode === "dark"
-      ? require("./assets/Splash-dark.png")
-      : require("./assets/splash.png");
+  // Mirrors the native launch screen (iOS SplashScreenLogo / Android
+  // splashscreen_*) so the native → JS hand-off has no flash. Native assets
+  // can't be date-gated, so this stays in lockstep with them: Christmas
+  // release = night scene; revert both together in the January release.
+  const splashImage = require("./assets/splash-christmas.png");
+  const splashBackground = ChristmasColors.night;
 
   useEffect(() => {
     async function prepare() {
@@ -144,7 +146,7 @@ function MainApp() {
 
   if (!appReady) {
     return (
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, backgroundColor: splashBackground }}>
         <Image
           source={splashImage}
           style={{ width: "100%", height: "100%" }}

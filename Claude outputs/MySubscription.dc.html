@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez My Subscription – Christmas Yearly</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 20px 20px 12px; display: flex; align-items: center; gap: 12px">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid #E6EAF2; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span style="font-size: 18px; font-weight: 600">My Subscription</span>
+  </div>
+
+  <div style="flex: 1; padding: 6px 20px; display: flex; flex-direction: column; gap: 14px">
+    <!-- Plan card: Christmas Yearly subscriber (no decoration beyond the label) -->
+    <div style="background: #253275; color: #fff; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #C9CFEE">YEARLY PLAN</span>
+        <span style="font-size: 10px; font-weight: 600; background: #E8B84A; color: #141A3D; padding: 3px 8px; border-radius: 999px">Christmas Yearly</span>
+      </div>
+      <span style="font-size: 26px; font-weight: 700">59<span style="font-size: 13px; font-weight: 400; color: #C9CFEE"> first year</span></span>
+      <span style="font-size: 13px; color: #E9ECF8">Renews on [date] at 79/year</span>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #64748B">Current price</span><span style="font-weight: 600">59 / first year</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #64748B">From year 2</span><span style="font-weight: 600">79 / year</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #64748B">Next renewal</span><span style="font-weight: 600">[date]</span></div>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 14px; font-weight: 600">Cancellation Details</span>
+      <span style="font-size: 12px; line-height: 1.55; color: #475569">If you cancel your yearly subscription now, it will remain active until the end of your current billing cycle.</span>
+    </div>
+
+    <span style="font-size: 11px; color: #94A3B8; text-align: center">Cancel flow stays undecorated and has no blocking offers</span>
+    <div style="flex: 1"></div>
+    <button style="margin-bottom: 28px; height: 52px; border-radius: 16px; border: 1px solid #FF4D4F; background: #fff; color: #FF4D4F; font-family: inherit; font-size: 15px; font-weight: 600">Cancel Subscription</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -47,6 +47,10 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import FounderBadgeById from "../components/common/FounderBadgeById";
 import { getAvatarColors } from "../config/avatarColors";
+import LottieView from "lottie-react-native";
+import { isChristmasCampaignActive } from "../config/christmas";
+
+const SANTA_ANIMATION = require("../../assets/lottie/santa-animation.json");
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PAGE_SIZE = 10;
@@ -543,21 +547,33 @@ function Messages({ navigation }: any) {
 
   const keyExtractor = useCallback((item: any) => item.id, []);
 
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+
   const EmptyState = useCallback(
     () => (
       <View style={styles.emptyContainer}>
-        <View
-          style={[
-            styles.emptyIconContainer,
-            { backgroundColor: theme.primary + "20" },
-          ]}
-        >
-          <Ionicons
-            name="chatbubble-ellipses-outline"
-            size={RFPercentage(5)}
-            color={theme.primary}
+        {isChristmas ? (
+          <LottieView
+            source={SANTA_ANIMATION}
+            autoPlay
+            loop
+            resizeMode="contain"
+            style={styles.emptyChristmasAnimation}
           />
-        </View>
+        ) : (
+          <View
+            style={[
+              styles.emptyIconContainer,
+              { backgroundColor: theme.primary + "20" },
+            ]}
+          >
+            <Ionicons
+              name="chatbubble-ellipses-outline"
+              size={RFPercentage(5)}
+              color={theme.primary}
+            />
+          </View>
+        )}
         <Text style={[styles.emptyTitle, { color: theme.darkGrey }]}>
           {activeFilter === t("messages.txt3")
             ? t("messages.txt4")
@@ -568,7 +584,7 @@ function Messages({ navigation }: any) {
         </Text>
       </View>
     ),
-    [activeFilter, theme, t],
+    [activeFilter, theme, t, isChristmas],
   );
 
   return (
@@ -745,6 +761,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: RFPercentage(10),
+  },
+  emptyChristmasAnimation: {
+    width: RFPercentage(22),
+    height: RFPercentage(22),
+    marginBottom: RFPercentage(1),
   },
   emptyIconContainer: {
     padding: RFPercentage(2.5),

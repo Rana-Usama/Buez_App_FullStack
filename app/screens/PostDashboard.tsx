@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -22,6 +22,10 @@ import MyAppButton from "../components/common/MyAppButton";
 import TaskDonutChart from "../components/common/TaskDonutChart";
 import { useAppTheme } from "../contexts/themeContext";
 import { getMyRequestCounts } from "../services/Post.service";
+import LottieView from "lottie-react-native";
+import { isChristmasCampaignActive } from "../config/christmas";
+
+const SANTA_ANIMATION = require("../../assets/lottie/santa-animation.json");
 
 type Counts = {
   total: number;
@@ -32,6 +36,7 @@ type Counts = {
 
 export default function PostDashboard({ navigation }) {
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const { theme } = useAppTheme();
   const isDark = theme.mode === "dark";
 
@@ -169,18 +174,28 @@ export default function PostDashboard({ navigation }) {
             />
           }
         >
-          <View
-            style={[
-              styles.emptyIllustrationWrap,
-              { backgroundColor: isDark ? theme.lightWhite : Colors.white12 },
-            ]}
-          >
-            <Image
-              source={Icons.empty}
-              style={styles.emptyIllustration}
+          {isChristmas ? (
+            <LottieView
+              source={SANTA_ANIMATION}
+              autoPlay
+              loop
               resizeMode="contain"
+              style={styles.emptyIllustrationWrap}
             />
-          </View>
+          ) : (
+            <View
+              style={[
+                styles.emptyIllustrationWrap,
+                { backgroundColor: isDark ? theme.lightWhite : Colors.white12 },
+              ]}
+            >
+              <Image
+                source={Icons.empty}
+                style={styles.emptyIllustration}
+                resizeMode="contain"
+              />
+            </View>
+          )}
           <Text style={[styles.emptyTitle, { color: theme.heading }]}>
             {t("postDashboard.emptyTitle")}
           </Text>

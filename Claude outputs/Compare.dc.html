@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez landing page – before vs after</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1560px; height: 2300px; box-sizing: border-box; background: #F4F5F9; font-family: Poppins, system-ui, sans-serif; color: #1F2433; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 30px; font-weight: 700; color: #253275">Same page, dressed for Christmas</span>
+    <span style="font-size: 15px; color: #475569">Every existing section stays in place and in order. One new section is added, and the hero and pricing carry the campaign. Everything reverts on 21 January.</span>
+  </div>
+  <div style="display: flex; gap: 32px; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 600; color: #64748B">BEFORE</span>
+      <img src="/_blob/e93d51e547bce2114ee8b2c7cfb5a1fb" alt="Existing landing page" style="display: block; width: 380px; height: 2057px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.12)">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 600; color: #C8283C">AFTER · CHRISTMAS</span>
+      <div style="width: 380px; height: 2085px; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); background: #04071A">
+        <div style="width: 1440px; height: 7900px; transform: scale(0.26389); transform-origin: top left">
+          <dc-import name="Main" hint-size="1440px,7900px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 600; color: #64748B">WHAT CHANGES, TOP TO BOTTOM</span>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+        <div style="background: #FFFFFF; border: 1px solid #E6EAF2; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-size: 12px; font-weight: 700; color: #94A3B8; width: 22px">{{r.n}}</span>
+            <span style="font-size: 15px; font-weight: 600; flex: 1">{{r.s}}</span>
+            <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; background: {{r.bg}}; color: {{r.fg}}">{{r.tag}}</span>
+          </div>
+          <span style="font-size: 13px; line-height: 1.55; color: #475569; padding-left: 32px">{{r.d}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1560,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tag = { NEW: ['NEW', '#C8283C1A', '#C8283C'], UPD: ['UPDATED', '#E8B84A33', '#8A6200'], KEEP: ['KEPT · NEW SCREENS', '#2532751A', '#253275'] };
+    const r = (n, s, t, d) => ({ n, s, tag: tag[t][0], bg: tag[t][1], fg: tag[t][2], d });
+    return { rows: [
+      r('0', 'Campaign bar', 'NEW', 'Red strip above the nav with the dates and the Christmas Yearly price. The quickest way to switch the campaign on and off.'),
+      r('1', 'Navigation', 'UPD', 'Same pill nav and links. Gold star on the logo, a small "Xmas deal" tag on Pricing, gift icon on Download App.'),
+      r('2', 'Hero', 'UPD', 'Same two-column layout. Headline becomes "Help is the best gift this Christmas"; the founder counter card becomes the offer card; the founder medal becomes a Christmas 2026 badge. Snow, string lights and a warm glow added. Founder offer kept as a chip while spots last.'),
+      r('3', 'What is BUEZ?', 'KEEP', 'Copy unchanged. Phones show the Christmas onboarding; one gold line invites holiday tasks.'),
+      r('4', 'How BUEZ Works', 'KEEP', 'Same carousel and 5-step stepper. Step 1 copy mentions trees and lights; screens are the Christmas versions; active step uses a gold star.'),
+      r('5', 'Christmas help, close to home', 'NEW', 'Five holiday task cards (tree transport, decorating, gift wrapping, party cleanup, snow clearing) with a "Post a holiday task" CTA. Mirrors the app’s Holiday help ideas.'),
+      r('6', 'All-in-One Service Solution', 'UPD', 'Same tab list and phone. A "Christmas Yearly deal" tab is pinned first; the phone shows the Christmas subscription screen.'),
+      r('7', 'Why Choose BUEZ?', 'KEEP', 'Same orbit with 8 cards. The inner ring becomes a string of gold lights; centre phone shows Top Buezers this Christmas.'),
+      r('8', 'Pricing', 'UPD', 'Three cards kept. Centre "most popular" slot becomes Christmas Yearly (CHF 59 first year, was CHF 79) with a red ribbon and gold border. Intro and standard monthly merge into one card.'),
+      r('9', 'Explore the App Interface', 'KEEP', 'Same fanned carousel, now with Christmas screens and the dark-mode Home in the centre.'),
+      r('10', 'Manage Chores Smarter', 'UPD', 'Becomes "Get your home Christmas-ready": same phone + copy + store buttons, set on a navy card with snow.'),
+      r('11', 'FAQ + Footer', 'UPD', 'New first FAQ "What is the Christmas Yearly offer?". Footer gets a snow edge, a Christmas line and "holiday deals" newsletter copy.')
+    ] };
+  }
+}
+</script>
+</body>
+</html>

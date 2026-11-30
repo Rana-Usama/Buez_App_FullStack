@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez My Requests – empty state</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 24px 20px 12px; text-align: center"><span style="font-size: 20px; font-weight: 600">My Requests</span></div>
+  <div role="tablist" style="margin: 0 20px; background: #E9ECF4; border-radius: 14px; padding: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+    <button role="tab" aria-selected="true" style="height: 40px; border: 0; border-radius: 10px; background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: #253275">Active</button>
+    <button role="tab" aria-selected="false" style="height: 40px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 13px; color: #64748B">Completed</button>
+    <button role="tab" aria-selected="false" style="height: 40px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 13px; color: #64748B">Cancelled</button>
+  </div>
+
+  <div style="flex: 1; padding: 0 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px">
+    <svg width="200" height="170" viewBox="0 0 200 170" aria-hidden="true">
+      <ellipse cx="100" cy="150" rx="84" ry="12" fill="#E6EAF2"/>
+      <circle cx="100" cy="94" r="44" fill="#fff" stroke="#C9D3EE" stroke-width="3"/>
+      <circle cx="100" cy="46" r="28" fill="#fff" stroke="#C9D3EE" stroke-width="3"/>
+      <circle cx="92" cy="42" r="3" fill="#253275"/><circle cx="108" cy="42" r="3" fill="#253275"/>
+      <path d="M100 48 L114 52 L100 54Z" fill="#E8833A"/>
+      <path d="M70 24 Q100 4 130 24 L126 30 Q100 16 74 30Z" fill="#C8283C"/>
+      <circle cx="132" cy="20" r="6" fill="#F6F8FC" stroke="#C9D3EE"/>
+      <rect x="72" y="70" width="56" height="8" rx="4" fill="#1F6B4F"/>
+      <circle cx="100" cy="92" r="3" fill="#253275"/><circle cx="100" cy="108" r="3" fill="#253275"/>
+    </svg>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #253275">No active requests</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #475569">Need a hand before the holidays? Your requests will show up here.</p>
+    <a href="PostRequest.dc.html" style="margin-top: 4px; background: #253275; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 24px; border-radius: 14px">Post a Request</a>
+    <span style="font-size: 11px; color: #94A3B8">Same snowman scene reused for Accepted and Completed empty states</span>
+  </div>
+
+  <nav aria-label="Main" style="flex-shrink: 0; height: 78px; background: #fff; border-top: 1px solid #E6EAF2; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; font-size: 10px">
+    <a href="#" aria-current="page" style="color: #253275; font-weight: 600; text-decoration: none; min-width: 44px; text-align: center">My Req</a>
+    <a href="PostDashboard.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Post Req</a>
+    <a href="Main.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Home</a>
+    <a href="Messages.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Messages</a>
+    <a href="Settings.dc.html" style="color: #64748B; text-decoration: none; min-width: 44px; text-align: center">Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

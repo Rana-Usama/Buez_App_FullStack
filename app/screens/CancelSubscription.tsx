@@ -30,9 +30,19 @@ import {
   resolveMonthlyPricing,
 } from "../config/subscriptionPricing";
 import { trackEvent } from "../observability/events";
+import ChristmasYearlySubscription from "../components/christmas/ChristmasYearlySubscription";
+import { isChristmasYearlyPlan } from "../config/christmas";
+import {
+  DUMMY_CHRISTMAS_YEARLY_SUBSCRIBER,
+  USE_SUBSCRIPTION_DUMMY_DATA,
+} from "../dev/subscriptionDummyData";
 
 function CancelSubscription({ navigation }: any) {
-  const { userData } = useUser();
+  const { userData: realUserData } = useUser();
+  // TEMP dummy data for UI testing (dev only) — see dev/subscriptionDummyData.
+  const userData = USE_SUBSCRIPTION_DUMMY_DATA
+    ? { ...realUserData, ...DUMMY_CHRISTMAS_YEARLY_SUBSCRIBER }
+    : realUserData;
   const { t, i18n } = useTranslation();
   const userId = getAuth()?.currentUser?.uid;
   const firestore = getFirestore();
@@ -44,6 +54,9 @@ function CancelSubscription({ navigation }: any) {
     userData?.planType || userData?.subscription?.planInterval || "monthly"; // Default to monthly if not specified
   const isYearlyPlan = currentPlan === "yearly";
   const isCancelled = !!userData?.isCancelled;
+  // Christmas Yearly is its own plan (planType "christmasYearly"), separate
+  // from the regular yearly plan.
+  const isChristmasYearly = isChristmasYearlyPlan(userData);
 
   const locale = Localization.locale;
   const userCurrency = getCurrencyFromLocale(locale);
@@ -82,6 +95,10 @@ function CancelSubscription({ navigation }: any) {
   );
 
   const cancelSubscription = async () => {
+    if (USE_SUBSCRIPTION_DUMMY_DATA) {
+      Toast.show({ type: "info", text1: "Dummy data: cancel API skipped" });
+      return;
+    }
     if (!userData?.subscriptionId) {
       Toast.show({
         type: "error",
@@ -116,7 +133,9 @@ function CancelSubscription({ navigation }: any) {
                 // Keep the stored expiration in sync with what Stripe
                 // actually returns for this cancellation, so the date shown
                 // on this screen always matches the latest backend data.
-                ...(currentPeriodEnd ? { subscriptionEnd: currentPeriodEnd } : {}),
+                ...(currentPeriodEnd
+                  ? { subscriptionEnd: currentPeriodEnd }
+                  : {}),
               });
             } catch (error) {
               console.log("Failed to update subscription status:", error);
@@ -126,9 +145,10 @@ function CancelSubscription({ navigation }: any) {
           Toast.show({
             type: "success",
             text1: t("toast.cancelSubscription.three"),
-            text2: isYearlyPlan
-              ? t("cancelSubscription.yearlyCancelled")
-              : t("cancelSubscription.monthlyCancelled"),
+            text2:
+              isYearlyPlan || isChristmasYearly
+                ? t("cancelSubscription.yearlyCancelled")
+                : t("cancelSubscription.monthlyCancelled"),
             visibilityTime: 5000,
           });
         }
@@ -247,49 +267,48 @@ function CancelSubscription({ navigation }: any) {
               </View>
             )}
 
-            {/* Current Plan Badge */}
-            <View
-              style={[
-                styles.planBadgeContainer,
-                isCancelled && { marginTop: RFPercentage(2) },
-              ]}
-            >
-              <View
-                style={[styles.planBadge, { backgroundColor: theme.primary }]}
-              >
-                <Text style={styles.planBadgeText}>
-                  {isYearlyPlan
-                    ? t("cancelSubscription.yearlyPlan")
-                    : t("cancelSubscription.monthlyPlan")}
-                </Text>
-              </View>
-            </View>
-
-            <View
-              style={[
-                styles.subscriptionContainer,
-                { borderColor: theme.stroke },
-              ]}
-            >
-              <View style={styles.priceContainer}>
-                <Image style={styles.starIconLeft} source={Icons.stars} />
-                <Text style={[styles.planTitle, { color: theme.mode === "dark" ? Colors.white  : theme.primary }]}>
-                  {currentPlanDetails?.title}
-                </Text>
-
-                {/* Promotional stage: label the big figure as the price the
-                    user is paying right now, so it reads unambiguously
-                    against the standard price shown underneath. */}
-                {isOnIntroPricing && (
+            {isChristmasYearly ? (
+              <ChristmasYearlySubscription
+                renewalDate={formattedSubscriptionEndDate}
+                isCancelled={isCancelled}
+                isDark={theme.mode === "dark"}
+                loading={isloading}
+                onCancel={() => setModalVisible2(true)}
+              />
+            ) : (
+              <>
+                {/* Current Plan Badge */}
+                <View
+                  style={[
+                    styles.planBadgeContainer,
+                    isCancelled && { marginTop: RFPercentage(2) },
+                  ]}
+                >
                   <View
                     style={[
-                      styles.introBadge,
-                      { backgroundColor: theme.primary + "1A" },
+                      styles.planBadge,
+                      { backgroundColor: theme.primary },
                     ]}
                   >
+                    <Text style={styles.planBadgeText}>
+                      {isYearlyPlan
+                        ? t("cancelSubscription.yearlyPlan")
+                        : t("cancelSubscription.monthlyPlan")}
+                    </Text>
+                  </View>
+                </View>
+
+                <View
+                  style={[
+                    styles.subscriptionContainer,
+                    { borderColor: theme.stroke },
+                  ]}
+                >
+                  <View style={styles.priceContainer}>
+                    <Image style={styles.starIconLeft} source={Icons.stars} />
                     <Text
                       style={[
-                        styles.introBadgeText,
+                        styles.planTitle,
                         {
                           color:
                             theme.mode === "dark"
@@ -298,143 +317,192 @@ function CancelSubscription({ navigation }: any) {
                         },
                       ]}
                     >
-                      {t("cancelSubscription.currentPriceLabel")}
+                      {currentPlanDetails?.title}
                     </Text>
+
+                    {/* Promotional stage: label the big figure as the price the
+                    user is paying right now, so it reads unambiguously
+                    against the standard price shown underneath. */}
+                    {isOnIntroPricing && (
+                      <View
+                        style={[
+                          styles.introBadge,
+                          { backgroundColor: theme.primary + "1A" },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.introBadgeText,
+                            {
+                              color:
+                                theme.mode === "dark"
+                                  ? Colors.white
+                                  : theme.primary,
+                            },
+                          ]}
+                        >
+                          {t("cancelSubscription.currentPriceLabel")}
+                        </Text>
+                      </View>
+                    )}
+
+                    <Text style={[styles.priceText, { color: theme.darkGrey }]}>
+                      {currentPlanDetails?.price?.split(".")[0]}
+                      <Text style={styles.priceDecimal}>
+                        .{currentPlanDetails?.price?.split(".")[1]}
+                      </Text>
+                    </Text>
+                    <Text
+                      style={[styles.periodText, { color: theme.darkGrey }]}
+                    >
+                      {currentPlanDetails?.period}
+                    </Text>
+
+                    {/* Intro offer: spell out what the plan renews at once the
+                    promotional months are over. */}
+                    {isOnIntroPricing && (
+                      <Text
+                        style={[styles.renewalNote, { color: theme.darkGrey }]}
+                        numberOfLines={2}
+                      >
+                        {t("cancelSubscription.afterIntroMonths", {
+                          months: monthlyPricing.introMonths,
+                          price: standardMonthlyPrice,
+                        })}
+                      </Text>
+                    )}
+
+                    {/* Renews on <date> while active, or expires on <date> once
+                    cancelled — both from the backend-synced subscriptionEnd. */}
+                    {billingDateLabel && (
+                      <Text
+                        style={[styles.renewalNote, { color: theme.darkGrey }]}
+                        numberOfLines={2}
+                      >
+                        {billingDateLabel}
+                      </Text>
+                    )}
+                  </View>
+
+                  {currentPlanDetails?.savings && (
+                    <View
+                      style={[
+                        styles.savingsBadge,
+                        { backgroundColor: theme.secondary },
+                      ]}
+                    >
+                      <Text style={styles.savingsText}>
+                        {currentPlanDetails?.savings}
+                      </Text>
+                    </View>
+                  )}
+
+                  <View
+                    style={[styles.divider, { borderColor: theme.stroke }]}
+                  />
+
+                  {/* Details */}
+                  <View style={styles.detailsContainer}>
+                    <Text
+                      style={[styles.detailText, { color: theme.darkGrey }]}
+                    >
+                      ✓ {t("subscriptionV2.txt3")}
+                    </Text>
+                    <Text
+                      style={[styles.detailText, { color: theme.darkGrey }]}
+                    >
+                      ✓ {t("subscriptionV2.txt4")}
+                    </Text>
+                    <Text
+                      style={[styles.detailText, { color: theme.darkGrey }]}
+                    >
+                      ✓ {t("subscriptionV2.txt5")}
+                    </Text>
+                    <Text
+                      style={[styles.detailText, { color: theme.darkGrey }]}
+                    >
+                      ✓ {t("subscriptionV2.txt6")}
+                    </Text>
+                    {isYearlyPlan && (
+                      <>
+                        <Text
+                          style={[styles.detailText, { color: theme.darkGrey }]}
+                        >
+                          ✓{" "}
+                          {t("subscriptionV2.prioritySupport") ||
+                            "Priority support"}
+                        </Text>
+                        <Text
+                          style={[styles.detailText, { color: theme.darkGrey }]}
+                        >
+                          ✓{" "}
+                          {t("subscriptionV2.exclusiveContent") ||
+                            "Exclusive content"}
+                        </Text>
+                      </>
+                    )}
+                  </View>
+
+                  {/* Cancellation Info — pre-cancellation guidance only; after
+                  cancelling, the banner above already says what happens. */}
+                  {!isCancelled && (
+                    <View
+                      style={[
+                        styles.cancellationInfo,
+                        {
+                          backgroundColor:
+                            theme.mode === "dark"
+                              ? Colors.darkGrey + "30"
+                              : Colors.primary + "15",
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.cancellationTitle,
+                          {
+                            color:
+                              theme.mode === "dark"
+                                ? Colors.white
+                                : theme.primary,
+                          },
+                        ]}
+                      >
+                        {t("cancelSubscription.cancellationNote") ||
+                          "Cancellation Details"}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.cancellationText,
+                          { color: theme.darkGrey },
+                        ]}
+                      >
+                        {isYearlyPlan
+                          ? t("cancelSubscription.yearlyCancellation")
+                          : t("cancelSubscription.monthlyCancellation")}
+                      </Text>
+                    </View>
+                  )}
+
+                  <View style={[styles.starContainer, styles.view]}>
+                    <Image style={styles.starIconRight} source={Icons.stars} />
+                  </View>
+                </View>
+
+                {/* Already cancelled and just riding out the paid period — no
+                further action to take, so there's nothing to confirm. */}
+                {!isCancelled && (
+                  <View style={styles.buttonContainer}>
+                    <MyAppButton
+                      title={t("buttons.cancel")}
+                      marginTop={RFPercentage(2)}
+                      onPress={() => setModalVisible2(true)}
+                      width={"90%"}
+                      loading={isloading}
+                    />
                   </View>
                 )}
-
-                <Text style={[styles.priceText, { color: theme.darkGrey }]}>
-                  {currentPlanDetails?.price?.split(".")[0]}
-                  <Text style={styles.priceDecimal}>
-                    .{currentPlanDetails?.price?.split(".")[1]}
-                  </Text>
-                </Text>
-                <Text style={[styles.periodText, { color: theme.darkGrey }]}>
-                  {currentPlanDetails?.period}
-                </Text>
-
-                {/* Intro offer: spell out what the plan renews at once the
-                    promotional months are over. */}
-                {isOnIntroPricing && (
-                  <Text
-                    style={[styles.renewalNote, { color: theme.darkGrey }]}
-                    numberOfLines={2}
-                  >
-                    {t("cancelSubscription.afterIntroMonths", {
-                      months: monthlyPricing.introMonths,
-                      price: standardMonthlyPrice,
-                    })}
-                  </Text>
-                )}
-
-                {/* Renews on <date> while active, or expires on <date> once
-                    cancelled — both from the backend-synced subscriptionEnd. */}
-                {billingDateLabel && (
-                  <Text
-                    style={[styles.renewalNote, { color: theme.darkGrey }]}
-                    numberOfLines={2}
-                  >
-                    {billingDateLabel}
-                  </Text>
-                )}
-              </View>
-
-              {currentPlanDetails?.savings && (
-                <View
-                  style={[
-                    styles.savingsBadge,
-                    { backgroundColor: theme.secondary },
-                  ]}
-                >
-                  <Text style={styles.savingsText}>
-                    {currentPlanDetails?.savings}
-                  </Text>
-                </View>
-              )}
-
-              <View style={[styles.divider, { borderColor: theme.stroke }]} />
-
-              {/* Details */}
-              <View style={styles.detailsContainer}>
-                <Text style={[styles.detailText, { color: theme.darkGrey }]}>
-                  ✓ {t("subscriptionV2.txt3")}
-                </Text>
-                <Text style={[styles.detailText, { color: theme.darkGrey }]}>
-                  ✓ {t("subscriptionV2.txt4")}
-                </Text>
-                <Text style={[styles.detailText, { color: theme.darkGrey }]}>
-                  ✓ {t("subscriptionV2.txt5")}
-                </Text>
-                <Text style={[styles.detailText, { color: theme.darkGrey }]}>
-                  ✓ {t("subscriptionV2.txt6")}
-                </Text>
-                {isYearlyPlan && (
-                  <>
-                    <Text
-                      style={[styles.detailText, { color: theme.darkGrey }]}
-                    >
-                      ✓{" "}
-                      {t("subscriptionV2.prioritySupport") ||
-                        "Priority support"}
-                    </Text>
-                    <Text
-                      style={[styles.detailText, { color: theme.darkGrey }]}
-                    >
-                      ✓{" "}
-                      {t("subscriptionV2.exclusiveContent") ||
-                        "Exclusive content"}
-                    </Text>
-                  </>
-                )}
-              </View>
-
-              {/* Cancellation Info — pre-cancellation guidance only; after
-                  cancelling, the banner above already says what happens. */}
-              {!isCancelled && (
-              <View
-                style={[
-                  styles.cancellationInfo,
-                  {
-                    backgroundColor:
-                      theme.mode === "dark"
-                        ? Colors.darkGrey + "30"
-                        : Colors.primary + "15",
-                  },
-                ]}
-              >
-                <Text
-                  style={[styles.cancellationTitle, { color: theme.mode === "dark" ? Colors.white : theme.primary }]}
-                >
-                  {t("cancelSubscription.cancellationNote") ||
-                    "Cancellation Details"}
-                </Text>
-                <Text
-                  style={[styles.cancellationText, { color: theme.darkGrey }]}
-                >
-                  {isYearlyPlan
-                    ? t("cancelSubscription.yearlyCancellation")
-                    : t("cancelSubscription.monthlyCancellation")}
-                </Text>
-              </View>
-              )}
-
-              <View style={[styles.starContainer, styles.view]}>
-                <Image style={styles.starIconRight} source={Icons.stars} />
-              </View>
-            </View>
-
-            {/* Already cancelled and just riding out the paid period — no
-                further action to take, so there's nothing to confirm. */}
-            {!isCancelled && (
-              <View style={styles.buttonContainer}>
-                <MyAppButton
-                  title={t("buttons.cancel")}
-                  marginTop={RFPercentage(2)}
-                  onPress={() => setModalVisible2(true)}
-                  width={"90%"}
-                  loading={isloading}
-                />
-              </View>
+              </>
             )}
           </>
         ) : (
@@ -460,7 +528,7 @@ function CancelSubscription({ navigation }: any) {
         }}
         title={t("cancelSubscription.txt10")}
         message={
-          isYearlyPlan
+          isYearlyPlan || isChristmasYearly
             ? t("cancelSubscription.yearlyConfirmation")
             : t("cancelSubscription.monthlyConfirmation")
         }

@@ -32,6 +32,9 @@ import Toast from "react-native-toast-message";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import { getAvatarColors } from "../config/avatarColors";
 import FounderBadge from "../components/common/FounderBadge";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasProfileHeader from "../components/christmas/ChristmasProfileHeader";
+import ChristmasFounderUpgradeCard from "../components/christmas/ChristmasFounderUpgradeCard";
 // import { captureError } from "../observability";
 
 // ─── Category master list (always English — source of truth) ──────────────────
@@ -256,6 +259,7 @@ function Profile({ navigation }: any) {
   const { t } = useTranslation();
   const { theme } = useAppTheme();
 
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const profileImgUrl = user?.profileImage || "";
   const userName = user?.userName || "";
   const userBio = user?.biography || "";
@@ -650,17 +654,38 @@ function Profile({ navigation }: any) {
   return (
     <View style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar
-        barStyle={theme.mode === "dark" ? "light-content" : "dark-content"}
+        barStyle={
+          isChristmas || theme.mode === "dark" ? "light-content" : "dark-content"
+        }
         backgroundColor="transparent"
         translucent
       />
-      <CustomNav title={`${t("profile.txt1")}`} showBack />
+      {!isChristmas && <CustomNav title={`${t("profile.txt1")}`} showBack />}
 
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        {/* Christmas: night-sky header with avatar, name and pills on the
+            snow hill (replaces CustomNav + the card's avatar/name/badges) */}
+        {isChristmas && (
+          <>
+            <ChristmasProfileHeader
+              title={`${t("profile.txt1")}`}
+              name={userName}
+              profileImage={profileImgUrl}
+              rankLabel={userBadge?.text ?? null}
+              pills={<FounderBadge variant="pill" />}
+              pageBg={theme.white}
+              isDark={theme.mode === "dark"}
+              onBack={() => navigation.goBack()}
+              onEdit={() => navigation.navigate("EditProfile")}
+            />
+            <ChristmasFounderUpgradeCard />
+          </>
+        )}
+
         {/* ── Profile Card ── */}
         <View
           style={[
@@ -673,9 +698,12 @@ function Profile({ navigation }: any) {
             },
           ]}
         >
+          {!isChristmas && (
           <View style={styles.view}>
             <FounderBadge variant="pill" />
           </View>
+          )}
+          {!isChristmas && (
           <View style={styles.imageSection}>
             <TouchableOpacity
               activeOpacity={0.8}
@@ -712,12 +740,15 @@ function Profile({ navigation }: any) {
               />
             </TouchableOpacity>
           </View>
+          )}
 
           <View style={styles.infoSection}>
+            {!isChristmas && (
             <Text style={[styles.userName, { color: theme.heading }]}>
               {userName}
             </Text>
-            {userBadge && (
+            )}
+            {!isChristmas && userBadge && (
               <View
                 style={[
                   styles.badgeContainer,

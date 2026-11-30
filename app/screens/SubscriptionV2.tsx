@@ -35,6 +35,8 @@ import {
 } from "../config/subscriptionPricing";
 import { Icons } from "../config/theme";
 import { LinearGradient } from "expo-linear-gradient";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasSubscription from "../components/christmas/ChristmasSubscription";
 import Feather from "@expo/vector-icons/Feather";
 import {
   useNavigation,
@@ -52,7 +54,11 @@ function SubscriptionV2(props: any) {
   const [loading, setLoading] = useState(false);
   const [modalVisible2, setModalVisible2] = useState(false);
   const { theme } = useAppTheme();
-  const [selectedPlan, setSelectedPlan] = useState("monthly");
+  // Christmas layout features (and pre-selects) the yearly plan.
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+  const [selectedPlan, setSelectedPlan] = useState(
+    isChristmas ? "yearly" : "monthly",
+  );
   const flatListRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
@@ -96,7 +102,15 @@ function SubscriptionV2(props: any) {
       });
       console.log("res.........", result);
       if (result.success) {
-        props.navigation.navigate("InterestSelection");
+        if (isChristmas) {
+          // Christmas success screen, then on to InterestSelection as before.
+          props.navigation.navigate("ChristmasPurchaseSuccess", {
+            plan: selectedPlan,
+            next: "InterestSelection",
+          });
+        } else {
+          props.navigation.navigate("InterestSelection");
+        }
       } else {
         setModalVisible2(true);
       }
@@ -497,6 +511,24 @@ function SubscriptionV2(props: any) {
   };
 
   // ─────────────────────────────────────────────────────────────────────────
+  if (isChristmas) {
+    const leaveScreen = () =>
+      navigation.canGoBack()
+        ? navigation.goBack()
+        : navigation.navigate("Login");
+    return (
+      <ChristmasSubscription
+        selectedPlan={selectedPlan}
+        onSelectPlan={setSelectedPlan}
+        onContinue={openPaymentSheet}
+        loading={loading}
+        isDark={isDark}
+        onBack={leaveScreen}
+        onMaybeLater={leaveScreen}
+      />
+    );
+  }
+
   return (
     <View style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar

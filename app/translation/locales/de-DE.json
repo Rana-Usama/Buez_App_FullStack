@@ -106,6 +106,12 @@
     }
   },
   "onBoarding": {
+    "xmas": {
+      "tag": "Hilfe ist das schönste Geschenk",
+      "onBoarding1Desc": "Diese Weihnachten ist Hilfe näher, als du denkst. Vernetze dich mit Nachbarn, die gern mit anpacken.",
+      "onBoarding2Desc": "Einen Baum zu tragen? Lichter aufzuhängen? Teile es und erhalte Antworten von echten Menschen in deiner Nähe.",
+      "onBoarding3Desc": "Behalte deine Anfragen für die Feiertage im Blick, aktualisiere deine Beiträge und chatte mit Helfern – alles an einem Ort."
+    },
     "onBoarding1": {
       "Title": "Willkommen bei Büez",
       "Desc": "Vernetze, kollaboriere und wachse – dein Netzwerk für professionelle Unterstützung beginnt hier."
@@ -132,7 +138,10 @@
     "txt2": "Angemeldet bleiben?",
     "txt3": "Passwort vergessen?",
     "txt4": "oder anmelden mit",
-    "txt5": "Noch kein Konto?"
+    "txt5": "Noch kein Konto?",
+    "xmas": {
+      "greeting": "Frohe Weihnachten!"
+    }
   },
   "signup": {
     "txt1": "Willkommen!",
@@ -177,7 +186,17 @@
     "select": "Auswählen",
     "introOfferDynamic": "{{price}}/Monat für die ersten {{months}} Monate",
     "saveLabel": "Spare {{percent}}%",
-    "yearlySavingsCaption": "Du sparst {{amount}} pro Jahr"
+    "yearlySavingsCaption": "Du sparst {{amount}} pro Jahr",
+    "xmas": {
+      "title": "Wähle deinen Büez-Plan",
+      "dealEnds": "Weihnachtsangebot endet am {{date}}",
+      "benefit1": "Tägliche Aufgaben posten",
+      "benefit2": "Jeden Tag Anfragen in deiner Nähe sehen",
+      "benefit3": "Verdiene, indem du Nachbarn hilfst",
+      "benefit4": "Jederzeit kündbar",
+      "note": "Sichere Zahlung · Jederzeit kündbar",
+      "noteDeal": "Sichere Zahlung · Jederzeit kündbar · Der Weihnachtspreis gilt nur im ersten Jahr"
+    }
   },
   "subscription": {
     "txt2": "Upgrade auf Premium, um vollen Zugang zu erhalten.",
@@ -200,7 +219,19 @@
     "txt9": "Anfragen in der Nähe",
     "txt10": "Vergütung",
     "txt11": "Keine Einträge gefunden!",
-    "txt12": "Lade Anfragen..."
+    "txt12": "Lade Anfragen...",
+    "xmas": {
+      "dealTag": "Weihnachtsangebot",
+      "dealTitle": "Dein erstes Jahr für {{price}}",
+      "dealSub": "Danach {{price}}/Jahr · Endet am {{date}}",
+      "dealCta": "Zum Angebot",
+      "ideasTitle": "Ideen für Festtagshilfe",
+      "new": "Neu",
+      "idea1": "Christbaum-Transport",
+      "idea2": "Dekorieren",
+      "idea3": "Geschenke einpacken",
+      "idea4": "Schnee räumen"
+    }
   },
   "details": {
     "txt1": "Aufgabendetails",
@@ -310,7 +341,15 @@
     "validateStep2": "Bitte Datum, Uhrzeit und geschätzte Dauer wählen",
     "validateStep3": "Bitte Beschreibung, Ort und Vergütung hinzufügen",
     "repostTitle": "Anfrage erneut posten",
-    "reduceHelpersError": "Sie können die Anzahl der Helfer nicht unter die Anzahl der bestätigten Helfer reduzieren."
+    "reduceHelpersError": "Sie können die Anzahl der Helfer nicht unter die Anzahl der bestätigten Helfer reduzieren.",
+    "xmas": {
+      "title": "Ideen für die Festtage",
+      "tree": "Christbaum-Transport",
+      "decorating": "Dekorieren",
+      "gifts": "Geschenke einpacken",
+      "party": "Aufräumen nach der Party",
+      "snow": "Schnee räumen"
+    }
   },
   "messages": {
     "txt1": "Nachrichten",
@@ -391,7 +430,17 @@
     "expiresOn": "Läuft am {{date}} ab",
     "savingLabel": "Spare {{percent}}%",
     "currentPriceLabel": "Aktueller Preis",
-    "afterIntroMonths": "Nach den ersten {{months}} Monaten: {{price}}/Monat"
+    "afterIntroMonths": "Nach den ersten {{months}} Monaten: {{price}}/Monat",
+    "xmas": {
+      "renewsAt": "Verlängert sich am {{date}} für {{price}}/Jahr",
+      "renewsAtNoDate": "Verlängert sich nach dem ersten Jahr für {{price}}/Jahr",
+      "firstYearValue": "{{price}} / erstes Jahr",
+      "perYearValue": "{{price}} / Jahr",
+      "fromYear2": "Ab Jahr 2",
+      "nextRenewal": "Nächste Verlängerung",
+      "accessUntil": "Zugang bis",
+      "cancelCta": "Abonnement kündigen"
+    }
   },
   "chnagePassword": {
     "txt1": "Altes Passwort eingeben",
@@ -466,7 +515,11 @@
     "confirmApplicant": "Bestätigen",
     "confirmed": "Bestätigt",
     "confirmedOn": "Bestätigt am",
-    "txt5": "Angenommene Aufgaben"
+    "txt5": "Angenommene Aufgaben",
+    "xmas": {
+      "founderTitle": "Behalte Büez nach deiner Founder-Zeit",
+      "founderSub": "Weihnachts-Jahresabo: {{price}} im ersten Jahr · bis {{date}}"
+    }
   },
   "editProfile": {
     "txt1": "Deinen Namen eingeben",
@@ -638,6 +691,18 @@
         "q4": "Kann ich eine Rückerstattung erhalten?",
         "a4": "Abonnementgebühren sind nicht erstattungsfähig, aber du kannst jederzeit kündigen, um zukünftige Gebühren zu verhindern."
       }
+    },
+    "xmas": {
+      "title": "Weihnachtsangebot",
+      "until": "Bis {{date}}",
+      "q1": "Was ist Weihnachts-Jahresabo?",
+      "a1": "Dein erstes Jahr Buez Jährlich für {{deal}} statt {{regular}}. Danach verlängert es sich für {{regular}}/Jahr.",
+      "q2": "Wie lange gilt das Angebot?",
+      "a2": "Bis {{date}}. Schließ das Weihnachts-Jahresabo bis dahin ab und du behältst den Preis von {{deal}} für dein ganzes erstes Jahr.",
+      "q3": "Ich zahle schon monatlich. Kann ich wechseln?",
+      "a3": "Ja. Öffne „{{menu}}“ im Seitenmenü und wähle das Weihnachts-Jahresabo, um den Angebotspreis für dein erstes Jahr zu bekommen.",
+      "q4": "Kann ich kündigen?",
+      "a4": "Ja, du kannst jederzeit kündigen. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv."
     }
   },
   "profileRank": {
@@ -709,7 +774,20 @@
     "whyUpgrade": "Warum zu jährlich upgraden?",
     "saveMoney": "Spare 36% im Vergleich zur monatlichen Abrechnung",
     "oneTimePayment": "Einmalige Zahlung, kein monatlicher Aufwand",
-    "exclusiveFeatures": "Zugang zu exklusiven Funktionen"
+    "exclusiveFeatures": "Zugang zu exklusiven Funktionen",
+    "xmas": {
+      "pill": "Weihnachtsangebot · bis {{date}}",
+      "title": "Wechsle zum Weihnachts-Jahresabo",
+      "subtitle": "Dein erstes Jahr für {{deal}} statt {{regular}}",
+      "perMonthShort": "/Mon.",
+      "monthlyPerYear": "Monatsplan, Kosten pro Jahr",
+      "dealFirstYear": "Weihnachts-Jahresabo, erstes Jahr",
+      "savingsYear1": "Deine Ersparnis im 1. Jahr",
+      "note": "Danach {{regular}}/Jahr. Verglichen mit dem Standardpreis von {{monthly}}/Monat.",
+      "benefit1": "Eine Zahlung, kein monatlicher Aufwand",
+      "benefit2": "Dieselben Premium-Funktionen",
+      "footer": "Angebot endet am {{date}} · Weihnachtspreis gilt nur im ersten Jahr"
+    }
   },
   "taskApplicants": {
     "title": "Aufgabenbewerber",
@@ -855,7 +933,16 @@
     "claimError": "Founder-Platz konnte nicht beansprucht werden. Bitte versuche es erneut.",
     "soldOutTitle": "Alle 100 Founder-Plätze sind vergeben",
     "soldOutDesc": "Das Founder-Programm ist voll, aber du kannst mit einem Standard-Plan fortfahren.",
-    "soldOutCta": "Abo-Pläne ansehen"
+    "soldOutCta": "Abo-Pläne ansehen",
+    "xmas": {
+      "soldOutDesc": "Das Founder-Programm ist voll – aber diese Weihnachten kannst du trotzdem günstiger dabei sein.",
+      "yearlyDealTitle": "Weihnachts-Jahresabo",
+      "firstYear": "im ersten Jahr",
+      "perYear": "/Jahr",
+      "thenYearly": "Danach {{price}}/Jahr · Endet am {{date}}",
+      "perMonthIntro": "/Monat für die ersten {{months}} Monate",
+      "cta": "Zum Weihnachtsangebot"
+    }
   },
   "founderBanner": {
     "badge": "Founder",
@@ -865,6 +952,12 @@
     "expired": "Dein Founder-Zugang ist abgelaufen"
   },
   "decider": {
+    "xmas": {
+      "dc1": "Die Nachbarschaft wärmt sich auf…",
+      "dc2": "Deine Anfragen werden eingepackt…",
+      "dc3": "Die Lichterkette wird entwirrt…",
+      "dc4": "Fast bereit für Weihnachten…"
+    },
     "dc1": "Verbinde deine Community…",
     "dc2": "Suche nach Möglichkeiten in deiner Nähe…",
     "dc3": "Menschen dabei helfen, Dinge zu erledigen…",
@@ -910,5 +1003,57 @@
     "allow": "Erlauben",
     "deny": "Nicht erlauben",
     "settingsToggle": "Nutzungsdaten teilen"
+  },
+  "purchaseSuccess": {
+    "xmas": {
+      "tag": "Zahlung erfolgreich",
+      "title": "Willkommen bei Premium.\nFrohe Weihnachten von Büez!",
+      "yearlyDeal": "Du hast das Weihnachts-Jahresabo. Dein erstes Jahr kostet {{price}}, danach verlängert es sich am {{date}} für {{regular}}/Jahr.",
+      "yearly": "Du hast das Jahresabo. Es verlängert sich am {{date}} für {{regular}}/Jahr.",
+      "monthly": "Du hast das Monatsabo: {{intro}}/Monat für die ersten {{months}} Monate, danach {{regular}}/Monat.",
+      "cta": "Los geht's",
+      "post": "Festtagsaufgabe posten"
+    }
+  },
+  "drawer": {
+    "xmas": {
+      "monthlyPlan": "Monatsabo",
+      "yearlyPlan": "Jahresabo",
+      "founderPlan": "Founder",
+      "freePlan": "Gratis",
+      "dealPill": "Weihnachtsangebot"
+    }
+  },
+  "emptyStates": {
+    "xmas": {
+      "home": {
+        "title": "Ganz still auf der verschneiten Straße",
+        "subtitle": "Gerade keine Anfragen in deiner Nähe. Schau bald wieder vorbei, die Weihnachtshelfer sind unterwegs."
+      },
+      "myRequests": {
+        "title": "Dein Wunschzettel ist leer",
+        "subtitle": "Erstelle deine erste Anfrage und lass dir von Nachbarn festlich helfen."
+      },
+      "accepted": {
+        "title": "Noch keine Aufgaben angenommen",
+        "subtitle": "Wähle eine Anfrage in deiner Nähe und verbreite ein bisschen Weihnachtsfreude."
+      },
+      "reviews": {
+        "title": "Noch keine Bewertungen unterm Baum",
+        "subtitle": "Hilf in dieser Saison einem Nachbarn, die netten Worte landen dann hier."
+      },
+      "completed": {
+        "title": "Noch keine erledigte Hilfe",
+        "subtitle": "Jede Aufgabe, die du diese Saison erledigst, wird hier schön verpackt."
+      },
+      "notifications": {
+        "title": "Ruhe am Nordpol",
+        "subtitle": "Noch keine Benachrichtigungen. Wir melden uns, sobald etwas ankommt."
+      },
+      "topUsers": {
+        "title": "Keine Helfer gefunden",
+        "subtitle": "Versuch einen anderen Namen, vielleicht verstecken sich die Wichtel."
+      }
+    }
   }
 }

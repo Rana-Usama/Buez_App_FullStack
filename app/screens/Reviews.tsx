@@ -1,4 +1,6 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
+import { isChristmasCampaignActive } from "../config/christmas";
+
 import {
   View,
   Text,
@@ -65,6 +67,7 @@ const REVIEWS_CACHE_KEY = "reviewsSections";
 
 export default function Reviews({ navigation }) {
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   // Seed from cache → instant render on re-entry; refresh silently after.
   const [sections, setSections] = useState(
     () => getCachedData<any[]>(REVIEWS_CACHE_KEY) ?? [],
@@ -432,7 +435,17 @@ export default function Reviews({ navigation }) {
           style={styles.loader}
         />
       ) : sections.length === 0 ? (
-        <NotFound title={labels.noReviews} />
+        <NotFound
+          title={
+            isChristmas
+              ? t("emptyStates.xmas.reviews.title")
+              : labels.noReviews
+          }
+          subtitle={
+            isChristmas ? t("emptyStates.xmas.reviews.subtitle") : undefined
+          }
+          christmas={isChristmas}
+        />
       ) : (
         <SectionList
           sections={sections}

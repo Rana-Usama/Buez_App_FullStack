@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useCallback, useMemo, useRef } from "react";
+import { isChristmasCampaignActive } from "../config/christmas";
+
 import {
   View,
   Text,
@@ -221,6 +223,7 @@ const statCellStyles = StyleSheet.create({
 export default function CompletedTasks({ navigation }: any) {
   const [tr, setTr] = useState<Partial<Translations>>({});
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const currentUserId = getAuth().currentUser?.uid;
   const CACHE_KEY = `completedTasks_${currentUserId || "anon"}`;
 
@@ -692,7 +695,17 @@ export default function CompletedTasks({ navigation }: any) {
             </Text>
           </View>
         ) : tasks.length === 0 ? (
-          <NotFound title={tr.noTasks || "No completed help yet"} />
+          <NotFound
+            title={
+              isChristmas
+                ? t("emptyStates.xmas.completed.title")
+                : tr.noTasks || "No completed help yet"
+            }
+            subtitle={
+              isChristmas ? t("emptyStates.xmas.completed.subtitle") : undefined
+            }
+            christmas={isChristmas}
+          />
         ) : visibleTasks.length === 0 ? (
           <NotFound
             title={
@@ -704,6 +717,7 @@ export default function CompletedTasks({ navigation }: any) {
                   ? `No tasks ${tr.alreadyReviewed}`
                   : "No tasks pending review"
             }
+            christmas={isChristmas}
           />
         ) : (
           <FlatList

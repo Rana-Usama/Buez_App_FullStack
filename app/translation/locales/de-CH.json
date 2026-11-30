@@ -106,6 +106,12 @@
     }
   },
   "onBoarding": {
+    "xmas": {
+      "tag": "Hilf isch s’schönschte Gschänk",
+      "onBoarding1Desc": "Die Wiehnacht isch Hilf necher, als du dänksch. Vernetz di mit Nochbere, wo gern mit aapacked.",
+      "onBoarding2Desc": "En Baum z’träge? Liechtli ufzhänke? Teil’s und überchum Antworte vo echte Lüt i de Nöchi.",
+      "onBoarding3Desc": "Bhalt dini Afroge für d’Feschttäg im Blick, aktualisier dini Biiträg und chatt mit Hälfer – alles a eim Ort."
+    },
     "onBoarding1": {
       "Title": "Willkomme bi Büez",
       "Desc": "Verbinde, collaboriere und wachse – dini Netzwerk für professionelli Unterstützig fangt do aa."
@@ -132,7 +138,10 @@
     "txt2": "Erinner di a mi?",
     "txt3": "Passwort vergässe?",
     "txt4": "oder meld di aa mit",
-    "txt5": "Hesch kei Account?"
+    "txt5": "Hesch kei Account?",
+    "xmas": {
+      "greeting": "Schöni Wiehnacht!"
+    }
   },
   "signup": {
     "txt1": "Willkomme!",
@@ -177,7 +186,17 @@
     "select": "Uswähle",
     "introOfferDynamic": "{{price}}/Monät für di erste {{months}} Monät",
     "saveLabel": "Spar {{percent}}%",
-    "yearlySavingsCaption": "Du sparsch {{amount}} pro Jahr"
+    "yearlySavingsCaption": "Du sparsch {{amount}} pro Jahr",
+    "xmas": {
+      "title": "Wähl dis Büez-Abo",
+      "dealEnds": "S Wiehnachtsaagebot endet am {{date}}",
+      "benefit1": "Täglichi Ufgabe poste",
+      "benefit2": "Jede Tag Aafrage i dinere Nöchi gseh",
+      "benefit3": "Verdien, indem du Nochbere hilfsch",
+      "benefit4": "Jederzyt chündbar",
+      "note": "Sicheri Zahlig · Jederzyt chündbar",
+      "noteDeal": "Sicheri Zahlig · Jederzyt chündbar · De Wiehnachtspriis gilt nume im erste Jahr"
+    }
   },
   "subscription": {
     "txt2": "Upgrade uf Premium zum volli Zugriff freischalte.",
@@ -200,7 +219,19 @@
     "txt9": "Afroge i dr Nöchi",
     "txt10": "Vergütig",
     "txt11": "Kei Date gfunde!",
-    "txt12": "Lade Afroge..."
+    "txt12": "Lade Afroge...",
+    "xmas": {
+      "dealTag": "Wiehnachtsaagebot",
+      "dealTitle": "Dis erste Jahr für {{price}}",
+      "dealSub": "Denn {{price}}/Jahr · Endet am {{date}}",
+      "dealCta": "Zum Aagebot",
+      "ideasTitle": "Ideä für Feschttagshilf",
+      "new": "Neu",
+      "idea1": "Chrischtbaum-Transport",
+      "idea2": "Dekoriere",
+      "idea3": "Gschänk iipacke",
+      "idea4": "Schnee rume"
+    }
   },
   "details": {
     "txt1": "Ufgabedetail",
@@ -310,7 +341,15 @@
     "validateStep2": "Bitte Datum, Uhrzeit und geschätzte Dauer wählen",
     "validateStep3": "Bitte Beschreibung, Ort und Vergütung hinzufügen",
     "repostTitle": "Anfrage erneut posten",
-    "reduceHelpersError": "Sie können die Anzahl der Helfer nicht unter die Anzahl der bestätigten Helfer reduzieren."
+    "reduceHelpersError": "Sie können die Anzahl der Helfer nicht unter die Anzahl der bestätigten Helfer reduzieren.",
+    "xmas": {
+      "title": "Ideä für d Feschttäg",
+      "tree": "Chrischtbaum-Transport",
+      "decorating": "Dekoriere",
+      "gifts": "Gschänk iipacke",
+      "party": "Ufrume nach de Party",
+      "snow": "Schnee rume"
+    }
   },
   "messages": {
     "txt1": "Nachrichte",
@@ -391,7 +430,17 @@
     "expiresOn": "Lauft am {{date}} us",
     "savingLabel": "Spar {{percent}}%",
     "currentPriceLabel": "Aktuelle Priis",
-    "afterIntroMonths": "Nach de erste {{months}} Monät: {{price}}/Monät"
+    "afterIntroMonths": "Nach de erste {{months}} Monät: {{price}}/Monät",
+    "xmas": {
+      "renewsAt": "Verlängeret sich am {{date}} für {{price}}/Jahr",
+      "renewsAtNoDate": "Verlängeret sich nach em erschte Jahr für {{price}}/Jahr",
+      "firstYearValue": "{{price}} / erschts Jahr",
+      "perYearValue": "{{price}} / Jahr",
+      "fromYear2": "Ab Jahr 2",
+      "nextRenewal": "Nächschti Verlängerig",
+      "accessUntil": "Zuegang bis",
+      "cancelCta": "Abo kündige"
+    }
   },
   "chnagePassword": {
     "txt1": "Gib s alt Passwort ii",
@@ -466,7 +515,11 @@
     "confirmApplicant": "Bestätige",
     "confirmed": "Bestätigt",
     "confirmedOn": "Bestätigt am",
-    "txt5": "Angenommene Aufgaben"
+    "txt5": "Angenommene Aufgaben",
+    "xmas": {
+      "founderTitle": "Bhalt Büez nach dinere Founder-Ziit",
+      "founderSub": "Wiehnachts-Jahresabo: {{price}} im erste Jahr · bis {{date}}"
+    }
   },
   "editProfile": {
     "txt1": "Gib din Name ii",
@@ -638,6 +691,18 @@
         "q4": "Chan i en Rückerstattig übercho?",
         "a4": "Abonnemäntsgebühre sind nid rückerstattbar, aber du chasch jederziit kündige zum zuekünftigi Gebühre z'verhindere."
       }
+    },
+    "xmas": {
+      "title": "Wiehnachtsaagebot",
+      "until": "Bis {{date}}",
+      "q1": "Was isch s Wiehnachts-Jahresabo?",
+      "a1": "Dis erschte Jahr Buez Jährlich für {{deal}} statt {{regular}}. Nachher verlängeret es sich für {{regular}}/Jahr.",
+      "q2": "Wie lang gilt s Aagebot?",
+      "a2": "Bis {{date}}. Schliess s Wiehnachts-Jahresabo bis dänn ab und du behaltsch dä Priis vo {{deal}} für dis ganze erschte Jahr.",
+      "q3": "Ich zahle scho monatlich. Chan ich wächsle?",
+      "a3": "Ja. Mach im Siitemenü „{{menu}}“ uf und wähl s Wiehnachts-Jahresabo, dänn überchunsch dä Aagebotspriis für dis erschte Jahr.",
+      "q4": "Chan ich kündige?",
+      "a4": "Ja, du chasch jederziit kündige. Premium blibt bis zum Änd vo de scho zahlte Periode aktiv."
     }
   },
   "profileRank": {
@@ -709,7 +774,20 @@
     "whyUpgrade": "Worum zu jährlich upgrade?",
     "saveMoney": "Spar 36% vergliche mit monätlicher Abrechnig",
     "oneTimePayment": "Einmali Zahlig, kei monätlich Ufwand",
-    "exclusiveFeatures": "Zugriff uf exklusivi Funktionä"
+    "exclusiveFeatures": "Zugriff uf exklusivi Funktionä",
+    "xmas": {
+      "pill": "Wiehnachtsaagebot · bis {{date}}",
+      "title": "Wächsle zum Wiehnachts-Jahresabo",
+      "subtitle": "Dis erschte Jahr für {{deal}} statt {{regular}}",
+      "perMonthShort": "/Mt.",
+      "monthlyPerYear": "Monetsplan, Choschte pro Jahr",
+      "dealFirstYear": "Wiehnachts-Jahresabo, erschts Jahr",
+      "savingsYear1": "Dini Ersparnis im 1. Jahr",
+      "note": "Nachher {{regular}}/Jahr. Vergliche mit em Standardpriis vo {{monthly}}/Monet.",
+      "benefit1": "Ei Zahlig, kei monetliche Ufwand",
+      "benefit2": "Di gliiche Premium-Funktione",
+      "footer": "Aagebot lauft am {{date}} ab · Wiehnachtspriis gilt nur im erschte Jahr"
+    }
   },
   "taskApplicants": {
     "title": "Aufgabe Bewerber",
@@ -855,7 +933,16 @@
     "claimError": "Founder-Platz het nöd chöne beanspruecht werde. Bitte versuechs nomal.",
     "soldOutTitle": "Alli 100 Founder-Plätz sind vergeh",
     "soldOutDesc": "S'Founder-Programm isch voll, aber du chasch mit eme Standard-Plan wiitermache.",
-    "soldOutCta": "Abo-Plän aaluege"
+    "soldOutCta": "Abo-Plän aaluege",
+    "xmas": {
+      "soldOutDesc": "S Founder-Programm isch voll – aber die Wiehnacht chasch trotzdem günstiger debi si.",
+      "yearlyDealTitle": "Wiehnachts-Jahresabo",
+      "firstYear": "im erste Jahr",
+      "perYear": "/Jahr",
+      "thenYearly": "Denn {{price}}/Jahr · Endet am {{date}}",
+      "perMonthIntro": "/Monet für di erste {{months}} Mönet",
+      "cta": "Zum Wiehnachtsaagebot"
+    }
   },
   "founderBanner": {
     "badge": "Founder",
@@ -865,6 +952,12 @@
     "expired": "Din Founder-Zuegang isch abglaufe"
   },
   "decider": {
+    "xmas": {
+      "dc1": "D’Nochberschaft wärmt sich uf…",
+      "dc2": "Dini Afroge wärded iipackt…",
+      "dc3": "D’Liechterchetti wird entwirrt…",
+      "dc4": "Gli parat für d’Wiehnacht…"
+    },
     "dc1": "Dini Community verbinde…",
     "dc2": "Möglichkeite i de Nöchi finde…",
     "dc3": "Lüt debii unterstütze, Sache z’erledige…",
@@ -910,5 +1003,57 @@
     "allow": "Erlaube",
     "deny": "Nöd erlaube",
     "settingsToggle": "Nutzigsdate teile"
+  },
+  "purchaseSuccess": {
+    "xmas": {
+      "tag": "Zahlig erfolgriich",
+      "title": "Willkomme bi Premium.\nSchöni Wiehnacht vo Büez!",
+      "yearlyDeal": "Du hesch s Wiehnachts-Jahresabo. Dis erste Jahr choschtet {{price}}, denn verlängeret es sich am {{date}} für {{regular}}/Jahr.",
+      "yearly": "Du hesch s Jahresabo. Es verlängeret sich am {{date}} für {{regular}}/Jahr.",
+      "monthly": "Du hesch s Monetsabo: {{intro}}/Monet für di erste {{months}} Mönet, denn {{regular}}/Monet.",
+      "cta": "Los gahts",
+      "post": "Feschttagsufgab poste"
+    }
+  },
+  "drawer": {
+    "xmas": {
+      "monthlyPlan": "Monetsabo",
+      "yearlyPlan": "Jahresabo",
+      "founderPlan": "Founder",
+      "freePlan": "Gratis",
+      "dealPill": "Wiehnachtsaagebot"
+    }
+  },
+  "emptyStates": {
+    "xmas": {
+      "home": {
+        "title": "Ganz still uf de verschneite Strass",
+        "subtitle": "Grad kei Aafrage i dinere Nöchi. Lueg bald wieder ine, d Wiehnachtshälfer sind unterwägs."
+      },
+      "myRequests": {
+        "title": "Din Wunschzettel isch leer",
+        "subtitle": "Erstell dini erschti Aafrag und lah dir vo Nachbare feschtlich hälfe."
+      },
+      "accepted": {
+        "title": "No kei Ufgabe aagnoh",
+        "subtitle": "Wähl e Aafrag i dinere Nöchi und verteil chli Wiehnachtsfreud."
+      },
+      "reviews": {
+        "title": "No kei Bewertige under em Baum",
+        "subtitle": "Hilf dä Saison emne Nachbar, d liebe Wort landed dänn da."
+      },
+      "completed": {
+        "title": "No kei erledigti Hilf",
+        "subtitle": "Jedi Ufgab, wo du dä Saison erledigsch, wird da schön iipackt."
+      },
+      "notifications": {
+        "title": "Ruhe am Nordpol",
+        "subtitle": "No kei Benachrichtigunge. Mir mälded eus, sobald öppis ichunt."
+      },
+      "topUsers": {
+        "title": "Kei Hälfer gfunde",
+        "subtitle": "Probier en andere Name, vilicht verstecked sich d Wichtel."
+      }
+    }
   }
 }

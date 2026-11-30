@@ -23,81 +23,143 @@ import { Icons } from "../config/theme";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import {OnboardingGradients} from "../config/Gradients";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasOnboarding from "../components/christmas/ChristmasOnboarding";
 
-function Onboarding(props) {
+function Onboarding(props: { navigation: any }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const { t } = useTranslation();
   const { theme } = useAppTheme();
+  // Evaluated once per mount so the layout can't switch mid-onboarding.
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
 
   useEffect(() => {
     console.log(i18n.isInitialized);
   }, []);
 
   const onboardingData = [
-    {
-      image: Icons.onBoarding1,
-      title: `${t("onBoarding.onBoarding1.Title")}`,
-      description: `${t("onBoarding.onBoarding1.Desc")}`,
-      lottie: require("../../assets/lottie/firstv2.json"),
-    },
+    isChristmas
+      ? {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding1.Title")}`,
+          description: `${t("onBoarding.xmas.onBoarding1Desc")}`,
+          tag: `${t("onBoarding.xmas.tag")}`,
+          lottie: require("../../assets/lottie/christmas-onboarding-1.json"),
+          // Frames 0–30 are a build-in intro (frame 0 is empty): play it once,
+          // then loop the finished scene.
+          loopFrom: 31,
+          loopTo: 450,
+        }
+      : {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding1.Title")}`,
+          description: `${t("onBoarding.onBoarding1.Desc")}`,
+          lottie: require("../../assets/lottie/firstv2.json"),
+        },
 
-    {
-      image: Icons.onBoarding1,
-      title: `${t("onBoarding.onBoarding2.Title")}`,
-      description: `${t("onBoarding.onBoarding2.Desc")}`,
-      lottie: require("../../assets/lottie/OnBoarding1.json"),
-    },
-    {
-      image: Icons.onBoarding1,
-      title: `${t("onBoarding.onBoarding3.Title")}`,
-      description: `${t("onBoarding.onBoarding3.Desc")}`,
-      lottie: require("../../assets/lottie/chatMob.json"),
-    },
-    {
-      image: Icons.onBoarding2,
-      title: `${t("onBoarding.onBoarding4.Title")}`,
-      description: `${t("onBoarding.onBoarding4.Desc")}`,
-      lottie: require("../../assets/lottie/gift2.json"),
-    },
-    {
-      image: Icons.onBoarding3,
-      title: `${t("onBoarding.onBoarding5.Title")}`,
-      description: `${t("onBoarding.onBoarding5.Desc")}`,
-      lottie: require("../../assets/lottie/pay1.json"),
-    },
+    isChristmas
+      ? {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding2.Title")}`,
+          description: `${t("onBoarding.xmas.onBoarding2Desc")}`,
+          // Full scene from frame 0 and loops seamlessly — plain loop.
+          lottie: require("../../assets/lottie/christmas-onboarding-2.json"),
+        }
+      : {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding2.Title")}`,
+          description: `${t("onBoarding.onBoarding2.Desc")}`,
+          lottie: require("../../assets/lottie/OnBoarding1.json"),
+        },
+    isChristmas
+      ? {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding3.Title")}`,
+          description: `${t("onBoarding.xmas.onBoarding3Desc")}`,
+          // 750 × 500 landscape scene; padded like the other slides.
+          lottie: require("../../assets/lottie/christmas-onboarding-3.json"),
+          aspectRatio: 750 / 500,
+        }
+      : {
+          image: Icons.onBoarding1,
+          title: `${t("onBoarding.onBoarding3.Title")}`,
+          description: `${t("onBoarding.onBoarding3.Desc")}`,
+          lottie: require("../../assets/lottie/chatMob.json"),
+        },
+    isChristmas
+      ? {
+          image: Icons.onBoarding2,
+          title: `${t("onBoarding.onBoarding4.Title")}`,
+          description: `${t("onBoarding.onBoarding4.Desc")}`,
+          tag: `${t("founderIntro.badge")}`,
+          tagTone: "gold" as const,
+          // 750 × 500 landscape scene; padded like the other slides.
+          lottie: require("../../assets/lottie/christmas-onboarding-4.json"),
+          aspectRatio: 750 / 500,
+        }
+      : {
+          image: Icons.onBoarding2,
+          title: `${t("onBoarding.onBoarding4.Title")}`,
+          description: `${t("onBoarding.onBoarding4.Desc")}`,
+          lottie: require("../../assets/lottie/gift2.json"),
+        },
+    // TODO: slide 5 (subscription) hidden for now; restore when its new design is ready.
+    // {
+    //   image: Icons.onBoarding3,
+    //   title: `${t("onBoarding.onBoarding5.Title")}`,
+    //   description: `${t("onBoarding.onBoarding5.Desc")}`,
+    //   lottie: require("../../assets/lottie/pay1.json"),
+    // },
   ];
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
       toValue: 1,
       duration: 400,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start();
   }, []);
 
+  const isAnimatingSlide = useRef(false);
+
+  // Fade the current slide out, swap, fade the next one in (native driver).
+  const goToSlide = (index: number) => {
+    if (index === activeIndex || isAnimatingSlide.current) return;
+    // Christmas layout runs its own crossfade/slide + staggered text, so it
+    // switches immediately (no fade-to-blank in between).
+    if (isChristmas) {
+      setActiveIndex(index);
+      return;
+    }
+    isAnimatingSlide.current = true;
+    Animated.timing(fadeAnim, {
+      toValue: 0,
+      duration: 250,
+      useNativeDriver: true,
+    }).start(() => {
+      setActiveIndex(index);
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 350,
+        useNativeDriver: true,
+      }).start(() => {
+        isAnimatingSlide.current = false;
+      });
+    });
+  };
+
   const handleNext = () => {
     if (activeIndex < onboardingData.length - 1) {
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 400,
-        useNativeDriver: false,
-      }).start(() => {
-        setActiveIndex(activeIndex + 1);
-        Animated.timing(fadeAnim, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: false,
-        }).start();
-      });
+      goToSlide(activeIndex + 1);
     } else {
       props.navigation.navigate("Login");
     }
     SecureStore.setItemAsync("onboard", "1");
   };
 
-  const handleDotPress = (index: any) => {
-    setActiveIndex(index);
+  const handleDotPress = (index: number) => {
+    goToSlide(index);
   };
 
   const renderDots = () => {
@@ -128,6 +190,23 @@ function Onboarding(props) {
       useNativeDriver: true,
     }).start();
   }, [activeIndex]);
+
+  if (isChristmas) {
+    const isLast = activeIndex === onboardingData.length - 1;
+    return (
+      <ChristmasOnboarding
+        slides={onboardingData}
+        activeIndex={activeIndex}
+        fadeAnim={fadeAnim}
+        isDark={theme.mode === "dark"}
+        skipLabel={t("buttons.skip")}
+        nextLabel={isLast ? t("buttons.start") : t("buttons.next")}
+        onNext={handleNext}
+        onSkip={() => props.navigation.navigate("Login")}
+        onDotPress={handleDotPress}
+      />
+    );
+  }
 
   return (
     <Screen style={[styles.screen, { backgroundColor: theme.white }]}>

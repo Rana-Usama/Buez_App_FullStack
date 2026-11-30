@@ -30,6 +30,9 @@ import {
   FounderStats,
 } from "../services/Founder.service";
 import Colors from "../config/Colors";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasFounderIntro from "../components/christmas/ChristmasFounderIntro";
+import ChristmasFounderSoldOut from "../components/christmas/ChristmasFounderSoldOut";
 
 // Cap content width so the layout stays elegant on tablets / large devices.
 const CONTENT_MAX_WIDTH = 560;
@@ -194,11 +197,7 @@ const FounderIntro = ({ navigation }: any) => {
   const { userData } = useUser();
   const insets = useSafeAreaInsets();
   const isDark = theme.mode === "dark";
-
-  // The footer is position:absolute / bottom:0, and targetSdk 35 (Android 15)
-  // forces edge-to-edge — so it draws underneath the gesture bar / nav bar and
-  // clips the CTA on Samsung devices. Pad by the real inset, with a floor that
-  // preserves the previous spacing where no inset is reported.
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const footerPaddingBottom = Math.max(
     insets.bottom + RFPercentage(1.5),
     Platform.OS === "ios" ? RFPercentage(4.5) : RFPercentage(2.8),
@@ -366,6 +365,34 @@ const FounderIntro = ({ navigation }: any) => {
     }
   };
 
+  if (isChristmas && soldOut) {
+    return (
+      <ChristmasFounderSoldOut
+        busy={claiming}
+        onContinue={handleContinueToPlans}
+      />
+    );
+  }
+
+  if (isChristmas) {
+    return (
+      <ChristmasFounderIntro
+        t={t}
+        loading={loading}
+        claiming={claiming}
+        soldOut={soldOut}
+        total={total}
+        filled={filled}
+        remaining={remaining}
+        yourNumber={yourNumber}
+        progressWidth={progressWidth}
+        headerOpacity={headerOpacity}
+        onClaim={handleClaim}
+        onContinueToPlans={handleContinueToPlans}
+      />
+    );
+  }
+
   return (
     <View style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar
@@ -381,8 +408,6 @@ const FounderIntro = ({ navigation }: any) => {
           {
             paddingTop:
               Platform.OS === "ios" ? RFPercentage(7) : RFPercentage(8),
-            // Keep the scroll content clear of the (now inset-aware) absolute
-            // footer, so the last card isn't hidden behind it.
             paddingBottom: RFPercentage(16) + insets.bottom,
           },
         ]}

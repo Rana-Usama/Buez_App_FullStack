@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -39,6 +39,10 @@ import { serverTimestamp } from "firebase/firestore";
 import { LinearGradient } from "expo-linear-gradient";
 import { identifyCurrentUser } from "../observability/identity";
 import { trackEvent } from "../observability/events";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasAuthHeader, {
+  ChristmasAuthGreeting,
+} from "../components/christmas/ChristmasAuthHeader";
 
 function Signup({ navigation }: any) {
   const { t } = useTranslation();
@@ -62,6 +66,9 @@ function Signup({ navigation }: any) {
   const [expoPushToken, setExpoPushToken] = useState<string | null>(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const { theme } = useAppTheme();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+  // Christmas band runs under the status bar, so skip Screen's top safe area.
+  const ScreenContainer: React.ComponentType<any> = isChristmas ? View : Screen;
   const [deviceId, setDeviceId] = useState("");
 
   useEffect(() => {
@@ -142,12 +149,15 @@ function Signup({ navigation }: any) {
   };
 
   return (
-    <Screen style={[styles.screen, { backgroundColor: theme.white }]}>
+    <ScreenContainer style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar
-        barStyle={theme.mode === "dark" ? "light-content" : "dark-content"}
+        barStyle={
+          isChristmas || theme.mode === "dark" ? "light-content" : "dark-content"
+        }
         backgroundColor={"transparent"}
         translucent
       />
+      {!isChristmas && (
       <LinearGradient
         colors={[
           Colors.blue7,
@@ -162,19 +172,33 @@ function Signup({ navigation }: any) {
         locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
         style={styles.meshGradientTopLeft}
       />
+      )}
 
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Image
-          style={theme.mode === "dark" ? styles.darkImg : styles.logo}
-          source={theme.mode === "dark" ? Icons.dark_logo : Icons.logo}
-        />
-        <Text style={[styles.welcomeText, { color: theme.heading }]}>{`${t(
-          "signup.txt1",
-        )}`}</Text>
+        {isChristmas ? (
+          <>
+            <ChristmasAuthHeader />
+            <ChristmasAuthGreeting
+              title={`${t("signup.txt1")}`}
+              greeting={t("login.xmas.greeting")}
+              isDark={theme.mode === "dark"}
+            />
+          </>
+        ) : (
+          <>
+            <Image
+              style={theme.mode === "dark" ? styles.darkImg : styles.logo}
+              source={theme.mode === "dark" ? Icons.dark_logo : Icons.logo}
+            />
+            <Text style={[styles.welcomeText, { color: theme.heading }]}>{`${t(
+              "signup.txt1",
+            )}`}</Text>
+          </>
+        )}
 
         <Formik
           initialValues={{
@@ -402,7 +426,7 @@ function Signup({ navigation }: any) {
           </TouchableWithoutFeedback>
         </BlurView>
       </Modal>
-    </Screen>
+    </ScreenContainer>
   );
 }
 

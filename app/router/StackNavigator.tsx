@@ -34,6 +34,7 @@ import InitialScreen from "../screens/InitialScreen";
 import DeciderScreen from "../screens/DeciderScreen";
 import TabNavigator from "./BottomNavigator";
 import SubscriptionV2 from "../screens/SubscriptionV2";
+import ChristmasPurchaseSuccess from "../screens/ChristmasPurchaseSuccess";
 import CancelSubscription from "../screens/CancelSubscription";
 import Location from "../screens/Location";
 import Language from "../screens/Language";
@@ -142,6 +143,11 @@ const StackNavigator = () => {
         {/* Other screens */}
         <Stack.Screen name="Subscription" component={Subscription} />
         <Stack.Screen name="SubscriptionV2" component={SubscriptionV2} />
+        <Stack.Screen
+          name="ChristmasPurchaseSuccess"
+          component={ChristmasPurchaseSuccess}
+          options={{ gestureEnabled: false }}
+        />
         <Stack.Screen
           name="CancelSubscription"
           component={CancelSubscription}

@@ -38,12 +38,25 @@ import CustomNav from "../components/common/CustomNav";
 import { LinearGradient } from "expo-linear-gradient";
 import Feather from "@expo/vector-icons/Feather";
 import { trackEvent } from "../observability/events";
+import {
+  isChristmasCampaignActive,
+  isChristmasYearlyDealActive,
+} from "../config/christmas";
+import ChristmasUpgradePlan from "../components/christmas/ChristmasUpgradePlan";
+import {
+  DUMMY_MONTHLY_SUBSCRIBER,
+  USE_SUBSCRIPTION_DUMMY_DATA,
+} from "../dev/subscriptionDummyData";
 
 const { width: screenWidth } = Dimensions.get("window");
 
 function UpgradePlan(props) {
   const { t } = useTranslation();
-  const { userData } = useUser();
+  const { userData: realUserData } = useUser();
+  // TEMP dummy data for UI testing (dev only) — see dev/subscriptionDummyData.
+  const userData = USE_SUBSCRIPTION_DUMMY_DATA
+    ? { ...realUserData, ...DUMMY_MONTHLY_SUBSCRIBER }
+    : realUserData;
   const userId = getAuth()?.currentUser?.uid;
   const firestore = getFirestore();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
@@ -52,6 +65,10 @@ function UpgradePlan(props) {
   const flatListRef = useRef(null);
   const navigation = useNavigation();
   const isDark = theme.mode === "dark";
+  // Christmas Yearly layout while the campaign and the $59 deal run.
+  const showChristmas = useRef(
+    isChristmasCampaignActive() && isChristmasYearlyDealActive(),
+  ).current;
 
   // ── ALL ORIGINAL LOGIC — UNTOUCHED ────────────────────────────────────────
 
@@ -148,6 +165,17 @@ function UpgradePlan(props) {
   };
 
   const openPaymentSheet = async () => {
+    if (USE_SUBSCRIPTION_DUMMY_DATA) {
+      // Dummy data: skip Stripe, just walk through the success UI.
+      Toast.show({ type: "info", text1: "Dummy data: payment skipped" });
+      if (isChristmasCampaignActive()) {
+        props.navigation.navigate("ChristmasPurchaseSuccess", {
+          plan: "yearly",
+          next: "TabNavigator",
+        });
+      }
+      return;
+    }
     setLoading(true);
     const setupData = await fetchSetupIntent();
     if (!setupData) return;
@@ -202,12 +230,20 @@ function UpgradePlan(props) {
         );
         await saveSubscription(userId, result?.subscriptionId);
         trackEvent("subscription_upgraded", { plan: "yearly" });
-        Toast.show({
-          type: "success",
-          text1: t("toast.upgradePlan.upgradeSuccess"),
-          text2: t("toast.upgradePlan.nowOnYearly"),
-        });
-        props.navigation.navigate("TabNavigator");
+        if (isChristmasCampaignActive()) {
+          // Christmas success screen replaces the toast, then Home.
+          props.navigation.navigate("ChristmasPurchaseSuccess", {
+            plan: "yearly",
+            next: "TabNavigator",
+          });
+        } else {
+          Toast.show({
+            type: "success",
+            text1: t("toast.upgradePlan.upgradeSuccess"),
+            text2: t("toast.upgradePlan.nowOnYearly"),
+          });
+          props.navigation.navigate("TabNavigator");
+        }
       } else {
         Toast.show({
           type: "error",
@@ -249,7 +285,7 @@ function UpgradePlan(props) {
     percent: Math.round(savingsPercentage),
   });
 
-    const yearlySavings = {
+  const yearlySavings = {
     monthlyCost: formatCurrency(firstYearMonthlyCost, userCurrency),
     yearlyCost: formatCurrency(yearlyPrice, userCurrency),
     savings: formatCurrency(savingsAmount, userCurrency),
@@ -294,7 +330,6 @@ function UpgradePlan(props) {
     },
   ];
 
-
   // ── PLAN CARD RENDERER ─────────────────────────────────────────────────────
   const renderPlanCard = ({ item, index }) => {
     const accentColor = item.current ? Colors.success2 : Colors.secondary;
@@ -321,7 +356,9 @@ function UpgradePlan(props) {
         {/* Top accent bar */}
         <LinearGradient
           colors={
-            item.current ? [Colors.primary, Colors.success2] : [Colors.primary, Colors.secondary]
+            item.current
+              ? [Colors.primary, Colors.success2]
+              : [Colors.primary, Colors.secondary]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
@@ -439,7 +476,9 @@ function UpgradePlan(props) {
               <Text
                 style={[
                   styles.period,
-                  { color: isDark ? Colors.blue2 : Colors.inputFieldPlaceholder },
+                  {
+                    color: isDark ? Colors.blue2 : Colors.inputFieldPlaceholder,
+                  },
                 ]}
               >
                 {item.period}
@@ -447,7 +486,6 @@ function UpgradePlan(props) {
             </View>
           </View>
 
-         
           {item.id === "monthly" && showIntroNote && (
             <>
               <Text
@@ -495,7 +533,11 @@ function UpgradePlan(props) {
               <Text
                 style={[
                   styles.originalPrice,
-                  { color: isDark ? Colors.blue22 : Colors.inputFieldPlaceholder },
+                  {
+                    color: isDark
+                      ? Colors.blue22
+                      : Colors.inputFieldPlaceholder,
+                  },
                 ]}
               >
                 {item.originalPrice}
@@ -557,7 +599,11 @@ function UpgradePlan(props) {
                   <ActivityIndicator size="small" color={Colors.white} />
                 ) : (
                   <>
-                    <Feather name="zap" size={RFPercentage(1.7)} color={Colors.white} />
+                    <Feather
+                      name="zap"
+                      size={RFPercentage(1.7)}
+                      color={Colors.white}
+                    />
                     <Text style={styles.upgradeBtnText} numberOfLines={1}>
                       {t("upgradePlan.upgradeNow") || "Upgrade Now"}
                     </Text>
@@ -581,6 +627,18 @@ function UpgradePlan(props) {
   };
 
   // ─── Render ────────────────────────────────────────────────────────────────
+  if (showChristmas) {
+    return (
+      <ChristmasUpgradePlan
+        monthlyPrice={monthlyCardPrice}
+        onUpgrade={openPaymentSheet}
+        onBack={() => navigation.goBack()}
+        loading={loading}
+        isDark={isDark}
+      />
+    );
+  }
+
   return (
     <View style={[styles.screen, { backgroundColor: theme.white }]}>
       <StatusBar
@@ -627,9 +685,7 @@ function UpgradePlan(props) {
                 },
               ]}
             >
-              <View
-                style={[styles.sectionDotInner, styles.view2]}
-              />
+              <View style={[styles.sectionDotInner, styles.view2]} />
             </View>
             <Text
               style={[
@@ -674,9 +730,7 @@ function UpgradePlan(props) {
                 ]}
               >
                 <View style={styles.compRowLeft}>
-                  <View
-                    style={[styles.compDot, styles.view2]}
-                  />
+                  <View style={[styles.compDot, styles.view2]} />
                   <Text
                     style={[
                       styles.compLabel,
@@ -708,9 +762,7 @@ function UpgradePlan(props) {
                 ]}
               >
                 <View style={styles.compRowLeft}>
-                  <View
-                    style={[styles.compDot, styles.view3]}
-                  />
+                  <View style={[styles.compDot, styles.view3]} />
                   <Text
                     style={[
                       styles.compLabel,
@@ -728,9 +780,7 @@ function UpgradePlan(props) {
               {/* Total savings row */}
               <View style={[styles.compRow, styles.view4]}>
                 <View style={styles.compRowLeft}>
-                  <View
-                    style={[styles.compDot, styles.view5]}
-                  />
+                  <View style={[styles.compDot, styles.view5]} />
                   <Text
                     style={[
                       styles.compLabel,
@@ -766,9 +816,7 @@ function UpgradePlan(props) {
                 },
               ]}
             >
-              <View
-                style={[styles.sectionDotInner, styles.view3]}
-              />
+              <View style={[styles.sectionDotInner, styles.view3]} />
             </View>
             <Text
               style={[

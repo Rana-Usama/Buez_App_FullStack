@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Side drawer – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: rgba(13,15,28,0.55); display: flex; overflow: hidden">
+  <div style="width: 300px; height: 100%; background: #fff; color: #1F2433; display: flex; flex-direction: column; border-radius: 0 28px 28px 0; overflow: hidden">
+    <!-- Festive header strip -->
+    <div style="position: relative; background: #253275; color: #fff; padding: 28px 20px 22px; overflow: hidden">
+      <sc-for list="{{snow}}" as="f" hint-placeholder-count="10"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+      <svg width="300" height="40" viewBox="0 0 300 40" aria-hidden="true" style="position: absolute; top: 0; left: 0">
+        <path d="M0 8 Q150 30 300 8" stroke="rgba(255,255,255,0.3)" fill="none"/>
+        <circle cx="30" cy="13" r="3.5" fill="#C8283C"/><circle cx="80" cy="19" r="3.5" fill="#E8B84A"/><circle cx="130" cy="22" r="3.5" fill="#1F6B4F"/><circle cx="180" cy="22" r="3.5" fill="#DD53A8"/><circle cx="230" cy="19" r="3.5" fill="#E8B84A"/><circle cx="275" cy="13" r="3.5" fill="#C8283C"/>
+      </svg>
+      <div style="position: relative; display: flex; align-items: center; gap: 12px; margin-top: 8px">
+        <span style="width: 52px; height: 52px; border-radius: 26px; background: #4557B0; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">AK</span>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">Anna K.</span><span style="font-size: 11px; color: #E8B84A">Monthly plan</span></div>
+      </div>
+      <svg width="60" height="70" viewBox="0 0 60 70" aria-hidden="true" style="position: absolute; right: 12px; bottom: 4px">
+        <polygon points="30,10 44,32 38,32 50,54 10,54 22,32 16,32" fill="#1F6B4F"/><rect x="26" y="54" width="8" height="8" fill="#7A4E2D"/>
+        <path d="M30 0l2.6 5.4 5.9.9-4.3 4.1 1 5.9L30 13.5l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z" fill="#E8B84A"/>
+      </svg>
+    </div>
+
+    <nav aria-label="Account" style="flex: 1; padding: 10px 12px; display: flex; flex-direction: column">
+      <sc-for list="{{items}}" as="i" hint-placeholder-count="7">
+        <a href="{{i.href}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 10px; border-radius: 12px; text-decoration: none; color: #1F2433; font-size: 14px">
+          <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; background: #F1F3F5"></span>{{i.t}}</span>
+          <sc-if value="{{i.pill}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 10px; font-weight: 600; color: #fff; background: #C8283C; padding: 3px 8px; border-radius: 999px">Christmas deal</span>
+          </sc-if>
+        </a>
+      </sc-for>
+    </nav>
+    <div style="padding: 12px 22px 24px; font-size: 11px; color: #94A3B8">Version 2.0 · BUEZ. All rights reserved.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[20,40,4],[70,90,3],[150,40,4],[120,110,3],[200,70,3],[240,30,4],[260,110,3],[30,120,3],[180,130,3],[100,60,3]];
+    return {
+      snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#fff;opacity:0.5' })),
+      items: [
+        { t: 'Profile', href: 'Profile.dc.html', pill: false },
+        { t: 'Rating & Reviews', href: '#', pill: false },
+        { t: 'Completed Help', href: '#', pill: false },
+        { t: 'Accepted Tasks', href: '#', pill: false },
+        { t: 'Upgrade Plan', href: 'UpgradePlan.dc.html', pill: true },
+        { t: 'Cancel Subscription', href: 'MySubscription.dc.html', pill: false },
+        { t: 'Terms & Conditions', href: '#', pill: false },
+        { t: 'Logout', href: '#', pill: false }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Login – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #FFFFFF; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <!-- Thin festive band (only campaign change) -->
+  <div style="position: relative; height: 150px; background: #253275; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+    <sc-for list="{{snow}}" as="f" hint-placeholder-count="12"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+    <svg width="390" height="150" viewBox="0 0 390 150" aria-hidden="true" style="position: absolute; inset: 0">
+      <path d="M0 18 Q195 46 390 18" stroke="rgba(255,255,255,0.3)" fill="none"/>
+      <circle cx="40" cy="24" r="4" fill="#C8283C"/><circle cx="90" cy="30" r="4" fill="#E8B84A"/><circle cx="140" cy="34" r="4" fill="#1F6B4F"/><circle cx="195" cy="35" r="4" fill="#DD53A8"/><circle cx="250" cy="34" r="4" fill="#E8B84A"/><circle cx="300" cy="30" r="4" fill="#C8283C"/><circle cx="350" cy="24" r="4" fill="#1F6B4F"/>
+      <path d="M0 130 Q195 105 390 130 V150 H0z" fill="#fff"/>
+    </svg>
+    <div style="position: relative; width: 64px; height: 64px; border-radius: 18px; background: #fff; color: #253275; font-weight: 700; font-size: 44px; display: flex; align-items: center; justify-content: center; line-height: 1; margin-top: 10px">b</div>
+  </div>
+
+  <div style="padding: 10px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #253275">Welcome Back</h1>
+      <span style="font-size: 13px; color: #C8283C; font-weight: 500">Merry Christmas!</span>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #475569">Email
+      <input type="email" placeholder="you@example.com" style="height: 50px; border: 1px solid #DEDEDE; border-radius: 14px; background: #F9FAFB; padding: 0 14px; font-family: inherit; font-size: 14px">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #475569">Password
+      <input type="password" placeholder="••••••••" style="height: 50px; border: 1px solid #DEDEDE; border-radius: 14px; background: #F9FAFB; padding: 0 14px; font-family: inherit; font-size: 14px">
+    </label>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px">
+      <label style="display: flex; align-items: center; gap: 6px; color: #475569"><input type="checkbox" style="width: 18px; height: 18px">Remember me?</label>
+      <a href="#" style="text-decoration: none; font-weight: 500">Forgot Password?</a>
+    </div>
+    <button style="height: 52px; border: 0; border-radius: 16px; background: #253275; color: #fff; font-family: inherit; font-size: 15px; font-weight: 600">Login</button>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #94A3B8"><span style="flex: 1; height: 1px; background: #E6EAF2"></span>or login with<span style="flex: 1; height: 1px; background: #E6EAF2"></span></div>
+    <div style="display: flex; gap: 12px">
+      <button style="flex: 1; height: 50px; border: 1px solid #DEDEDE; border-radius: 14px; background: #fff; font-family: inherit; font-size: 14px; font-weight: 500; color: #1F2433">Google</button>
+      <button style="flex: 1; height: 50px; border: 1px solid #DEDEDE; border-radius: 14px; background: #fff; font-family: inherit; font-size: 14px; font-weight: 500; color: #1F2433">Apple</button>
+    </div>
+    <span style="text-align: center; font-size: 13px; color: #475569">Don't have an account? <a href="#" style="font-weight: 600; text-decoration: none">Signup</a></span>
+    <span style="text-align: center; font-size: 11px; color: #94A3B8">Only the header band and greeting change. Form is untouched.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[20,60,4],[70,100,3],[330,70,4],[300,110,3],[120,80,3],[260,60,4],[360,40,3],[30,110,3],[170,110,3],[230,100,3],[100,50,4],[210,60,3]];
+    return { snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#fff;opacity:0.5' })) };
+  }
+}
+</script>
+</body>
+</html>

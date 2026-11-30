@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Onboarding 4 – Founder Program</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 28px 24px 36px">
+  <sc-for list="{{snow}}" as="f" hint-placeholder-count="18"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+  <div style="position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div style="width: 36px; height: 36px; border-radius: 10px; background: #253275; color: #fff; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; line-height: 1">b</div>
+      <span style="font-weight: 600; font-size: 16px; color: #253275">Büez</span>
+    </div>
+    <a href="Onboarding-Offer.dc.html" style="font-size: 14px; color: #475569; text-decoration: none; padding: 10px 4px">Skip</a>
+  </div>
+
+  <div style="position: relative; margin-top: 36px; width: 330px; height: 330px; border-radius: 165px; background: #253275; overflow: hidden; display: flex; align-items: center; justify-content: center">
+    <svg width="330" height="330" viewBox="0 0 330 330" aria-hidden="true" style="position: absolute; inset: 0">
+      <path d="M0 270 Q165 230 330 270 V330 H0z" fill="#F6F8FC"/>
+      <path d="M70 80l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#E8B84A"/><path d="M256 70l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#E8B84A"/>
+      <circle cx="165" cy="150" r="74" fill="#E8B84A" opacity="0.18"/>
+      <circle cx="165" cy="150" r="54" fill="#E8B84A"/>
+      <path d="M165 112l9 18.4 20.2 2.9-14.6 14.3 3.4 20.1L165 158.2l-18 9.5 3.4-20.1-14.6-14.3 20.2-2.9z" fill="#fff"/>
+      <path d="M140 196 L130 236 L148 226 L158 242 L165 200Z M190 196 L200 236 L182 226 L172 242 L165 200Z" fill="#C8283C"/>
+    </svg>
+  </div>
+
+  <div style="position: relative; margin-top: 34px; text-align: center; display: flex; flex-direction: column; gap: 12px">
+    <span style="align-self: center; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #9A6A00; background: #E8B84A33; padding: 4px 12px; border-radius: 999px">LIMITED · FIRST 100</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #253275">Join the Founder Program</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #475569">Be one of the first 100 Buez Founders and enjoy 60 days of full access, completely free.</p>
+    <span style="font-size: 11px; color: #64748B">Copy unchanged · festive frame only · hidden when slots are sold out</span>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; gap: 6px" aria-label="Slide 4 of 5">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 22px; height: 8px; border-radius: 4px; background: #253275"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+    </div>
+    <a href="Onboarding-Offer.dc.html" style="background: #253275; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 16px">Next</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[20,90,5],[70,60,3],[350,120,4],[30,420,4],[360,400,3],[60,520,5],[330,560,4],[14,640,3],[370,680,4],[200,470,3],[110,600,3],[290,630,5],[180,700,3],[40,760,4],[340,760,3],[250,20,4],[150,80,3],[300,70,3]];
+    return { snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#AEB8D9;opacity:0.6' })) };
+  }
+}
+</script>
+</body>
+</html>

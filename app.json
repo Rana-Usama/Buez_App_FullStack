@@ -12,12 +12,12 @@
       "icon": "./assets/notification-icon.png"
     },
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splash-christmas.png",
       "resizeMode": "cover",
-      "backgroundColor": "#ffffff",
+      "backgroundColor": "#141A3D",
       "dark": {
-        "image": "./assets/Splash-dark.png",
-        "backgroundColor": "#000000"
+        "image": "./assets/splash-christmas.png",
+        "backgroundColor": "#141A3D"
       }
     },
     "ios": {

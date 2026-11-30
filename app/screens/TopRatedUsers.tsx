@@ -8,7 +8,12 @@ import {
   StatusBar,
 } from "react-native";
 import { Image } from "expo-image";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import LottieView from "lottie-react-native";
+import { isChristmasCampaignActive } from "../config/christmas";
+
+const SANTA_ANIMATION = require("../../assets/lottie/santa-animation.json");
+
 import { useAppTheme } from "../contexts/themeContext";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useTranslation } from "react-i18next";
@@ -38,6 +43,7 @@ type ApiUser = {
 const TopRatedUsers = ({ navigation }: any) => {
   const { theme } = useAppTheme();
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const dispatch = useDispatch();
   const selectedLocation = useSelector((state: any) => state.location);
 
@@ -514,10 +520,32 @@ const TopRatedUsers = ({ navigation }: any) => {
             filteredUsers.map((user) => <UserCard key={user.id} user={user} />)
           ) : (
             <View style={styles.center}>
-              <Ionicons name="search-outline" size={50} color={theme.border} />
-              <Text style={[styles.emptyText, { color: theme.grey }]}>
-                {t("profileRank.txt20")}
-              </Text>
+              {isChristmas ? (
+                <>
+                  <LottieView
+                    source={SANTA_ANIMATION}
+                    autoPlay
+                    loop
+                    resizeMode="contain"
+                    style={styles.emptyChristmasAnimation}
+                  />
+                  <Text
+                    style={[styles.emptyChristmasTitle, { color: theme.darkGrey }]}
+                  >
+                    {t("emptyStates.xmas.topUsers.title")}
+                  </Text>
+                  <Text style={[styles.emptyChristmasSubtitle, { color: theme.grey }]}>
+                    {t("emptyStates.xmas.topUsers.subtitle")}
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Ionicons name="search-outline" size={50} color={theme.border} />
+                  <Text style={[styles.emptyText, { color: theme.grey }]}>
+                    {t("profileRank.txt20")}
+                  </Text>
+                </>
+              )}
             </View>
           )}
         </View>
@@ -650,6 +678,27 @@ const styles = StyleSheet.create({
   },
   center: { alignItems: "center", justifyContent: "center", marginTop: 40 },
   emptyText: { marginTop: 10, fontSize: 14, fontFamily: "Poppins_400Regular" },
+  emptyChristmasAnimation: {
+    width: RFPercentage(22),
+    height: RFPercentage(22),
+  },
+  emptyChristmasTitle: {
+    marginTop: RFPercentage(1),
+    fontSize: RFPercentage(2.2),
+    fontFamily: "Poppins_600SemiBold",
+    textAlign: "center",
+    alignSelf: "stretch",
+    paddingHorizontal: RFPercentage(4),
+  },
+  emptyChristmasSubtitle: {
+    marginTop: RFPercentage(0.8),
+    fontSize: RFPercentage(1.65),
+    lineHeight: RFPercentage(2.4),
+    fontFamily: "Poppins_400Regular",
+    textAlign: "center",
+    alignSelf: "stretch",
+    paddingHorizontal: RFPercentage(4),
+  },
   scrollViewContentContainer: { gap: 8 },
 });
 

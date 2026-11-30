@@ -112,6 +112,12 @@
     }
   },
   "onBoarding": {
+    "xmas": {
+      "tag": "Help is the best gift",
+      "onBoarding1Desc": "This Christmas, help is closer than you think. Connect with neighbours ready to lend a hand.",
+      "onBoarding2Desc": "Tree to carry? Lights to hang? Share it and get responses from real people nearby.",
+      "onBoarding3Desc": "Keep track of your holiday requests, update your posts, and chat with helpers – all in one place."
+    },
     "onBoarding1": {
       "Title": "Welcome to Büez",
       "Desc": "Connect, collaborate, and grow – your network for professional support starts here."
@@ -138,7 +144,10 @@
     "txt2": "Remember me?",
     "txt3": "Forgot Password?",
     "txt4": "or login with",
-    "txt5": "Don't have an account?"
+    "txt5": "Don't have an account?",
+    "xmas": {
+      "greeting": "Merry Christmas!"
+    }
   },
   "signup": {
     "txt1": "Welcome!",
@@ -183,7 +192,17 @@
     "select": "Select",
     "introOfferDynamic": "{{price}}/mo for first {{months}} months",
     "saveLabel": "Save {{percent}}%",
-    "yearlySavingsCaption": "You save {{amount}} per year"
+    "yearlySavingsCaption": "You save {{amount}} per year",
+    "xmas": {
+      "title": "Choose your Buez plan",
+      "dealEnds": "Christmas deal ends {{date}}",
+      "benefit1": "Post daily chore requests",
+      "benefit2": "See requests nearby every day",
+      "benefit3": "Earn by helping your neighbours",
+      "benefit4": "Cancel anytime",
+      "note": "Secure payment · Cancel anytime",
+      "noteDeal": "Secure payment · Cancel anytime · Christmas price applies to the first year only"
+    }
   },
   "subscription": {
     "txt2": "Upgrade to Premium to unlock full access.",
@@ -206,7 +225,19 @@
     "txt9": "Nearby Requests",
     "txt10": "Compensation",
     "txt11": "No Record Found!",
-    "txt12": "Loading Requests..."
+    "txt12": "Loading Requests...",
+    "xmas": {
+      "dealTag": "Christmas deal",
+      "dealTitle": "Your first year for {{price}}",
+      "dealSub": "Then {{price}}/year · Ends {{date}}",
+      "dealCta": "See the deal",
+      "ideasTitle": "Holiday help ideas",
+      "new": "New",
+      "idea1": "Tree transport",
+      "idea2": "Decorating",
+      "idea3": "Gift wrapping",
+      "idea4": "Snow clearing"
+    }
   },
   "details": {
     "txt1": "Task Details",
@@ -320,7 +351,15 @@
     "validateStep2": "Please choose a date, time and estimated duration",
     "validateStep3": "Please add a description, location and compensation",
     "repostTitle": "Repost Request",
-    "reduceHelpersError": "You cannot reduce the number of helpers below the number of confirmed helpers."
+    "reduceHelpersError": "You cannot reduce the number of helpers below the number of confirmed helpers.",
+    "xmas": {
+      "title": "Holiday ideas",
+      "tree": "Christmas tree transport",
+      "decorating": "Decorating",
+      "gifts": "Gift wrapping",
+      "party": "Party cleanup",
+      "snow": "Snow clearing"
+    }
   },
   "messages": {
     "txt1": "Messages",
@@ -401,7 +440,17 @@
     "expiresOn": "Expires on {{date}}",
     "savingLabel": "Saving {{percent}}%",
     "currentPriceLabel": "Current price",
-    "afterIntroMonths": "After the first {{months}} months: {{price}}/month"
+    "afterIntroMonths": "After the first {{months}} months: {{price}}/month",
+    "xmas": {
+      "renewsAt": "Renews on {{date}} at {{price}}/year",
+      "renewsAtNoDate": "Renews at {{price}}/year after the first year",
+      "firstYearValue": "{{price}} / first year",
+      "perYearValue": "{{price}} / year",
+      "fromYear2": "From year 2",
+      "nextRenewal": "Next renewal",
+      "accessUntil": "Access until",
+      "cancelCta": "Cancel Subscription"
+    }
   },
   "chnagePassword": {
     "txt1": "Enter Old Password",
@@ -479,7 +528,11 @@
     "confirmApplicant": "Confirm",
     "confirmed": "Confirmed",
     "confirmedOn": "Confirmed on",
-    "txt5": "Accepted Tasks"
+    "txt5": "Accepted Tasks",
+    "xmas": {
+      "founderTitle": "Keep Buez after your Founder days",
+      "founderSub": "Christmas Yearly: {{price}} first year · until {{date}}"
+    }
   },
   "editProfile": {
     "txt1": "Enter your name",
@@ -656,6 +709,18 @@
         "q4": "Can I get a refund?",
         "a4": "Subscription fees are non-refundable, but you can cancel anytime to prevent future charges."
       }
+    },
+    "xmas": {
+      "title": "Christmas offer",
+      "until": "Until {{date}}",
+      "q1": "What is Christmas Yearly?",
+      "a1": "Your first year of Buez Yearly for {{deal}} instead of {{regular}}. It renews at {{regular}}/year after the first year.",
+      "q2": "How long is the offer available?",
+      "a2": "Until {{date}}. Subscribe to Christmas Yearly before then and you keep the {{deal}} price for your whole first year.",
+      "q3": "I already pay monthly. Can I switch?",
+      "a3": "Yes. Open “{{menu}}” from the side menu and choose Christmas Yearly to get the offer price for your first year.",
+      "q4": "Can I cancel?",
+      "a4": "Yes, you can cancel anytime. You keep Premium until the end of the period you've already paid for."
     }
   },
   "profileRank": {
@@ -727,7 +792,20 @@
     "whyUpgrade": "Why Upgrade to Yearly?",
     "saveMoney": "Save 36% compared to monthly billing",
     "oneTimePayment": "One-time payment, no monthly hassle",
-    "exclusiveFeatures": "Access to exclusive features"
+    "exclusiveFeatures": "Access to exclusive features",
+    "xmas": {
+      "pill": "Christmas deal · until {{date}}",
+      "title": "Switch to Christmas Yearly",
+      "subtitle": "Your first year for {{deal}} instead of {{regular}}",
+      "perMonthShort": "/mo",
+      "monthlyPerYear": "Monthly plan cost per year",
+      "dealFirstYear": "Christmas Yearly, first year",
+      "savingsYear1": "Your savings in year 1",
+      "note": "Then {{regular}}/year. Compared with the standard {{monthly}}/month price.",
+      "benefit1": "One payment, no monthly hassle",
+      "benefit2": "Same premium features",
+      "footer": "Deal ends {{date}} · Christmas price applies to the first year only"
+    }
   },
   "taskApplicants": {
     "title": "Task Applicants",
@@ -873,7 +951,16 @@
     "claimError": "Couldn't claim your Founder Spot. Please try again.",
     "soldOutTitle": "All 100 Founder spots have been claimed",
     "soldOutDesc": "The Founder Program is now full, but you can continue with a standard plan.",
-    "soldOutCta": "View Subscription Plans"
+    "soldOutCta": "View Subscription Plans",
+    "xmas": {
+      "soldOutDesc": "The Founder Program is now full, but this Christmas you can still join for less.",
+      "yearlyDealTitle": "Christmas Yearly",
+      "firstYear": "first year",
+      "perYear": "/year",
+      "thenYearly": "Then {{price}}/year · Ends {{date}}",
+      "perMonthIntro": "/mo for first {{months}} months",
+      "cta": "See the Christmas deal"
+    }
   },
   "founderBanner": {
     "badge": "Founder",
@@ -883,6 +970,12 @@
     "expired": "Your founder access has ended"
   },
   "decider": {
+    "xmas": {
+      "dc1": "Warming up the neighbourhood…",
+      "dc2": "Wrapping up your requests…",
+      "dc3": "Untangling the fairy lights…",
+      "dc4": "Almost ready for Christmas…"
+    },
     "dc1": "Connecting your community…",
     "dc2": "Finding opportunities nearby…",
     "dc3": "Helping people get things done…",
@@ -928,5 +1021,57 @@
     "allow": "Allow",
     "deny": "Don't allow",
     "settingsToggle": "Share usage analytics"
+  },
+  "purchaseSuccess": {
+    "xmas": {
+      "tag": "Payment successful",
+      "title": "Welcome to Premium.\nMerry Christmas from Buez!",
+      "yearlyDeal": "You're on Christmas Yearly. Your first year is {{price}}, then it renews at {{regular}}/year on {{date}}.",
+      "yearly": "You're on Yearly. It renews at {{regular}}/year on {{date}}.",
+      "monthly": "You're on Monthly: {{intro}}/month for the first {{months}} months, then {{regular}}/month.",
+      "cta": "Start exploring",
+      "post": "Post a holiday task"
+    }
+  },
+  "drawer": {
+    "xmas": {
+      "monthlyPlan": "Monthly plan",
+      "yearlyPlan": "Yearly plan",
+      "founderPlan": "Founder",
+      "freePlan": "Free plan",
+      "dealPill": "Christmas deal"
+    }
+  },
+  "emptyStates": {
+    "xmas": {
+      "home": {
+        "title": "All quiet on the snowy street",
+        "subtitle": "No requests nearby right now. Check back soon, holiday helpers are on their way."
+      },
+      "myRequests": {
+        "title": "Your wish list is empty",
+        "subtitle": "Post your first request and let a neighbour lend a festive hand."
+      },
+      "accepted": {
+        "title": "No tasks accepted yet",
+        "subtitle": "Pick a request nearby and spread a little holiday cheer."
+      },
+      "reviews": {
+        "title": "No reviews under the tree yet",
+        "subtitle": "Help a neighbour this season and the kind words will land right here."
+      },
+      "completed": {
+        "title": "No completed help yet",
+        "subtitle": "Every task you finish this season will be wrapped up here."
+      },
+      "notifications": {
+        "title": "It's quiet at the North Pole",
+        "subtitle": "No notifications yet. We'll let you know the moment something arrives."
+      },
+      "topUsers": {
+        "title": "No helpers found",
+        "subtitle": "Try another name, Santa's best helpers might be hiding."
+      }
+    }
   }
 }

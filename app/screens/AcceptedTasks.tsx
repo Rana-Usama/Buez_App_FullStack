@@ -1,4 +1,6 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
+import { isChristmasCampaignActive } from "../config/christmas";
+
 import {
   View,
   Text,
@@ -64,6 +66,7 @@ const DURATION_LABELS: Record<string, string> = {
 
 export default function AcceptedTasks({ navigation }:any) {
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const { theme } = useAppTheme();
   const currentUser = useUser();
   const currentUserId = getAuth().currentUser?.uid;
@@ -707,7 +710,17 @@ export default function AcceptedTasks({ navigation }:any) {
           style={styles.activityIndicator}
         />
       ) : records.length === 0 ? (
-        <NotFound title={`${t("home.txt11")}`} />
+        <NotFound
+          title={
+            isChristmas
+              ? t("emptyStates.xmas.accepted.title")
+              : `${t("home.txt11")}`
+          }
+          subtitle={
+            isChristmas ? t("emptyStates.xmas.accepted.subtitle") : undefined
+          }
+          christmas={isChristmas}
+        />
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}

@@ -35,6 +35,8 @@ import {
 import { useTranslation } from "react-i18next";
 import CustomNav from "../components/common/CustomNav";
 import AvatarInitials from "../components/common/DefaultAvatars";
+import LottieView from "lottie-react-native";
+import { isChristmasCampaignActive } from "../config/christmas";
 
 const getTargetLanguage = async () => {
   try {
@@ -92,6 +94,8 @@ interface Translations {
   cancelledTask?: string;
 }
 
+const SANTA_ANIMATION = require("../../assets/lottie/santa-animation.json");
+
 export default function Notifications({ navigation }) {
   const [lang, setLang] = useState("en");
   const [tr, setTr] = useState<Translations>({
@@ -137,6 +141,7 @@ export default function Notifications({ navigation }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const { notifications, markAsRead } = useNotifications();
   const { t } = useTranslation();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
 
   // Animation refs
   const animationValues = useRef({});
@@ -845,16 +850,36 @@ export default function Notifications({ navigation }) {
             removeClippedSubviews
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
-                <Ionicons
-                  name="notifications-off-outline"
-                  size={RFPercentage(8)}
-                  color={theme.darkGrey}
-                />
-                <Text style={[styles.emptyText, { color: theme.darkGrey }]}>
-                  {tr?.noNotifications || "No notifications yet."}
+                {isChristmas ? (
+                  <LottieView
+                    source={SANTA_ANIMATION}
+                    autoPlay
+                    loop
+                    resizeMode="contain"
+                    style={styles.emptyChristmasAnimation}
+                  />
+                ) : (
+                  <Ionicons
+                    name="notifications-off-outline"
+                    size={RFPercentage(8)}
+                    color={theme.darkGrey}
+                  />
+                )}
+                <Text
+                  style={[
+                    styles.emptyText,
+                    { color: theme.darkGrey },
+                    isChristmas && styles.emptyChristmasTitle,
+                  ]}
+                >
+                  {isChristmas
+                    ? t("emptyStates.xmas.notifications.title")
+                    : tr?.noNotifications || "No notifications yet."}
                 </Text>
                 <Text style={[styles.emptySubtext, { color: theme.grey }]}>
-                  {t("notifications.txt2")}
+                  {isChristmas
+                    ? t("emptyStates.xmas.notifications.subtitle")
+                    : t("notifications.txt2")}
                 </Text>
               </View>
             }
@@ -905,6 +930,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: RFPercentage(5),
     marginTop: RFPercentage(-2),
+  },
+  emptyChristmasAnimation: {
+    width: RFPercentage(24),
+    height: RFPercentage(24),
+  },
+  emptyChristmasTitle: {
+    fontSize: RFPercentage(2.2),
+    fontFamily: "Poppins_600SemiBold",
   },
   emptyText: {
     textAlign: "center",

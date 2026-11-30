@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Profile – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#253275}a:hover{color:#1A2358}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+
+  <!-- Night-sky header -->
+  <div style="position: relative; height: 220px; background: #141A3D; overflow: hidden; flex-shrink: 0">
+    <sc-for list="{{snow}}" as="f" hint-placeholder-count="16">
+      <div aria-hidden="true" style="{{f.s}}"></div>
+    </sc-for>
+    <svg width="390" height="220" viewBox="0 0 390 220" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+      <circle cx="320" cy="64" r="20" fill="#F6F8FC" opacity="0.85"/>
+      <polygon points="40,120 58,150 51,150 66,176 14,176 29,150 22,150" fill="#1F6B4F"/>
+      <polygon points="350,130 364,154 358,154 370,176 330,176 342,154 336,154" fill="#1F6B4F"/>
+      <path d="M40 112l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#E8B84A"/>
+      <path d="M0 186 Q195 150 390 186 V220 H0z" fill="#F6F8FC"/>
+    </svg>
+    <div style="position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span style="color: #fff; font-size: 18px; font-weight: 600">Profile</span>
+      <button aria-label="Edit profile" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="margin-top: -62px; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 20px">
+    <div style="width: 96px; height: 96px; border-radius: 48px; background: #4557B0; border: 4px solid #F6F8FC; color: #fff; font-size: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center">AK</div>
+    <span style="font-size: 20px; font-weight: 600; margin-top: 4px">Anna K.</span>
+    <div style="display: flex; gap: 6px">
+      <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: #253275; background: #2532751A; padding: 3px 10px; border-radius: 999px">BUEZER</span>
+      <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: #9A6A00; background: #E8B84A33; padding: 3px 10px; border-radius: 999px">FOUNDER</span>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <!-- Offer card (monthly / founder users only) -->
+    <div style="position: relative; background: #253275; color: #fff; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px; overflow: hidden">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" style="flex-shrink: 0">
+        <rect x="6" y="20" width="40" height="28" rx="4" fill="#C8283C"/><rect x="2" y="13" width="48" height="11" rx="3" fill="#E0394F"/>
+        <rect x="23" y="13" width="6" height="35" fill="#E8B84A"/>
+        <path d="M26 13C17 3 9 7 14 12Z" fill="#E8B84A"/><path d="M26 13C35 3 43 7 38 12Z" fill="#E8B84A"/>
+      </svg>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">Keep Buez after your Founder days</span>
+        <span style="font-size: 12px; color: #C9CFEE">Christmas Yearly: 59 first year · until 6 Jan</span>
+      </div>
+      <a href="Subscription.dc.html" aria-label="See the Christmas deal" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#253275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Stats (existing) -->
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 18px; font-weight: 700; color: #253275">[n]</span><span style="font-size: 11px; color: #64748B">Completed Help</span>
+      </div>
+      <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 18px; font-weight: 700; color: #253275">[n]</span><span style="font-size: 11px; color: #64748B">Accepted Tasks</span>
+      </div>
+      <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 18px; font-weight: 700; color: #253275">[n]</span><span style="font-size: 11px; color: #64748B">Reviews</span>
+      </div>
+    </div>
+
+    <!-- Menu (existing) -->
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 20px; overflow: hidden">
+      <sc-for list="{{menu}}" as="m" hint-placeholder-count="4">
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 0 16px; min-height: 52px; border-bottom: 1px solid #F1F5F9; text-decoration: none; color: #1F2433; font-size: 14px">
+          <span>{{m.t}}</span>
+          <sc-if value="{{m.pill}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 10px; font-weight: 600; color: #fff; background: #C8283C; padding: 3px 8px; border-radius: 999px">Christmas deal</span>
+          </sc-if>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[90,30,4],[150,90,3],[210,40,5],[260,110,3],[110,140,4],[200,120,3],[30,60,3],[370,100,4],[240,70,3],[70,90,3],[300,20,4],[180,10,3],[130,50,3],[280,140,4],[20,140,3],[350,30,3]];
+    return {
+      snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#fff;opacity:0.55' })),
+      menu: [
+        { t: 'Rating & Reviews', pill: false },
+        { t: 'Completed Help', pill: false },
+        { t: 'Accepted Tasks', pill: false },
+        { t: 'Upgrade Plan', pill: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

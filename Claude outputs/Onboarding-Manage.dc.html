@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Onboarding 3 – Manage and chat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 28px 24px 36px">
+  <sc-for list="{{snow}}" as="f" hint-placeholder-count="18"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+  <div style="position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div style="width: 36px; height: 36px; border-radius: 10px; background: #253275; color: #fff; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; line-height: 1">b</div>
+      <span style="font-weight: 600; font-size: 16px; color: #253275">Büez</span>
+    </div>
+    <a href="Onboarding-Offer.dc.html" style="font-size: 14px; color: #475569; text-decoration: none; padding: 10px 4px">Skip</a>
+  </div>
+
+  <div style="position: relative; margin-top: 36px; width: 330px; height: 330px; border-radius: 165px; background: #253275; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+    <svg width="330" height="330" viewBox="0 0 330 330" aria-hidden="true" style="position: absolute; inset: 0">
+      <path d="M60 70l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#E8B84A"/><path d="M262 60l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#E8B84A"/>
+      <path d="M0 270 Q165 230 330 270 V330 H0z" fill="#F6F8FC"/>
+    </svg>
+    <div style="position: relative; align-self: flex-start; margin-left: 50px; max-width: 180px; background: #fff; color: #1F2433; font-size: 12px; padding: 10px 12px; border-radius: 16px 16px 16px 4px">Hi! I can help with the tree on Saturday.</div>
+    <div style="position: relative; align-self: flex-end; margin-right: 50px; max-width: 180px; background: #4557B0; color: #fff; font-size: 12px; padding: 10px 12px; border-radius: 16px 16px 4px 16px">Perfect, see you at 10!</div>
+    <div style="position: relative; display: flex; gap: 10px; margin-top: 6px">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="16" width="32" height="24" rx="4" fill="#C8283C"/><rect x="2" y="10" width="40" height="9" rx="3" fill="#E0394F"/><rect x="19" y="10" width="6" height="30" fill="#E8B84A"/></svg>
+      <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3.1 6.4 7 1-5.1 5 1.2 7L12 17.1 5.8 20.4l1.2-7-5.1-5 7-1z" fill="#E8B84A"/></svg>
+    </div>
+  </div>
+
+  <div style="position: relative; margin-top: 34px; text-align: center; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #253275">Manage posts &amp; chat freely</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #475569">Keep track of your holiday requests, update your posts, and chat with helpers – all in one place.</p>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; gap: 6px" aria-label="Slide 3 of 5">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 22px; height: 8px; border-radius: 4px; background: #253275"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #CBD2E6"></span>
+    </div>
+    <a href="Onboarding-Founder.dc.html" style="background: #253275; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 16px">Next</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[20,90,5],[70,60,3],[350,120,4],[30,420,4],[360,400,3],[60,520,5],[330,560,4],[14,640,3],[370,680,4],[200,470,3],[110,600,3],[290,630,5],[180,700,3],[40,760,4],[340,760,3],[250,20,4],[150,80,3],[300,70,3]];
+    return { snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#AEB8D9;opacity:0.6' })) };
+  }
+}
+</script>
+</body>
+</html>

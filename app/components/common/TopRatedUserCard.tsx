@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import {
   View,
   Text,
@@ -18,6 +18,12 @@ import AvatarInitials from "./DefaultAvatars";
 import FounderBadgeById from "./FounderBadgeById";
 import Colors from "../../config/Colors";
 import { useAppTheme } from "../../contexts/themeContext";
+import { isChristmasCampaignActive } from "../../config/christmas";
+import SantaHat, { santaHatOverhang } from "../christmas/SantaHat";
+
+// Avatar outer size: image avatars have a 3px white ring around them.
+const AVATAR_SIZE = RFPercentage(8);
+const AVATAR_OUTER = AVATAR_SIZE + 6;
 
 interface TopRatedUserCardProps {
   user: TopRatedUser;
@@ -33,6 +39,7 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
   darkMode,
   t,
 }) => {
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
   const getCardGradient = () =>
     darkMode ? HomeGradients.topRatedBrandDark : HomeGradients.topRatedBrand;
   const getRankAccent = () => {
@@ -170,7 +177,12 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
           </View>
 
           {/* Avatar */}
-          <View style={styles.avatarWrapper}>
+          <View
+            style={[
+              styles.avatarWrapper,
+              isChristmas && { marginTop: santaHatOverhang(AVATAR_OUTER) },
+            ]}
+          >
             {user.profileImage ? (
               <View style={styles.avatarShadow}>
                 <Image
@@ -193,6 +205,12 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
                     borderColor: c.avatarBorder,
                   },
                 ]}
+              />
+            )}
+
+            {isChristmas && (
+              <SantaHat
+                avatarSize={user.profileImage ? AVATAR_OUTER : AVATAR_SIZE}
               />
             )}
 

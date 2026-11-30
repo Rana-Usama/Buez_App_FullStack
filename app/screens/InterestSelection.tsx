@@ -316,7 +316,19 @@ const dotStyles = StyleSheet.create({
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 
-export default function InterestSelectionScreen({ navigation }: any) {
+export default function InterestSelectionScreen({ navigation, route }: any) {
+  // Christmas purchase success → "Post a holiday task" opens PostRequest once
+  // interests are done (or skipped).
+  const goHome = () => {
+    if (route?.params?.thenOpen === "PostRequest") {
+      navigation.reset({
+        index: 1,
+        routes: [{ name: "TabNavigator" }, { name: "PostRequest" }],
+      });
+    } else {
+      navigation.replace("TabNavigator");
+    }
+  };
   const { theme } = useAppTheme();
   const { t } = useTranslation();
   const isDark = theme.mode === "dark";
@@ -441,7 +453,7 @@ export default function InterestSelectionScreen({ navigation }: any) {
         text2: t("interestSelection.personalizeExperience"),
       });
 
-      navigation.replace("TabNavigator");
+      goHome();
     } catch (error) {
       console.log("Save interests error:", error);
       Toast.show({
@@ -898,7 +910,7 @@ export default function InterestSelectionScreen({ navigation }: any) {
 
         {/* Skip */}
         <TouchableOpacity
-          onPress={() => navigation.replace("TabNavigator")}
+          onPress={goHome}
           activeOpacity={0.7}
           style={styles.skip}
         >

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import {
   View,
   Text,
@@ -12,6 +12,11 @@ import Colors from "../../config/Colors";
 import { HomeGradients } from "../../config/Gradients";
 import AvatarInitials from "../common/DefaultAvatars";
 import FounderBadgeById from "../common/FounderBadgeById";
+import { isChristmasCampaignActive } from "../../config/christmas";
+import SantaHat, { santaHatOverhang } from "../christmas/SantaHat";
+
+// Avatar outer size: 14% photo + 0.4% padding each side + 2px border each side.
+const AVATAR_OUTER = RFPercentage(14) + RFPercentage(0.8) + 4;
 
 type Props = {
   userBasic: any;
@@ -49,6 +54,7 @@ export default function ProfileHeader({
   stats,
 }: Props) {
   const isDark = theme.mode === "dark";
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
 
   // Same soft brand surface as the top-rated cards (home + list screens)
   const headerGradient = isDark
@@ -124,7 +130,12 @@ export default function ProfileHeader({
         style={styles.view}
       >
         {/* Avatar with rank ring + badge */}
-        <View style={styles.view2}>
+        <View
+          style={[
+            styles.view2,
+            isChristmas && { marginTop: santaHatOverhang(AVATAR_OUTER) },
+          ]}
+        >
           <View
             style={{
               padding: RFPercentage(0.4),
@@ -163,6 +174,7 @@ export default function ProfileHeader({
               )}
             </View>
           </View>
+          {isChristmas && <SantaHat avatarSize={AVATAR_OUTER} />}
           <View
             style={{
               position: "absolute",

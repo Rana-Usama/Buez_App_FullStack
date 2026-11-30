@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez FAQ – Christmas offer section</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 20px 20px 8px; display: flex; align-items: center; gap: 12px">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid #E6EAF2; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span style="font-size: 18px; font-weight: 600">FAQ's</span>
+  </div>
+  <div style="padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 20px; font-weight: 700; color: #253275">How can we help you?</span>
+    <span style="font-size: 13px; color: #64748B">Find answers to frequently asked questions</span>
+  </div>
+
+  <div style="flex: 1; padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+    <!-- Temporary campaign section, pinned first -->
+    <div style="background: #fff; border: 1.5px solid #C8283C55; border-radius: 18px; overflow: hidden">
+      <div style="background: #C8283C12; padding: 12px 16px; display: flex; align-items: center; gap: 10px">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="16" width="24" height="18" rx="2" fill="#C8283C"/><rect x="5" y="11" width="30" height="7" rx="2" fill="#E0394F"/><rect x="18" y="11" width="4" height="23" fill="#E8B84A"/></svg>
+        <span style="font-size: 14px; font-weight: 600">Christmas offer</span>
+        <span style="margin-left: auto; font-size: 10px; color: #C8283C; font-weight: 600">UNTIL 6 JAN</span>
+      </div>
+      <sc-for list="{{qa}}" as="q" hint-placeholder-count="4">
+        <details style="border-top: 1px solid #F1F5F9; padding: 0 16px" open="{{q.open}}">
+          <summary style="min-height: 48px; display: flex; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer">{{q.q}}</summary>
+          <p style="margin: 0 0 12px; font-size: 12px; line-height: 1.55; color: #475569">{{q.a}}</p>
+        </details>
+      </sc-for>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; overflow: hidden">
+      <div style="min-height: 50px; display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #F1F5F9">General Information</div>
+      <div style="min-height: 50px; display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #F1F5F9">Account &amp; Subscription</div>
+      <div style="min-height: 50px; display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600">Founder Program</div>
+    </div>
+    <span style="font-size: 11px; color: #94A3B8; text-align: center">Also fix the old 3.40 intro price in the existing subscription answer</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { qa: [
+      { q: 'What is Christmas Yearly?', a: 'Your first year of Buez Yearly for 59 instead of 79. It renews at 79/year after the first year.', open: true },
+      { q: 'How long is the offer available?', a: 'From 7 December until 6 January, 23:59 local time.', open: false },
+      { q: 'I already pay monthly. Can I switch?', a: 'Yes. Go to Upgrade Plan to move to Christmas Yearly.', open: false },
+      { q: 'Can I cancel?', a: 'Yes, anytime. You keep access until the end of your billing period.', open: false }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

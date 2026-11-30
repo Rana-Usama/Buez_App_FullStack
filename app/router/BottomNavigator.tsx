@@ -54,6 +54,19 @@ import AvatarInitials from "../components/common/DefaultAvatars";
 import { getAvatarColors } from "../config/avatarColors";
 import { clearUserIdentity } from "../observability/identity";
 import { trackEvent } from "../observability/events";
+import {
+  ChristmasColors,
+  isChristmasCampaignActive,
+  isChristmasYearlyDealActive,
+} from "../config/christmas";
+import ChristmasDrawerHeader from "../components/christmas/ChristmasDrawerHeader";
+import { isFounderActive } from "../services/Founder.service";
+import { isChristmasYearlyPlan } from "../config/christmas";
+import { USE_SUBSCRIPTION_DUMMY_DATA } from "../dev/subscriptionDummyData";
+
+const DRAWER_WIDTH = RFPercentage(38);
+// Horizontal padding @react-navigation/drawer v7 puts on DrawerContentScrollView.
+const DRAWER_CONTENT_SPACING = 12;
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -67,8 +80,23 @@ const CustomDrawerContent = (props: any) => {
   const currentPlan =
     user?.planType || user?.subscription?.planInterval || "free";
   const isYearlyPlan = currentPlan === "yearly";
+  // Christmas Yearly is its own plan, separate from "yearly".
+  const isChristmasYearly = isChristmasYearlyPlan(user);
   const isMonthlyPlan = currentPlan === "monthly";
   const freePlan = user?.planType === "free";
+  const isChristmas = isChristmasCampaignActive();
+  // Christmas header: gold plan line under the name.
+  const planLabel = isChristmasYearly
+    ? t("founderIntro.xmas.yearlyDealTitle")
+    : isYearlyPlan
+      ? t("drawer.xmas.yearlyPlan")
+      : isMonthlyPlan
+        ? t("drawer.xmas.monthlyPlan")
+        : isFounderActive(user)
+          ? t("drawer.xmas.founderPlan")
+          : t("drawer.xmas.freePlan");
+  // "Christmas deal" pill on Upgrade Plan while the yearly deal runs.
+  const showDealPill = isChristmas && isChristmasYearlyDealActive();
   const [provider, setProvider] = useState<string | null>(null);
 
   const [isLogoutModalVisible, setIsLogoutModalVisible] = useState(false);
@@ -132,7 +160,9 @@ const CustomDrawerContent = (props: any) => {
       route: "AcceptedTasks",
     },
 
-    ...(isMonthlyPlan
+    // TEMP: with subscription dummy data on (dev only), always show both
+    // entries so the Christmas Upgrade Plan / My Subscription UI can be tested.
+    ...(isMonthlyPlan || USE_SUBSCRIPTION_DUMMY_DATA
       ? [
           {
             label: t("settings.txt14"),
@@ -142,7 +172,8 @@ const CustomDrawerContent = (props: any) => {
           },
         ]
       : []),
-    ...((isMonthlyPlan || isYearlyPlan) && !freePlan
+    ...(((isMonthlyPlan || isYearlyPlan || isChristmasYearly) && !freePlan) ||
+    USE_SUBSCRIPTION_DUMMY_DATA
       ? [
           {
             label: t("settings.txt1"),
@@ -173,7 +204,7 @@ const CustomDrawerContent = (props: any) => {
   // Get the current active route
   const activeRoute = props.state?.routeNames[props.state?.index] || "MainTabs";
 
-  const handleItemPress = (item : any) => {
+  const handleItemPress = (item: any) => {
     props.navigation.closeDrawer();
     if (item.onPress) {
       item.onPress();
@@ -241,12 +272,6 @@ const CustomDrawerContent = (props: any) => {
   const handleDeleteAccount = async () => {
     try {
       setIsLoading(true);
-
-      // Block deletion while the user still has active responsibilities. Owner
-      // check takes priority so the message is unambiguous; owned tasks are
-      // further split into "future" (still scheduled ahead) vs. "past"
-      // (scheduled date already elapsed) so the messaging tells the user
-      // exactly which tasks need attention.
       const uid = FIREBASE_AUTH.currentUser?.uid;
       if (uid) {
         const blockers = await getActiveDeletionBlockers(uid);
@@ -263,8 +288,6 @@ const CustomDrawerContent = (props: any) => {
 
             if (hasFuture && hasPast) {
               title = t("settings.deleteBlocked.ownerBothTitle");
-              // Each count is pluralized independently (task/tasks) via its
-              // own _one/_other keys, then stitched into the sentence.
               message = t("settings.deleteBlocked.ownerBothMessage", {
                 futurePart: t("settings.deleteBlocked.futureTaskCount", {
                   count: blockers.futureOwnedCount,
@@ -329,24 +352,11 @@ const CustomDrawerContent = (props: any) => {
     }
   };
 
-  // CTA on the delete-blocked modal: dismiss it, then jump straight to the
-  // screen where the user can resolve the blocking task(s).
   const handleDeleteBlockedCta = () => {
     const kind = deleteBlockedModal.kind;
     setDeleteBlockedModal((prev) => ({ ...prev, visible: false }));
 
     if (kind === "owner") {
-      // The `navigation` object here is the root Stack Navigator's (this
-      // drawer content isn't a Screen itself, so useNavigation() resolves to
-      // the Stack, not the Drawer — confirmed by the "MainTabs" not handled by
-      // any navigator" warning). My Requests lives two levels down: Stack →
-      // "TabNavigator" screen (renders the Drawer) → "MainTabs" Drawer.Screen
-      // (renders the Tab Navigator) → the tab itself. "TabNavigator" is used
-      // here (not "MainApp", the other Stack screen name that also renders
-      // the same Drawer) because it's the name actually used to enter the
-      // app everywhere else, so this updates the already-focused screen
-      // instead of pushing a duplicate on top. Same nested-navigate pattern
-      // already used in SuccessScreen.tsx.
       navigation.navigate("TabNavigator", {
         screen: "MainTabs",
         params: {
@@ -369,7 +379,9 @@ const CustomDrawerContent = (props: any) => {
       );
     } else {
       // Default to Ionicons
-      return <Ionicons name={icon as any} size={RFPercentage(2.5)} color={color} />;
+      return (
+        <Ionicons name={icon as any} size={RFPercentage(2.5)} color={color} />
+      );
     }
   };
 
@@ -377,7 +389,11 @@ const CustomDrawerContent = (props: any) => {
     <>
       <DrawerContentScrollView
         {...props}
-        contentContainerStyle={styles.drawerContentScrollViewContentContainer}
+        contentContainerStyle={[
+          styles.drawerContentScrollViewContentContainer,
+          // Christmas band runs under the status bar (it pads itself).
+          isChristmas && { paddingTop: 0 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* Gradient Background Base */}
@@ -388,55 +404,68 @@ const CustomDrawerContent = (props: any) => {
           style={StyleSheet.absoluteFill}
         />
 
-        {/* Drawer Header with Glass Effect */}
-        <View
-          style={[styles.drawerHeader, styles.view]}
-        >
-          <View style={styles.headerContent}>
-            {/* Avatar with Glass Border */}
-            <View style={styles.avatarWrapper}>
-              {user?.profileImage ? (
-                <>
-                  <BlurView
-                    intensity={40}
-                    tint="light"
-                    style={styles.avatarGlassBorder}
-                  >
-                    <Image
-                      source={
-                        user?.profileImage
-                          ? { uri: user?.profileImage }
-                          : Icons.dp
-                      }
-                      style={styles.userImage}
-                    />
-                  </BlurView>
-                </>
-              ) : (
-                <AvatarInitials
-                  name={user?.userName}
-                  style={styles.userImage}
-                  textStyle={styles.avatarInitialsText}
-                />
-              )}
-            </View>
-
-            <Text
-              style={[
-                styles.userName,
-                {
-                  color:
-                    theme.mode === "dark" ? Colors.darkGrey : Colors.primary,
-                },
-              ]}
-            >
-              {user?.userName || "Guest User"}
-            </Text>
-            <Text style={[styles.userEmail, { color: theme.heading }]}>
-              {user?.email || "guest@example.com"}
-            </Text>
+        {isChristmas && (
+          // DrawerContentScrollView pads its content 12pt left/right (drawer
+          // v7 SPACING); pull the band back out so it spans the full width.
+          <View style={styles.christmasHeaderBleed}>
+            <ChristmasDrawerHeader
+              width={DRAWER_WIDTH}
+              name={user?.userName || "Guest User"}
+              profileImage={user?.profileImage}
+              planLabel={planLabel}
+            />
           </View>
-        </View>
+        )}
+
+        {/* Drawer Header with Glass Effect */}
+        {!isChristmas && (
+          <View style={[styles.drawerHeader, styles.view]}>
+            <View style={styles.headerContent}>
+              {/* Avatar with Glass Border */}
+              <View style={styles.avatarWrapper}>
+                {user?.profileImage ? (
+                  <>
+                    <BlurView
+                      intensity={40}
+                      tint="light"
+                      style={styles.avatarGlassBorder}
+                    >
+                      <Image
+                        source={
+                          user?.profileImage
+                            ? { uri: user?.profileImage }
+                            : Icons.dp
+                        }
+                        style={styles.userImage}
+                      />
+                    </BlurView>
+                  </>
+                ) : (
+                  <AvatarInitials
+                    name={user?.userName}
+                    style={styles.userImage}
+                    textStyle={styles.avatarInitialsText}
+                  />
+                )}
+              </View>
+
+              <Text
+                style={[
+                  styles.userName,
+                  {
+                    color:
+                      theme.mode === "dark" ? Colors.darkGrey : Colors.primary,
+                  },
+                ]}
+              >
+                {user?.userName || "Guest User"}
+              </Text>
+              <Text style={[styles.userEmail, { color: theme.heading }]}>
+                {user?.email || "guest@example.com"}
+              </Text>
+            </View>
+          </View>
+        )}
 
         {/* Drawer Items */}
         <View style={styles.drawerItemsContainer}>
@@ -459,7 +488,7 @@ const CustomDrawerContent = (props: any) => {
                   <BlurView
                     intensity={60}
                     tint="light"
-                    style={[styles.activeItemGlass,styles.blurView]}
+                    style={[styles.activeItemGlass, styles.blurView]}
                   >
                     <LinearGradient
                       colors={
@@ -485,12 +514,14 @@ const CustomDrawerContent = (props: any) => {
                       >
                         {item.label}
                       </Text>
-                      <View
-                        style={[
-                          styles.activeIndicator,
-                          styles.view2,
-                        ]}
-                      />
+                      {showDealPill && item.route === "UpgradePlan" && (
+                        <View style={styles.dealPill}>
+                          <Text style={styles.dealPillText}>
+                            {t("drawer.xmas.dealPill")}
+                          </Text>
+                        </View>
+                      )}
+                      <View style={[styles.activeIndicator, styles.view2]} />
                     </LinearGradient>
                   </BlurView>
                 ) : (
@@ -519,6 +550,13 @@ const CustomDrawerContent = (props: any) => {
                     >
                       {item.label}
                     </Text>
+                    {showDealPill && item.route === "UpgradePlan" && (
+                      <View style={styles.dealPill}>
+                        <Text style={styles.dealPillText}>
+                          {t("drawer.xmas.dealPill")}
+                        </Text>
+                      </View>
+                    )}
                   </View>
                 )}
               </TouchableOpacity>
@@ -612,7 +650,7 @@ function DrawerNavigator() {
         headerShown: false,
         drawerStyle: {
           backgroundColor: "white",
-          width: RFPercentage(38),
+          width: DRAWER_WIDTH,
         },
         drawerType: "front",
         swipeEnabled: true,
@@ -731,9 +769,7 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
               ]}
             >
               {route.name === `${t("bottomTab.txt3")}` ? (
-                <View
-                  style={styles.view3}
-                >
+                <View style={styles.view3}>
                   <Image
                     source={
                       isFocused
@@ -777,9 +813,7 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
                         },
                       ]}
                     >
-                      <Text
-                        style={styles.text}
-                      >
+                      <Text style={styles.text}>
                         {totalUnreadCount > 9 ? "9+" : totalUnreadCount}
                       </Text>
                     </View>
@@ -1000,7 +1034,7 @@ const styles = StyleSheet.create({
   drawerItemText: {
     flex: 1,
     fontSize: RFPercentage(1.6),
-    lineHeight:RFPercentage(2.2)
+    lineHeight: RFPercentage(2.2),
   },
   activeIndicator: {
     width: 6,
@@ -1024,33 +1058,45 @@ const styles = StyleSheet.create({
   versionText: {
     fontSize: 12,
     marginBottom: 5,
-    textAlign:"center"
+    textAlign: "center",
   },
   copyrightText: {
     fontSize: 11,
-    textAlign:"center"
+    textAlign: "center",
   },
   drawerContentScrollViewContentContainer: { flexGrow: 1 },
   view: { borderBottomColor: "transparent" },
+  christmasHeaderBleed: { marginHorizontal: -DRAWER_CONTENT_SPACING },
+  dealPill: {
+    backgroundColor: ChristmasColors.berry,
+    borderRadius: 999,
+    paddingHorizontal: RFPercentage(1),
+    paddingVertical: RFPercentage(0.3),
+    marginLeft: RFPercentage(0.6),
+  },
+  dealPillText: {
+    color: ChristmasColors.white,
+    fontSize: RFPercentage(1.2),
+    fontFamily: "Poppins_600SemiBold",
+  },
   avatarInitialsText: {
-                    fontSize: RFPercentage(4),
-                    lineHeight: RFPercentage(6),
-                  },
-  blurView: {backgroundColor: Colors.whiteAlpha61,},
+    fontSize: RFPercentage(4),
+    lineHeight: RFPercentage(6),
+  },
+  blurView: { backgroundColor: Colors.whiteAlpha61 },
   view2: {
-                            backgroundColor: Colors.lastMsgTextColor,
-                            shadowColor: Colors.white,
-                            shadowOffset: { width: 0, height: 0 },
-                            shadowOpacity: 0.5,
-                            shadowRadius: 4,
-                          },
+    backgroundColor: Colors.lastMsgTextColor,
+    shadowColor: Colors.white,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 4,
+  },
   view3: {
-                    bottom:
-                      RFPercentage(3.5),
-                  },
+    bottom: RFPercentage(3.5),
+  },
   text: {
-                          color: "white",
-                          fontSize: RFPercentage(1.3),
-                          fontFamily: "Poppins_400Regular",
-                        },
+    color: "white",
+    fontSize: RFPercentage(1.3),
+    fontFamily: "Poppins_400Regular",
+  },
 });

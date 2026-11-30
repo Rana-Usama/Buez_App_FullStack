@@ -32,6 +32,7 @@ import { REQUEST_STATUS } from "../utils/gloabals";
 import { useUser } from "../contexts/user.context";
 import { Icons } from "../config/theme";
 import NotFound from "../components/common/NotFound";
+import { isChristmasCampaignActive } from "../config/christmas";
 import Toast from "react-native-toast-message";
 import { useTranslation } from "react-i18next";
 import { useExitAppOnBack } from "../utils/appBack";
@@ -1860,7 +1861,19 @@ function MyRequests({ navigation }) {
         )}
 
         {!loading && visibleRecords.length === 0 && (
-          <NotFound title={`${t("home.txt11")}`} />
+          <NotFound
+            title={
+              isChristmasCampaignActive()
+                ? t("emptyStates.xmas.myRequests.title")
+                : `${t("home.txt11")}`
+            }
+            subtitle={
+              isChristmasCampaignActive()
+                ? t("emptyStates.xmas.myRequests.subtitle")
+                : undefined
+            }
+            christmas={isChristmasCampaignActive()}
+          />
         )}
 
         <View style={styles.bottomSpacing} />

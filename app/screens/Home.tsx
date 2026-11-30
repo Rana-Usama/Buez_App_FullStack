@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -37,11 +37,24 @@ import {
   convertCurrency,
 } from "../utils/currencyChange";
 import Colors from "../config/Colors";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasHomeHeader from "../components/christmas/ChristmasHomeHeader";
+import ChristmasDealCard from "../components/christmas/ChristmasDealCard";
+import {
+  ChristmasCategoryChips,
+  ChristmasHomeIdeas,
+} from "../components/christmas/ChristmasHomeIdeas";
+import {
+  HolidayIdeaKey,
+  matchesHolidayIdea,
+} from "../components/christmas/holidayIdeas";
 
 const HomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const { refreshing } = usePostContext();
   useExitAppOnBack();
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+  const [holidayIdea, setHolidayIdea] = useState<HolidayIdeaKey | null>(null);
 
   const {
     t,
@@ -179,10 +192,19 @@ const HomeScreen: React.FC = () => {
     </View>
   );
 
+  // Holiday idea chip (Christmas) narrows the already-filtered list further.
+  const visibleTasks = useMemo(
+    () =>
+      holidayIdea
+        ? displayTasks.filter((task) => matchesHolidayIdea(task, holidayIdea))
+        : displayTasks,
+    [displayTasks, holidayIdea],
+  );
+
   // Render task list
   const renderTaskList = () => (
     <FlatList
-      data={displayTasks}
+      data={visibleTasks}
       keyExtractor={(item) => item.id}
       scrollEventThrottle={16}
       renderItem={renderTaskItem}
@@ -190,30 +212,76 @@ const HomeScreen: React.FC = () => {
       maxToRenderPerBatch={6}
       windowSize={7}
       removeClippedSubviews
+      // The page ScrollView does the scrolling; keep the empty state from being dragged.
+      scrollEnabled={visibleTasks.length > 0}
       ListEmptyComponent={
         !loading && (
           <View style={styles.notFoundContainer}>
-            <NotFound title={t("home.txt11")} />
+            <NotFound
+              title={
+                isChristmas
+                  ? t("emptyStates.xmas.home.title")
+                  : t("home.txt11")
+              }
+              subtitle={
+                isChristmas ? t("emptyStates.xmas.home.subtitle") : undefined
+              }
+              christmas={isChristmas}
+            />
           </View>
         ) as any
       }
     />
   );
 
+  const searchField = (
+    <InputField
+      placeholder={t("home.txt2")}
+      placeholderColor={theme.grey}
+      height={RFPercentage(6)}
+      backgroundColor={
+        isChristmas
+          ? Colors.white
+          : theme.mode === "dark"
+            ? Colors.hom2
+            : Colors.hom1
+      }
+      borderWidth={0}
+      borderRadius={isChristmas ? 14 : 10}
+      color={isChristmas ? Colors.blueDark : theme.heading}
+      handleFeild={setSearchQuery}
+      value={searchQuery}
+      icon={true}
+      fontSize={RFPercentage(1.7)}
+      width={isChristmas ? "100%" : "97%"}
+    />
+  );
+
   return (
     <View style={{ backgroundColor: theme.white, flex: 1 }}>
       <StatusBar
-        barStyle={theme.mode === "dark" ? "light-content" : "dark-content"}
+        barStyle={
+          isChristmas || theme.mode === "dark" ? "light-content" : "dark-content"
+        }
         backgroundColor="transparent"
         translucent
       />
 
       {/* Navigation Header */}
-      <Nav
-        gradient
-        gradientColors={[Colors.primary, Colors.blueDark3]}
-        title={t("home.txt1")}
-      />
+      {isChristmas ? (
+        <ChristmasHomeHeader
+          title={t("home.txt1")}
+          subtitle={t("login.xmas.greeting")}
+        >
+          {searchField}
+        </ChristmasHomeHeader>
+      ) : (
+        <Nav
+          gradient
+          gradientColors={[Colors.primary, Colors.blueDark3]}
+          title={t("home.txt1")}
+        />
+      )}
       
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <ScrollView
@@ -230,42 +298,48 @@ const HomeScreen: React.FC = () => {
             />
           }
         >
+          {isChristmas && <ChristmasDealCard />}
           <FounderBanner />
           <View style={[styles.screen, { backgroundColor: theme.white }]}>
-            {/* Search Input */}
-            <View style={styles.searchContainer}>
-              <InputField
-                placeholder={t("home.txt2")}
-                placeholderColor={theme.grey}
-                height={RFPercentage(6)}
-                backgroundColor={
-                  theme.mode === "dark" ? Colors.hom2 : Colors.hom1
-                }
-                borderWidth={0}
-                borderRadius={10}
-                color={theme.heading}
-                handleFeild={setSearchQuery}
-                value={searchQuery}
-                icon={true}
-                fontSize={RFPercentage(1.7)}
-                width="97%"
-              />
-            </View>
+            {/* Search Input (moves into the header during Christmas) */}
+            {!isChristmas && (
+              <View style={styles.searchContainer}>{searchField}</View>
+            )}
 
-            {/* Categories Section */}
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: theme.heading }]}>
-                {t("home.txt3")}
-              </Text>
-            </View>
+            {isChristmas ? (
+              <>
+                {/* Holiday ideas → filter the nearby requests below */}
+                <ChristmasHomeIdeas
+                  isDark={theme.mode === "dark"}
+                  activeIdea={holidayIdea}
+                  onChangeIdea={setHolidayIdea}
+                />
+                {/* Same categories/filtering as FilterButtons, as pills */}
+                <ChristmasCategoryChips
+                  filters={filterOptions}
+                  activeFilter={activeFilter}
+                  onFilterPress={setActiveFilter}
+                  isDark={theme.mode === "dark"}
+                />
+              </>
+            ) : (
+              <>
+                {/* Categories Section */}
+                <View style={styles.sectionHeader}>
+                  <Text style={[styles.sectionTitle, { color: theme.heading }]}>
+                    {t("home.txt3")}
+                  </Text>
+                </View>
 
-            {/* Filter Buttons */}
-            <FilterButtons
-              filters={filterOptions}
-              activeFilter={activeFilter}
-              onFilterPress={setActiveFilter}
-              theme={theme}
-            />
+                {/* Filter Buttons */}
+                <FilterButtons
+                  filters={filterOptions}
+                  activeFilter={activeFilter}
+                  onFilterPress={setActiveFilter}
+                  theme={theme}
+                />
+              </>
+            )}
 
             {/* Top Rated Users Section */}
             {/* Loading only ever shows before the very first fetch resolves

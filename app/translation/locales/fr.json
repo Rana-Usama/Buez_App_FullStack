@@ -106,6 +106,12 @@
     }
   },
   "onBoarding": {
+    "xmas": {
+      "tag": "L’entraide, le plus beau cadeau",
+      "onBoarding1Desc": "Ce Noël, l’aide est plus proche que vous ne le pensez. Rencontrez des voisins prêts à donner un coup de main.",
+      "onBoarding2Desc": "Un sapin à porter ? Des guirlandes à accrocher ? Publiez-le et recevez des réponses de vraies personnes près de chez vous.",
+      "onBoarding3Desc": "Suivez vos demandes pour les fêtes, modifiez vos annonces et discutez avec vos aides – le tout au même endroit."
+    },
     "onBoarding1": {
       "Title": "Bienvenue sur Büez",
       "Desc": "Connectez-vous, collaborez et grandissez – votre réseau d'entraide professionnelle commence ici."
@@ -132,7 +138,10 @@
     "txt2": "Se souvenir de moi ?",
     "txt3": "Mot de passe oublié ?",
     "txt4": "ou connectez-vous avec",
-    "txt5": "Vous n'avez pas de compte ?"
+    "txt5": "Vous n'avez pas de compte ?",
+    "xmas": {
+      "greeting": "Joyeux Noël !"
+    }
   },
   "signup": {
     "txt1": "Bienvenue !",
@@ -177,7 +186,17 @@
     "select": "Sélectionner",
     "introOfferDynamic": "{{price}}/mois les {{months}} premiers mois",
     "saveLabel": "Économisez {{percent}}%",
-    "yearlySavingsCaption": "Vous économisez {{amount}} par an"
+    "yearlySavingsCaption": "Vous économisez {{amount}} par an",
+    "xmas": {
+      "title": "Choisis ton abonnement Büez",
+      "dealEnds": "L'offre de Noël se termine le {{date}}",
+      "benefit1": "Publie des demandes de tâches chaque jour",
+      "benefit2": "Vois chaque jour les demandes près de chez toi",
+      "benefit3": "Gagne de l'argent en aidant tes voisins",
+      "benefit4": "Résiliable à tout moment",
+      "note": "Paiement sécurisé · Résiliable à tout moment",
+      "noteDeal": "Paiement sécurisé · Résiliable à tout moment · Le prix de Noël s'applique à la première année uniquement"
+    }
   },
   "subscription": {
     "txt2": "Passez à Premium pour débloquer l'accès complet.",
@@ -200,7 +219,19 @@
     "txt9": "Demandes à proximité",
     "txt10": "Compensation",
     "txt11": "Aucun enregistrement trouvé !",
-    "txt12": "Chargement des demandes..."
+    "txt12": "Chargement des demandes...",
+    "xmas": {
+      "dealTag": "Offre de Noël",
+      "dealTitle": "Ta première année pour {{price}}",
+      "dealSub": "Puis {{price}}/an · Jusqu'au {{date}}",
+      "dealCta": "Voir l'offre",
+      "ideasTitle": "Idées d'aide pour les fêtes",
+      "new": "Nouveau",
+      "idea1": "Transport du sapin",
+      "idea2": "Décoration",
+      "idea3": "Emballage cadeaux",
+      "idea4": "Déneigement"
+    }
   },
   "details": {
     "txt1": "Détails de la tâche",
@@ -310,7 +341,15 @@
     "validateStep2": "Veuillez choisir une date, une heure et une durée estimée",
     "validateStep3": "Veuillez ajouter une description, un lieu et une rémunération",
     "repostTitle": "Republier la demande",
-    "reduceHelpersError": "Vous ne pouvez pas réduire le nombre d'aides en dessous du nombre d'aides confirmées."
+    "reduceHelpersError": "Vous ne pouvez pas réduire le nombre d'aides en dessous du nombre d'aides confirmées.",
+    "xmas": {
+      "title": "Idées pour les fêtes",
+      "tree": "Transport du sapin",
+      "decorating": "Décoration",
+      "gifts": "Emballage cadeaux",
+      "party": "Rangement après la fête",
+      "snow": "Déneigement"
+    }
   },
   "messages": {
     "txt1": "Messages",
@@ -391,7 +430,17 @@
     "expiresOn": "Expire le {{date}}",
     "savingLabel": "Économisez {{percent}}%",
     "currentPriceLabel": "Prix actuel",
-    "afterIntroMonths": "Après les {{months}} premiers mois : {{price}}/mois"
+    "afterIntroMonths": "Après les {{months}} premiers mois : {{price}}/mois",
+    "xmas": {
+      "renewsAt": "Renouvellement le {{date}} à {{price}}/an",
+      "renewsAtNoDate": "Renouvellement à {{price}}/an après la première année",
+      "firstYearValue": "{{price}} / 1re année",
+      "perYearValue": "{{price}} / an",
+      "fromYear2": "Dès la 2e année",
+      "nextRenewal": "Prochain renouvellement",
+      "accessUntil": "Accès jusqu'au",
+      "cancelCta": "Annuler l'abonnement"
+    }
   },
   "chnagePassword": {
     "txt1": "Entrez l'ancien mot de passe",
@@ -466,7 +515,11 @@
     "confirmApplicant": "Confirmer",
     "confirmed": "Confirmé",
     "confirmedOn": "Confirmé le",
-    "txt5": "Tâches acceptées"
+    "txt5": "Tâches acceptées",
+    "xmas": {
+      "founderTitle": "Garde Büez après ta période Founder",
+      "founderSub": "Annuel de Noël : {{price}} la première année · jusqu'au {{date}}"
+    }
   },
   "editProfile": {
     "txt1": "Entrez votre nom",
@@ -638,6 +691,18 @@
         "q4": "Puis-je obtenir un remboursement ?",
         "a4": "Les frais d'abonnement ne sont pas remboursables, mais vous pouvez annuler à tout moment pour éviter les futurs frais."
       }
+    },
+    "xmas": {
+      "title": "Offre de Noël",
+      "until": "Jusqu'au {{date}}",
+      "q1": "Qu'est-ce que l'Annuel de Noël ?",
+      "a1": "Votre première année de Buez Annuel pour {{deal}} au lieu de {{regular}}. Ensuite, il se renouvelle à {{regular}}/an.",
+      "q2": "Combien de temps dure l'offre ?",
+      "a2": "Jusqu'au {{date}}. Souscrivez à l'Annuel de Noël avant cette date et vous gardez le prix de {{deal}} pour toute votre première année.",
+      "q3": "Je paie déjà au mois. Puis-je changer ?",
+      "a3": "Oui. Ouvrez « {{menu}} » dans le menu latéral et choisissez l'Annuel de Noël pour profiter du prix de l'offre la première année.",
+      "q4": "Puis-je résilier ?",
+      "a4": "Oui, vous pouvez résilier à tout moment. Vous gardez Premium jusqu'à la fin de la période déjà payée."
     }
   },
   "profileRank": {
@@ -709,7 +774,20 @@
     "whyUpgrade": "Pourquoi passer à l'annuel ?",
     "saveMoney": "Économisez 36% par rapport au paiement mensuel",
     "oneTimePayment": "Paiement unique, pas de tracas mensuel",
-    "exclusiveFeatures": "Accès à des fonctionnalités exclusives"
+    "exclusiveFeatures": "Accès à des fonctionnalités exclusives",
+    "xmas": {
+      "pill": "Offre de Noël · jusqu'au {{date}}",
+      "title": "Passez à l'Annuel de Noël",
+      "subtitle": "Votre première année pour {{deal}} au lieu de {{regular}}",
+      "perMonthShort": "/mois",
+      "monthlyPerYear": "Coût annuel du forfait mensuel",
+      "dealFirstYear": "Annuel de Noël, première année",
+      "savingsYear1": "Vos économies la 1re année",
+      "note": "Puis {{regular}}/an. Comparé au prix standard de {{monthly}}/mois.",
+      "benefit1": "Un seul paiement, sans tracas mensuel",
+      "benefit2": "Les mêmes fonctionnalités premium",
+      "footer": "L'offre se termine le {{date}} · Prix de Noël valable la première année uniquement"
+    }
   },
   "taskApplicants": {
     "title": "Candidats à la tâche",
@@ -855,7 +933,16 @@
     "claimError": "Impossible de réclamer votre place Founder. Veuillez réessayer.",
     "soldOutTitle": "Les 100 places Founder ont toutes été réclamées",
     "soldOutDesc": "Le Programme Founder est complet, mais vous pouvez continuer avec un forfait standard.",
-    "soldOutCta": "Voir les forfaits d'abonnement"
+    "soldOutCta": "Voir les forfaits d'abonnement",
+    "xmas": {
+      "soldOutDesc": "Le programme Founder est complet, mais cette année à Noël, tu peux quand même nous rejoindre pour moins cher.",
+      "yearlyDealTitle": "Annuel de Noël",
+      "firstYear": "la première année",
+      "perYear": "/an",
+      "thenYearly": "Puis {{price}}/an · Jusqu'au {{date}}",
+      "perMonthIntro": "/mois les {{months}} premiers mois",
+      "cta": "Voir l'offre de Noël"
+    }
   },
   "founderBanner": {
     "badge": "Founder",
@@ -865,6 +952,12 @@
     "expired": "Votre accès Founder a pris fin"
   },
   "decider": {
+    "xmas": {
+      "dc1": "Le quartier se réchauffe…",
+      "dc2": "On emballe vos demandes…",
+      "dc3": "On démêle les guirlandes…",
+      "dc4": "Presque prêt pour Noël…"
+    },
     "dc1": "Connecting your community…",
     "dc2": "Finding opportunities nearby…",
     "dc3": "Helping people get things done…",
@@ -910,5 +1003,57 @@
     "allow": "Autoriser",
     "deny": "Ne pas autoriser",
     "settingsToggle": "Partager les données d'utilisation"
+  },
+  "purchaseSuccess": {
+    "xmas": {
+      "tag": "Paiement réussi",
+      "title": "Bienvenue dans Premium.\nJoyeux Noël de la part de Büez !",
+      "yearlyDeal": "Tu as l'abonnement annuel de Noël. Ta première année coûte {{price}}, puis il se renouvelle à {{regular}}/an le {{date}}.",
+      "yearly": "Tu as l'abonnement annuel. Il se renouvelle à {{regular}}/an le {{date}}.",
+      "monthly": "Tu as l'abonnement mensuel : {{intro}}/mois les {{months}} premiers mois, puis {{regular}}/mois.",
+      "cta": "Commencer",
+      "post": "Publier une tâche des fêtes"
+    }
+  },
+  "drawer": {
+    "xmas": {
+      "monthlyPlan": "Abonnement mensuel",
+      "yearlyPlan": "Abonnement annuel",
+      "founderPlan": "Founder",
+      "freePlan": "Gratuit",
+      "dealPill": "Offre de Noël"
+    }
+  },
+  "emptyStates": {
+    "xmas": {
+      "home": {
+        "title": "Tout est calme dans la rue enneigée",
+        "subtitle": "Aucune demande à proximité pour le moment. Revenez bientôt, les lutins sont en route."
+      },
+      "myRequests": {
+        "title": "Votre liste au Père Noël est vide",
+        "subtitle": "Publiez votre première demande et laissez un voisin vous donner un coup de main festif."
+      },
+      "accepted": {
+        "title": "Aucune tâche acceptée pour l'instant",
+        "subtitle": "Choisissez une demande près de chez vous et partagez un peu de magie de Noël."
+      },
+      "reviews": {
+        "title": "Pas encore d'avis sous le sapin",
+        "subtitle": "Aidez un voisin cette saison, ses mots gentils arriveront ici."
+      },
+      "completed": {
+        "title": "Aucune aide terminée pour l'instant",
+        "subtitle": "Chaque tâche terminée cette saison sera emballée ici."
+      },
+      "notifications": {
+        "title": "Calme plat au pôle Nord",
+        "subtitle": "Aucune notification pour l'instant. On vous prévient dès que quelque chose arrive."
+      },
+      "topUsers": {
+        "title": "Aucun helper trouvé",
+        "subtitle": "Essayez un autre nom, les meilleurs lutins se cachent peut-être."
+      }
+    }
   }
 }

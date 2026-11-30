@@ -24,6 +24,12 @@ import { deepLinkState } from "../job-sharing/deepLinkState";
 import { Icons } from "../config/theme";
 import { useTranslation } from "react-i18next";
 import { resolveFounderRoute } from "../services/Founder.service";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasSplash from "../components/christmas/ChristmasSplash";
+
+// First-launch users have nothing to load, so routing to OnBoarding is
+// instant. Keep the splash up at least this long so it doesn't just flicker.
+const MIN_ONBOARDING_SPLASH_MS = 2000;
 
 const isUserDataReady = (userData: any): boolean => {
   return !!(userData && userData.userId);
@@ -38,6 +44,11 @@ const DeciderScreen = () => {
   const [deviceId, setDeviceId] = useState("");
   const [messageIndex, setMessageIndex] = useState(0);
   const hasNavigated = useRef(false);
+  // Set as soon as a route is chosen (before any delay/animation) so a second
+  // caller — e.g. the safety timeout — can't start a competing navigation.
+  const isNavigating = useRef(false);
+  const mountedAt = useRef(Date.now());
+  const navigateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Latest values for the safety-timeout effect below, which runs with empty
   // deps and would otherwise only ever see the first render's values.
@@ -52,8 +63,15 @@ const DeciderScreen = () => {
 
   // ─── Animation values ─────────────────────────────────────────────────────
   const progressAnim = useRef(new Animated.Value(0)).current;
-  const logoScale = useRef(new Animated.Value(0.85)).current;
-  const logoOpacity = useRef(new Animated.Value(0)).current;
+  // Christmas: the native launch screen already shows the logo in the same
+  // spot, so start it fully visible — no vanish-and-regrow at the hand-off.
+  const logoStartsVisible = useRef(isChristmasCampaignActive()).current;
+  const logoScale = useRef(
+    new Animated.Value(logoStartsVisible ? 1 : 0.85),
+  ).current;
+  const logoOpacity = useRef(
+    new Animated.Value(logoStartsVisible ? 1 : 0),
+  ).current;
   const taglineOpacity = useRef(new Animated.Value(0)).current;
   const messageOpacity = useRef(new Animated.Value(1)).current;
 
@@ -93,11 +111,14 @@ const DeciderScreen = () => {
   }, []);
 
   // ─── Splash messages shown during progress ────────────────────────────────────
+  // Evaluated once per mount so the variant can't flip mid-animation.
+  const isChristmas = useRef(isChristmasCampaignActive()).current;
+  const messageKeyPrefix = isChristmas ? "decider.xmas" : "decider";
   const SPLASH_MESSAGES = [
-    t("decider.dc1"),
-    t("decider.dc2"),
-    t("decider.dc3"),
-    t("decider.dc4"),
+    t(`${messageKeyPrefix}.dc1`),
+    t(`${messageKeyPrefix}.dc2`),
+    t(`${messageKeyPrefix}.dc3`),
+    t(`${messageKeyPrefix}.dc4`),
   ];
 
   // ─── Cycle splash messages every 1.8s ────────────────────────────────────
@@ -122,22 +143,54 @@ const DeciderScreen = () => {
   // ─── Complete progress bar before navigating ──────────────────────────────
   const completeAndNavigate = useCallback(
     (routeName: string, params?: object) => {
-      if (hasNavigated.current) return;
-      Animated.timing(progressAnim, {
-        toValue: 1,
-        duration: 300,
-        easing: Easing.out(Easing.ease),
-        useNativeDriver: false,
-      }).start(() => {
-        hasNavigated.current = true;
-        if (params) {
-          navigation.replace(routeName, params);
-        } else {
-          navigation.replace(routeName);
-        }
-      });
+      if (hasNavigated.current || isNavigating.current) return;
+      isNavigating.current = true;
+
+      const runExit = () => {
+        Animated.timing(progressAnim, {
+          toValue: 1,
+          duration: 300,
+          easing: Easing.out(Easing.ease),
+          useNativeDriver: false,
+        }).start(() => {
+          hasNavigated.current = true;
+          if (params) {
+            navigation.replace(routeName, params);
+          } else {
+            navigation.replace(routeName);
+          }
+        });
+      };
+
+      const remaining =
+        routeName === "OnBoarding"
+          ? Math.max(
+              0,
+              MIN_ONBOARDING_SPLASH_MS - (Date.now() - mountedAt.current),
+            )
+          : 0;
+
+      if (remaining > 0) {
+        navigateTimer.current = setTimeout(() => {
+          // A deep link may have taken over routing during the wait.
+          if (deepLinkState.isHandlingDeepLink) {
+            isNavigating.current = false;
+            return;
+          }
+          runExit();
+        }, remaining);
+      } else {
+        runExit();
+      }
     },
     [navigation, progressAnim],
+  );
+
+  useEffect(
+    () => () => {
+      if (navigateTimer.current) clearTimeout(navigateTimer.current);
+    },
+    [],
   );
 
   // ─── Device ID ────────────────────────────────────────────────────────────
@@ -300,6 +353,21 @@ const DeciderScreen = () => {
   });
 
   // ─── Render ───────────────────────────────────────────────────────────────
+  if (isChristmas) {
+    return (
+      <ChristmasSplash
+        logoOpacity={logoOpacity}
+        logoScale={logoScale}
+        taglineOpacity={taglineOpacity}
+        messageOpacity={messageOpacity}
+        progressWidth={progressWidth}
+        tagline={t("decider.tag")}
+        message={SPLASH_MESSAGES[messageIndex]}
+        footer={t("decider.footer")}
+      />
+    );
+  }
+
   return (
     <View style={[styles.container, { backgroundColor: theme.white }]}>
       <StatusBar

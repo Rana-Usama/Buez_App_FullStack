@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Christmas – implementation specs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1240px; height: 900px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #FFFFFF; color: #1F2433; padding: 40px 48px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 26px; font-weight: 700; color: #253275">Christmas campaign specs for implementation</span>
+    <span style="font-size: 14px; color: #64748B">Every value below is used in the mockups on this canvas. Keep them in one seasonal theme object so the campaign switches off in one place.</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <!-- Colors -->
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 16px; font-weight: 600">Color tokens</span>
+      <sc-for list="{{colors}}" as="c" hint-placeholder-count="9">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 10px; background: {{c.hex}}; border: 1px solid #E6EAF2; flex-shrink: 0"></span>
+          <div style="display: flex; flex-direction: column; flex: 1">
+            <span style="font-size: 13px; font-weight: 600">{{c.name}} <span style="font-weight: 400; color: #64748B; font-family: ui-monospace, monospace; font-size: 12px">{{c.hex}}</span></span>
+            <span style="font-size: 12px; color: #64748B">{{c.use}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 26px">
+      <!-- Type -->
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 16px; font-weight: 600">Type (Poppins, existing)</span>
+        <sc-for list="{{type}}" as="t" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #F1F5F9; padding-bottom: 6px">
+            <span style="font-size: 13px; color: #1F2433">{{t.role}}</span>
+            <span style="font-size: 12px; color: #64748B; font-family: ui-monospace, monospace">{{t.spec}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <!-- Components -->
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 16px; font-weight: 600">Shared campaign components</span>
+        <sc-for list="{{comps}}" as="k" hint-placeholder-count="6">
+          <div style="display: flex; gap: 12px; border-bottom: 1px solid #F1F5F9; padding-bottom: 6px">
+            <span style="width: 150px; flex-shrink: 0; font-size: 13px; font-weight: 600">{{k.n}}</span>
+            <span style="font-size: 12px; color: #475569; line-height: 1.5">{{k.d}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+    <span style="font-size: 13px; font-weight: 600">Live samples:</span>
+    <span style="background: #C8283C; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px">CHRISTMAS DEAL</span>
+    <span style="background: #C8283C; color: #fff; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px">Christmas deal</span>
+    <span style="background: #1F6B4F1A; color: #1F6B4F; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px">Save 25%</span>
+    <span style="background: #E8B84A33; color: #9A6A00; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px">FOUNDER</span>
+    <span style="background: #253275; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 22px; border-radius: 16px">Primary button</span>
+    <span style="background: #fff; color: #253275; border: 1px solid #253275; font-size: 14px; font-weight: 600; padding: 11px 22px; border-radius: 16px">Secondary button</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      colors: [
+        { name: 'navy (existing primary)', hex: '#253275', use: 'Headers, primary buttons, icon background' },
+        { name: 'navyDeep', hex: '#1A2358', use: 'Hero banner card, chat-free dark surfaces' },
+        { name: 'nightSky', hex: '#141A3D', use: 'Splash, Onboarding 5, Founder intro, Profile header' },
+        { name: 'winterRed', hex: '#C8283C', use: 'Offer ribbon, Christmas deal pill, gift — offers only' },
+        { name: 'pineGreen', hex: '#1F6B4F', use: 'Trees, Save % badge, success' },
+        { name: 'starGold', hex: '#E8B84A', use: 'Stars, lights, progress bar, Founder CTA' },
+        { name: 'snowWhite', hex: '#F6F8FC', use: 'Screen background (light), snow ground' },
+        { name: 'onNavyMuted', hex: '#C9CFEE', use: 'Secondary text on navy / night' },
+        { name: 'pink (existing secondary)', hex: '#DD53A8', use: 'Ornament accent only' }
+      ],
+      type: [
+        { role: 'Screen title', spec: '20 / 600' },
+        { role: 'Hero headline', spec: '22–26 / 700, lh 1.25' },
+        { role: 'Section title', spec: '15 / 600' },
+        { role: 'Body', spec: '14 / 400, lh 1.55' },
+        { role: 'Caption / meta', spec: '11–12 / 400' },
+        { role: 'Ribbon / pill', spec: '10 / 600, tracking 0.06em, uppercase' }
+      ],
+      comps: [
+        { n: 'ChristmasHeroBanner', d: 'navyDeep card, radius 22, padding 18, min-height 150; pill + headline + sub + white CTA; tree/gift art right; snow ground strip 26px at bottom. Same slot as FounderBanner.' },
+        { n: 'OfferRibbon', d: 'winterRed capsule, absolute top -11 right 16 on plan cards.' },
+        { n: 'DealPill', d: 'winterRed capsule beside Upgrade Plan rows (drawer, settings, profile menu). Monthly users only.' },
+        { n: 'SnowLayer', d: 'Static dots 3–5px, white 50% on navy, #AEB8D9 60% on light. Animate only on hero areas; static when Reduce Motion is on.' },
+        { n: 'StringLights', d: '6–12 bulbs cycling red, gold, green, pink along a 30% white wire at header top.' },
+        { n: 'FestiveEmptyState', d: 'One illustration per screen + existing copy or seasonal line; CTA keeps the existing action.' },
+        { n: 'Radii / spacing', d: 'Cards 16–22, buttons 16, inputs 14, chips 10–12. Screen padding 20, gaps 10–16. Touch targets ≥ 44.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Upgrade plan – Christmas Yearly</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="position: relative; background: #253275; color: #fff; padding: 20px 22px 28px; border-radius: 0 0 28px 28px; overflow: hidden">
+    <sc-for list="{{snow}}" as="f" hint-placeholder-count="12"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+    <a href="Settings.dc.html" aria-label="Back" style="position: relative; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div style="position: relative; margin-top: 10px; display: flex; flex-direction: column; gap: 6px">
+      <span style="align-self: flex-start; background: #C8283C; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px">CHRISTMAS DEAL · UNTIL 6 JAN</span>
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">Switch to Christmas Yearly</h1>
+      <span style="font-size: 13px; color: #C9CFEE">Your first year for 59 instead of 79</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; padding: 18px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 10px; font-weight: 600; color: #64748B; letter-spacing: 0.06em">CURRENT PLAN</span>
+        <span style="font-size: 15px; font-weight: 600">Monthly</span>
+        <span style="font-size: 20px; font-weight: 700">7.90<span style="font-size: 12px; font-weight: 400; color: #64748B">/mo</span></span>
+      </div>
+      <div style="position: relative; background: #fff; border: 2px solid #253275; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 10px; font-weight: 600; color: #C8283C; letter-spacing: 0.06em">CHRISTMAS YEARLY</span>
+        <span style="font-size: 12px; color: #94A3B8; text-decoration: line-through">79</span>
+        <span style="font-size: 20px; font-weight: 700; color: #253275">59<span style="font-size: 12px; font-weight: 400; color: #64748B"> first year</span></span>
+      </div>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 600">Plan Comparison</span>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #475569"><span>Monthly plan cost per year</span><span style="font-weight: 600; color: #1F2433">94.80</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #475569"><span>Christmas Yearly, first year</span><span style="font-weight: 600; color: #1F2433">59</span></div>
+      <div style="height: 1px; background: #F1F5F9"></div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Your savings in year 1</span><span style="font-weight: 700; color: #1F6B4F">35.80</span></div>
+      <span style="font-size: 11px; color: #94A3B8">Then 79/year. Compared with the standard 7.90/month price.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 2px 4px">
+      <span style="font-size: 13px; color: #334155">✓ One payment, no monthly hassle</span>
+      <span style="font-size: 13px; color: #334155">✓ Same premium features</span>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 28px">
+      <a href="Success.dc.html" style="text-align: center; background: #253275; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 15px; border-radius: 16px">Upgrade Now</a>
+      <span style="text-align: center; font-size: 11px; color: #64748B">Deal ends 6 Jan · Christmas price applies to the first year only</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[90,20,4],[150,60,3],[210,24,5],[260,90,3],[330,40,4],[300,150,3],[120,140,4],[30,180,3],[360,110,5],[200,170,3],[70,100,3],[250,190,4]];
+    return { snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#fff;opacity:0.5' })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Request posted – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="position: relative; background: #253275; color: #fff; padding: 36px 24px 28px; border-radius: 0 0 28px 28px; text-align: center; overflow: hidden">
+    <sc-for list="{{snow}}" as="f" hint-placeholder-count="14"><div aria-hidden="true" style="{{f.s}}"></div></sc-for>
+    <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="position: relative">
+      <circle cx="48" cy="48" r="44" fill="#1F6B4F"/>
+      <path d="M28 49l13 13 27-28" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M78 6l2.6 5.4 5.9.9-4.3 4.1 1 5.9L78 19.5l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z" fill="#E8B84A"/>
+    </svg>
+    <h1 style="position: relative; margin: 14px 0 6px; font-size: 22px; font-weight: 700">Request Posted Successfully</h1>
+    <p style="position: relative; margin: 0; font-size: 13px; color: #C9CFEE">Your task has been posted successfully!</p>
+  </div>
+
+  <div style="flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{tips}}" as="t" hint-placeholder-count="3">
+      <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px">
+        <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #2532751A; flex-shrink: 0"></span>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{t.t}}</span><span style="font-size: 12px; color: #64748B">{{t.d}}</span></div>
+      </div>
+    </sc-for>
+
+    <!-- Campaign: festive share card -->
+    <div style="background: #1A2358; color: #fff; border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0"><rect x="6" y="18" width="36" height="26" rx="4" fill="#C8283C"/><rect x="2" y="12" width="44" height="10" rx="3" fill="#E0394F"/><rect x="21" y="12" width="6" height="32" fill="#E8B84A"/></svg>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">Share Your Task</span>
+        <span style="font-size: 12px; color: #C9CFEE">Someone nearby may love to help this Christmas.</span>
+      </div>
+      <button style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #fff; color: #253275; font-family: inherit; font-size: 12px; font-weight: 600">Share Now</button>
+    </div>
+  </div>
+
+  <div style="padding: 0 20px 28px; display: flex; gap: 10px">
+    <a href="Main.dc.html" style="flex: 1; text-align: center; border: 1px solid #253275; color: #253275; text-decoration: none; font-size: 14px; font-weight: 600; padding: 14px; border-radius: 16px">Home</a>
+    <a href="MyRequests.dc.html" style="flex: 1; text-align: center; background: #253275; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 14px; border-radius: 16px">View My Requests</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pts = [[20,20,4],[70,90,3],[330,40,4],[300,150,3],[120,30,3],[260,110,4],[360,180,3],[30,160,3],[170,190,3],[230,20,3],[100,140,4],[210,210,3],[350,100,3],[50,220,3]];
+    return {
+      snow: pts.map(p => ({ s: 'position:absolute;left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px;border-radius:50%;background:#fff;opacity:0.5' })),
+      tips: [
+        { t: 'Task Visibility', d: "Your task is now visible to helpers until it's accepted." },
+        { t: 'You Choose Who Helps', d: 'Confirm one applicant from your list.' },
+        { t: 'Stay Updated', d: "You'll get notifications every time someone applies." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

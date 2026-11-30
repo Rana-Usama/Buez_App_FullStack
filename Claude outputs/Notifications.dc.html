@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buez Notifications – Christmas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#253275}a:hover{color:#1A2358}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Poppins, system-ui, sans-serif; background: #F6F8FC; color: #1F2433; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 20px 20px 12px; display: flex; align-items: center; gap: 12px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid #E6EAF2; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span style="font-size: 18px; font-weight: 600">Notifications</span>
+  </div>
+
+  <div style="flex: 1; padding: 4px 20px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 12px; font-weight: 600; color: #64748B; letter-spacing: 0.04em">TODAY</span>
+    <!-- Campaign entry: gift icon + tinted card -->
+    <a href="Subscription.dc.html" style="text-decoration: none; color: inherit; background: #fff; border: 1.5px solid #C8283C55; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="flex-shrink: 0"><rect width="40" height="40" rx="12" fill="#C8283C1A"/><rect x="10" y="17" width="20" height="14" rx="2" fill="#C8283C"/><rect x="8" y="13" width="24" height="6" rx="2" fill="#E0394F"/><rect x="18" y="13" width="4" height="18" fill="#E8B84A"/></svg>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">Buez is dressed for Christmas!</span>
+        <span style="font-size: 12px; color: #475569">Get your first year for 59 until 6 Jan.</span>
+        <span style="font-size: 11px; color: #94A3B8">2h ago</span>
+      </div>
+    </a>
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px">
+      <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 20px; background: #4557B0; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0">LM</span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">Lena M. <span style="font-weight: 400; color: #475569">has applied to your request</span></span>
+        <span style="font-size: 12px; color: #475569">Christmas tree transport</span>
+        <span style="font-size: 11px; color: #94A3B8">5h ago</span>
+      </div>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; color: #64748B; letter-spacing: 0.04em; margin-top: 6px">EARLIER</span>
+    <div style="background: #fff; border: 1px solid #E6EAF2; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px">
+      <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 20px; background: #1F6B4F; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0">MR</span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">Marco R. <span style="font-weight: 400; color: #475569">left you a review on your task!</span></span>
+        <span style="font-size: 11px; color: #94A3B8">2d ago</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px; background: #fff; border: 1px dashed #C8D1EA; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; color: #253275">Campaign push schedule (max 4)</span>
+      <sc-for list="{{pushes}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; gap: 10px; font-size: 11px; color: #475569"><span style="width: 44px; flex-shrink: 0; font-weight: 600; color: #1F2433">{{p.d}}</span><span>{{p.t}}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { pushes: [
+      { d: '7 Dec', t: 'Buez is dressed for Christmas! First year for 59 until 6 Jan.' },
+      { d: '14 Dec', t: 'Lights to hang or a tree to carry? Your neighbours can help.' },
+      { d: '24 Dec', t: 'Merry Christmas from everyone at Buez. (no offer)' },
+      { d: '4 Jan', t: '2 days left: Christmas Yearly for 59 ends 6 January.' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

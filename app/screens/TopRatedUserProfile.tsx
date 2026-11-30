@@ -50,6 +50,8 @@ import { createOrUpdateGroupChat } from "../services/GroupChat.service";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { cachedTranslate } from "../utils/cachedTranslations";
 import ProfileHeader from "../components/TopRatedUserProfile/ProfileHeader";
+import { isChristmasCampaignActive } from "../config/christmas";
+import SnowfallOverlay from "../components/christmas/SnowfallOverlay";
 import StatsStrip from "../components/TopRatedUserProfile/StatsStrip";
 import InterestsSection from "../components/TopRatedUserProfile/InterestsSection";
 import TaskCard from "../components/TopRatedUserProfile/TaskCard";
@@ -873,6 +875,13 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
           </View>
         )}
       </ScrollView>
+
+      {/* Christmas: falling snow over the profile; never captures touches */}
+      {isChristmasCampaignActive() && (
+        <SnowfallOverlay
+          background={theme.mode === "dark" ? "dark" : "light"}
+        />
+      )}
     </View>
   );
 };

@@ -58,6 +58,10 @@ import CustomNav from "../components/common/CustomNav";
 
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { trackEvent } from "../observability/events";
+import { isChristmasCampaignActive } from "../config/christmas";
+import ChristmasPostIdeasCard, {
+  PostHolidayIdea,
+} from "../components/christmas/ChristmasPostIdeasCard";
 
 const { width } = Dimensions.get("window");
 
@@ -342,6 +346,18 @@ function PostRequest({ navigation, route }) {
   // A real in-place edit (not a repost, which starts a fresh task lifecycle).
   const isRealEdit = isEditing && !isRepost;
 
+  // ── Christmas: "Holiday ideas" quick picks (new requests only) ──
+  const showHolidayIdeas = useRef(
+    isChristmasCampaignActive() && !isEditing,
+  ).current;
+  const [holidayIdea, setHolidayIdea] = useState<{
+    key: PostHolidayIdea["key"];
+    taskType: string;
+    customTitle: string;
+  } | null>(null);
+  // Sub-tasks to apply right after the "clear on type change" effect runs.
+  const pendingHolidaySubTasks = useRef<any[] | null>(null);
+
   // Helpers already confirmed on this task (edit mode). The required helper
   // count can be increased freely but never dropped below this floor.
   const confirmedHelpersCount = Array.isArray(
@@ -398,7 +414,8 @@ function PostRequest({ navigation, route }) {
   // existing task, so prefilled sub-tasks aren't wiped)
   useEffect(() => {
     if (isHydratingRef.current) return;
-    setSelectedSubTasks([]);
+    setSelectedSubTasks(pendingHolidaySubTasks.current ?? []);
+    pendingHolidaySubTasks.current = null;
     setCustomSubTask("");
   }, [originalTaskType]);
 
@@ -623,6 +640,45 @@ function PostRequest({ navigation, route }) {
     }
     setShowTaskDropdown(false);
   };
+
+  // Christmas idea → existing task type (+ sub-task / custom title), and a
+  // starting description so Home's holiday filters find the request.
+  const selectHolidayIdea = async (idea: PostHolidayIdea, label: string) => {
+    const option = taskOptions.find((o) => o.name === idea.taskType);
+    if (!option) return;
+    const subTasks = await Promise.all(
+      (idea.subTaskIds || [])
+        .map((id) =>
+          (subTaskOptions[idea.taskType] || []).find((st) => st.id === id),
+        )
+        .filter(Boolean)
+        .map(async (st) => ({
+          ...st,
+          originalName: st.name,
+          name: await cachedTranslate(st.name),
+        })),
+    );
+    const title = idea.customTitle ? label.slice(0, 20) : "";
+    if (idea.taskType === originalTaskType) {
+      setSelectedSubTasks(subTasks); // same type: the clear effect won't run
+    } else {
+      pendingHolidaySubTasks.current = subTasks;
+    }
+    selectTask(
+      translatedTaskOptions.find((o) => o.id === option.id) || option,
+    );
+    if (idea.customTitle) setCustomTaskTitle(title);
+    setDescription((prev) => prev || label);
+    setHolidayIdea({ key: idea.key, taskType: idea.taskType, customTitle: title });
+  };
+
+  // Highlight the idea only while the form still matches it.
+  const activeHolidayKey =
+    holidayIdea &&
+    holidayIdea.taskType === originalTaskType &&
+    (!holidayIdea.customTitle || holidayIdea.customTitle === customTaskTitle)
+      ? holidayIdea.key
+      : null;
 
   const toggleSubTask = (subTask) => {
     setSelectedSubTasks((prev) => {
@@ -1270,6 +1326,13 @@ function PostRequest({ navigation, route }) {
 
               {step === 1 && (
                 <>
+              {showHolidayIdeas && (
+                <ChristmasPostIdeasCard
+                  activeKey={activeHolidayKey}
+                  onSelect={selectHolidayIdea}
+                  isDark={theme.mode === "dark"}
+                />
+              )}
               {/* Task Type */}
               <View
                 style={[
