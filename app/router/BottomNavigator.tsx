@@ -62,7 +62,7 @@ import {
 import ChristmasDrawerHeader from "../components/christmas/ChristmasDrawerHeader";
 import { isFounderActive } from "../services/Founder.service";
 import { isChristmasYearlyPlan } from "../config/christmas";
-import { USE_SUBSCRIPTION_DUMMY_DATA } from "../dev/subscriptionDummyData";
+import { PAYMENTS_API_URL } from "../config/api";
 
 const DRAWER_WIDTH = RFPercentage(38);
 // Horizontal padding @react-navigation/drawer v7 puts on DrawerContentScrollView.
@@ -160,9 +160,7 @@ const CustomDrawerContent = (props: any) => {
       route: "AcceptedTasks",
     },
 
-    // TEMP: with subscription dummy data on (dev only), always show both
-    // entries so the Christmas Upgrade Plan / My Subscription UI can be tested.
-    ...(isMonthlyPlan || USE_SUBSCRIPTION_DUMMY_DATA
+    ...(isMonthlyPlan
       ? [
           {
             label: t("settings.txt14"),
@@ -172,8 +170,7 @@ const CustomDrawerContent = (props: any) => {
           },
         ]
       : []),
-    ...(((isMonthlyPlan || isYearlyPlan || isChristmasYearly) && !freePlan) ||
-    USE_SUBSCRIPTION_DUMMY_DATA
+    ...((isMonthlyPlan || isYearlyPlan || isChristmasYearly) && !freePlan
       ? [
           {
             label: t("settings.txt1"),
@@ -220,7 +217,7 @@ const CustomDrawerContent = (props: any) => {
 
     try {
       const res = await fetch(
-        "https://buez-server-khaki.vercel.app/api/cancel-subscription",
+        `${PAYMENTS_API_URL}/api/cancel-subscription`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -503,24 +500,27 @@ const CustomDrawerContent = (props: any) => {
                       <View style={styles.iconContainer}>
                         {renderIcon(item.icon, item.iconType, itemColor)}
                       </View>
-                      <Text
-                        style={[
-                          styles.drawerItemText,
-                          {
-                            color: itemColor,
-                            fontFamily: "Poppins_600SemiBold",
-                          },
-                        ]}
-                      >
-                        {item.label}
-                      </Text>
-                      {showDealPill && item.route === "UpgradePlan" && (
-                        <View style={styles.dealPill}>
-                          <Text style={styles.dealPillText}>
-                            {t("drawer.xmas.dealPill")}
-                          </Text>
-                        </View>
-                      )}
+                      <View style={styles.drawerLabelRow}>
+                        <Text
+                          style={[
+                            styles.drawerItemText,
+                            styles.drawerLabelText,
+                            {
+                              color: itemColor,
+                              fontFamily: "Poppins_600SemiBold",
+                            },
+                          ]}
+                        >
+                          {item.label}
+                        </Text>
+                        {showDealPill && item.route === "UpgradePlan" && (
+                          <View style={styles.dealPill}>
+                            <Text style={styles.dealPillText}>
+                              {t("drawer.xmas.dealPill")}
+                            </Text>
+                          </View>
+                        )}
+                      </View>
                       <View style={[styles.activeIndicator, styles.view2]} />
                     </LinearGradient>
                   </BlurView>
@@ -539,24 +539,27 @@ const CustomDrawerContent = (props: any) => {
                     <View style={styles.iconContainer}>
                       {renderIcon(item.icon, item.iconType, itemColor)}
                     </View>
-                    <Text
-                      style={[
-                        styles.drawerItemText,
-                        {
-                          color: itemColor,
-                          fontFamily: "Poppins_500Medium",
-                        },
-                      ]}
-                    >
-                      {item.label}
-                    </Text>
-                    {showDealPill && item.route === "UpgradePlan" && (
-                      <View style={styles.dealPill}>
-                        <Text style={styles.dealPillText}>
-                          {t("drawer.xmas.dealPill")}
-                        </Text>
-                      </View>
-                    )}
+                    <View style={styles.drawerLabelRow}>
+                      <Text
+                        style={[
+                          styles.drawerItemText,
+                          styles.drawerLabelText,
+                          {
+                            color: itemColor,
+                            fontFamily: "Poppins_500Medium",
+                          },
+                        ]}
+                      >
+                        {item.label}
+                      </Text>
+                      {showDealPill && item.route === "UpgradePlan" && (
+                        <View style={styles.dealPill}>
+                          <Text style={styles.dealPillText}>
+                            {t("drawer.xmas.dealPill")}
+                          </Text>
+                        </View>
+                      )}
+                    </View>
                   </View>
                 )}
               </TouchableOpacity>
@@ -1067,17 +1070,32 @@ const styles = StyleSheet.create({
   drawerContentScrollViewContentContainer: { flexGrow: 1 },
   view: { borderBottomColor: "transparent" },
   christmasHeaderBleed: { marginHorizontal: -DRAWER_CONTENT_SPACING },
+  // Label + optional "Christmas deal" pill. Wraps instead of squeezing, so the
+  // pill drops under the label on narrow drawers rather than stretching.
+  drawerLabelRow: {
+    flex: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    alignSelf: "center",
+    columnGap: RFPercentage(0.8),
+    rowGap: RFPercentage(0.4),
+  },
+  drawerLabelText: { flex: 0, flexShrink: 1 },
   dealPill: {
+    alignSelf: "center",
+    flexShrink: 0,
     backgroundColor: ChristmasColors.berry,
     borderRadius: 999,
-    paddingHorizontal: RFPercentage(1),
-    paddingVertical: RFPercentage(0.3),
-    marginLeft: RFPercentage(0.6),
+    paddingHorizontal: RFPercentage(0.9),
+    paddingVertical: RFPercentage(0.2),
   },
   dealPillText: {
     color: ChristmasColors.white,
-    fontSize: RFPercentage(1.2),
+    fontSize: RFPercentage(1.15),
+    lineHeight: RFPercentage(1.6),
     fontFamily: "Poppins_600SemiBold",
+    includeFontPadding: false,
   },
   avatarInitialsText: {
     fontSize: RFPercentage(4),

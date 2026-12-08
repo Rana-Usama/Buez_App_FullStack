@@ -1,5 +1,24 @@
 import React, { useMemo } from "react";
-import { View, Text, Image, StyleSheet, Dimensions } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  Dimensions,
+  TouchableOpacity,
+} from "react-native";
+import {
+  NavigationProp,
+  ParamListBase,
+  useNavigation,
+} from "@react-navigation/native";
+import {
+  CHRISTMAS_YEARLY_DEAL,
+  CHRISTMAS_YEARLY_PLAN,
+  isChristmasCampaignActive,
+  isChristmasYearlyDealActive,
+} from "../../config/christmas";
+import { formatPrice, getUserCurrency } from "../christmas/christmasPricing";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { LinearGradient } from "expo-linear-gradient";
 import Feather from "@expo/vector-icons/Feather";
@@ -24,6 +43,7 @@ const FounderBanner: React.FC = () => {
   const { userData } = useUser();
   const { theme } = useAppTheme();
   const { t } = useTranslation();
+  const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const isDark = theme.mode === "dark";
 
   const { founder, active, daysLeft } = useMemo(() => {
@@ -37,6 +57,27 @@ const FounderBanner: React.FC = () => {
 
   // Not a founder → render nothing.
   if (!founder) return null;
+  // Founder plan converted into Christmas Yearly → they are a paying
+  // subscriber now; no "days left / expired" banner (badge stays elsewhere).
+  if (founder.founderStatus === "converted") return null;
+
+  // Christmas: nudge founders toward the Christmas Yearly deal before their
+  // free days run out (or right after). Hidden for yearly subscribers.
+  const plan =
+    userData?.planType || userData?.subscription?.planInterval || "free";
+  const showChristmasNudge =
+    isChristmasCampaignActive() &&
+    isChristmasYearlyDealActive() &&
+    plan !== "yearly" &&
+    plan !== CHRISTMAS_YEARLY_PLAN;
+  const currency = getUserCurrency();
+  const dealPrice = formatPrice(
+    CHRISTMAS_YEARLY_DEAL.firstYearPrice[currency] ??
+      CHRISTMAS_YEARLY_DEAL.firstYearPrice.USD,
+    currency,
+  );
+  const openDeal = () =>
+    navigation.navigate(plan === "monthly" ? "UpgradePlan" : "SubscriptionV2");
 
   const statusText = !active
     ? t("founderBanner.expired")
@@ -59,7 +100,6 @@ const FounderBanner: React.FC = () => {
         {/* Decorative depth */}
         <View style={styles.decorCircle1} pointerEvents="none" />
         <View style={styles.decorCircle2} pointerEvents="none" />
-     
 
         <View style={styles.content}>
           {/* Founder badge (unchanged icon) inside a subtle glass ring */}
@@ -99,6 +139,36 @@ const FounderBanner: React.FC = () => {
             </View>
           </View>
         </View>
+
+        {showChristmasNudge && (
+          <View style={styles.nudge}>
+            <Text style={styles.nudgeText}>
+              {active
+                ? t("founderBanner.xmas.endsIn", { count: daysLeft })
+                : t("founderBanner.xmas.ended")}
+            </Text>
+            <TouchableOpacity
+              onPress={openDeal}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              style={styles.nudgeButton}
+            >
+              <Feather
+                name="gift"
+                size={RFPercentage(1.7)}
+                color={Colors.primary}
+              />
+              <Text style={styles.nudgeButtonText} numberOfLines={1}>
+                {t("founderBanner.xmas.cta", { price: dealPrice })}
+              </Text>
+              <Feather
+                name="chevron-right"
+                size={RFPercentage(1.8)}
+                color={Colors.primary}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
       </LinearGradient>
     </View>
   );
@@ -207,6 +277,35 @@ const styles = StyleSheet.create({
   status: {
     color: "rgba(255,255,255,0.82)",
     fontFamily: "Poppins_400Regular",
+    fontSize: RFPercentage(1.45),
+  },
+  nudge: {
+    marginHorizontal: RFPercentage(2),
+    marginBottom: RFPercentage(1.6),
+    paddingTop: RFPercentage(1.3),
+    borderTopWidth: 1,
+    borderTopColor: "rgba(255,255,255,0.14)",
+  },
+  nudgeText: {
+    color: "rgba(255,255,255,0.88)",
+    fontFamily: "Poppins_400Regular",
+    fontSize: RFPercentage(1.45),
+    lineHeight: RFPercentage(2.15),
+  },
+  nudgeButton: {
+    marginTop: RFPercentage(1.1),
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: RFPercentage(0.7),
+    backgroundColor: GOLD,
+    borderRadius: RFPercentage(100),
+    paddingHorizontal: RFPercentage(1.5),
+    paddingVertical: RFPercentage(0.7),
+  },
+  nudgeButtonText: {
+    color: Colors.primary,
+    fontFamily: "Poppins_600SemiBold",
     fontSize: RFPercentage(1.45),
   },
   statusExpired: {

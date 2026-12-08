@@ -80,7 +80,9 @@
     "cancelSubscription": {
       "one": "Kein aktives Abonnement",
       "two": "Du hast kein Abonnement zum Kündigen",
-      "three": "Abonnement gekündigt"
+      "three": "Abonnement gekündigt",
+      "failedTitle": "Kündigung fehlgeschlagen",
+      "failedBody": "Es wurde nichts geändert. Bitte prüfe deine Verbindung und versuche es erneut."
     },
     "changePassword": {
       "one": "Passwort geändert",
@@ -103,6 +105,12 @@
       "nowOnYearly": "Du bist jetzt im Jahresplan",
       "upgradeFailed": "Upgrade fehlgeschlagen",
       "tryAgainLater": "Bitte versuche es später erneut"
+    },
+    "offer": {
+      "expiredTitle": "Das Weihnachtsangebot ist abgelaufen",
+      "expiredBody": "Es wurde nichts belastet. Der reguläre Jahresplan ist weiterhin verfügbar.",
+      "alreadySubscribedTitle": "Du hast bereits ein Abo",
+      "alreadySubscribedBody": "Dein aktueller Plan ist noch aktiv. Es wurde nichts belastet."
     }
   },
   "onBoarding": {
@@ -195,7 +203,8 @@
       "benefit3": "Verdiene, indem du Nachbarn hilfst",
       "benefit4": "Jederzeit kündbar",
       "note": "Sichere Zahlung · Jederzeit kündbar",
-      "noteDeal": "Sichere Zahlung · Jederzeit kündbar · Der Weihnachtspreis gilt nur im ersten Jahr"
+      "noteDeal": "Sichere Zahlung · Jederzeit kündbar · Der Weihnachtspreis gilt nur im ersten Jahr",
+      "founderConvert": "Du bist Founder. Mit dem Weihnachts-Jahresabo wird dein Founder-Plan heute umgewandelt: Deine kostenlosen Founder-Tage enden und dein erstes Jahr für {{price}} beginnt jetzt. Dein Founder-Abzeichen bleibt."
     }
   },
   "subscription": {
@@ -518,7 +527,10 @@
     "txt5": "Angenommene Aufgaben",
     "xmas": {
       "founderTitle": "Behalte Büez nach deiner Founder-Zeit",
-      "founderSub": "Weihnachts-Jahresabo: {{price}} im ersten Jahr · bis {{date}}"
+      "founderSub": "Weihnachts-Jahresabo: {{price}} im ersten Jahr · bis {{date}}",
+      "founderConvertTitle": "Mach deinen Founder-Plan zum Weihnachts-Jahresabo",
+      "founderConvertSub_one": "Nur noch {{count}} Founder-Tag, danach Jahres- oder Monatsabo. Weihnachts-Jahresabo: {{price}} im ersten Jahr · bis {{date}}",
+      "founderConvertSub_other": "Nur noch {{count}} Founder-Tage, danach Jahres- oder Monatsabo. Weihnachts-Jahresabo: {{price}} im ersten Jahr · bis {{date}}"
     }
   },
   "editProfile": {
@@ -702,7 +714,9 @@
       "q3": "Ich zahle schon monatlich. Kann ich wechseln?",
       "a3": "Ja. Öffne „{{menu}}“ im Seitenmenü und wähle das Weihnachts-Jahresabo, um den Angebotspreis für dein erstes Jahr zu bekommen.",
       "q4": "Kann ich kündigen?",
-      "a4": "Ja, du kannst jederzeit kündigen. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv."
+      "a4": "Ja, du kannst jederzeit kündigen. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.",
+      "q5": "Ich bin Founder. Was passiert, wenn ich abonniere?",
+      "a5": "Dein Founder-Plan wird am Tag des Abschlusses in ein Weihnachts-Jahresabo umgewandelt. Deine kostenlosen Founder-Tage enden und dein erstes Jahr für {{deal}} beginnt sofort. Dein Founder-Abzeichen behältst du."
     }
   },
   "profileRank": {
@@ -949,7 +963,13 @@
     "title": "Du bist einer der 100 Buez-Founder",
     "daysLeft": "Noch {{days}} Tage kostenloser Zugang",
     "dayLeft": "Noch 1 Tag kostenloser Zugang",
-    "expired": "Dein Founder-Zugang ist abgelaufen"
+    "expired": "Dein Founder-Zugang ist abgelaufen",
+    "xmas": {
+      "endsIn_one": "Dein Founder-Programm läuft nur noch {{count}} Tag. Danach brauchst du ein Jahres- oder Monatsabo, um Buez weiter zu nutzen. Sichere dir jetzt das Weihnachtsangebot.",
+      "endsIn_other": "Dein Founder-Programm läuft nur noch {{count}} Tage. Danach brauchst du ein Jahres- oder Monatsabo, um Buez weiter zu nutzen. Sichere dir jetzt das Weihnachtsangebot.",
+      "ended": "Deine Founder-Tage sind vorbei. Schließ ein Jahres- oder Monatsabo ab, um Buez weiter zu nutzen, und spar mit dem Weihnachtsangebot.",
+      "cta": "Weihnachts-Jahresabo · {{price}} im 1. Jahr"
+    }
   },
   "decider": {
     "xmas": {
@@ -1012,7 +1032,8 @@
       "yearly": "Du hast das Jahresabo. Es verlängert sich am {{date}} für {{regular}}/Jahr.",
       "monthly": "Du hast das Monatsabo: {{intro}}/Monat für die ersten {{months}} Monate, danach {{regular}}/Monat.",
       "cta": "Los geht's",
-      "post": "Festtagsaufgabe posten"
+      "post": "Festtagsaufgabe posten",
+      "founderConverted": "Dein Founder-Plan ist jetzt ein Weihnachts-Jahresabo. Dein Founder-Abzeichen bleibt dir erhalten."
     }
   },
   "drawer": {

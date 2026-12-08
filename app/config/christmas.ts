@@ -18,8 +18,19 @@ export const CHRISTMAS_CAMPAIGN = {
  */
 const FORCE_CHRISTMAS_IN_DEV = true;
 
+/**
+ * Test-build override: `EXPO_PUBLIC_FORCE_CHRISTMAS=true` (set only on the
+ * EAS "preview" profile) shows the seasonal UI in release APKs before the
+ * campaign starts. Inlined at bundle time; production builds never set it, so
+ * they always follow the real dates.
+ */
+const FORCE_CHRISTMAS_IN_BUILD =
+  process.env.EXPO_PUBLIC_FORCE_CHRISTMAS === "true";
+
 export const isChristmasCampaignActive = (now: Date = new Date()): boolean => {
-  if (__DEV__ && FORCE_CHRISTMAS_IN_DEV) return true;
+  if ((__DEV__ && FORCE_CHRISTMAS_IN_DEV) || FORCE_CHRISTMAS_IN_BUILD) {
+    return true;
+  }
   return (
     now.getTime() >= CHRISTMAS_CAMPAIGN.startsAt.getTime() &&
     now.getTime() < CHRISTMAS_CAMPAIGN.endsAt.getTime()
@@ -79,3 +90,19 @@ export const isChristmasYearlyPlan = (userData: any): boolean =>
 /** Deal switched on and not past its last day (20 Jan). */
 export const isChristmasYearlyDealActive = (now = new Date()) =>
   CHRISTMAS_YEARLY_DEAL.enabled && now < CHRISTMAS_YEARLY_DEAL.endsAt;
+
+/**
+ * Offer id the server knows the deal by (Buez-Server `XMAS_DEAL.id`). The app
+ * only REQUESTS it; the server checks its own UTC window + eligibility, applies
+ * the one-time Stripe coupon ($59 first year, then $79) and answers with
+ * `appliedOffer`, or refuses with OFFER_EXPIRED / ALREADY_SUBSCRIBED.
+ */
+export const CHRISTMAS_YEARLY_OFFER_ID = "xmas2026_yearly";
+
+/** Offer to send with a yearly checkout: only while campaign AND deal run. */
+export const getChristmasYearlyOffer = (
+  now: Date = new Date(),
+): string | undefined =>
+  isChristmasCampaignActive(now) && isChristmasYearlyDealActive(now)
+    ? CHRISTMAS_YEARLY_OFFER_ID
+    : undefined;

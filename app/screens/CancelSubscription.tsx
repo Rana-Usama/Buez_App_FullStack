@@ -32,17 +32,13 @@ import {
 import { trackEvent } from "../observability/events";
 import ChristmasYearlySubscription from "../components/christmas/ChristmasYearlySubscription";
 import { isChristmasYearlyPlan } from "../config/christmas";
-import {
-  DUMMY_CHRISTMAS_YEARLY_SUBSCRIBER,
-  USE_SUBSCRIPTION_DUMMY_DATA,
-} from "../dev/subscriptionDummyData";
+import { PAYMENTS_API_URL } from "../config/api";
+import { createLogger } from "../utils/logger";
+
+const log = createLogger("CancelSubscription");
 
 function CancelSubscription({ navigation }: any) {
-  const { userData: realUserData } = useUser();
-  // TEMP dummy data for UI testing (dev only) — see dev/subscriptionDummyData.
-  const userData = USE_SUBSCRIPTION_DUMMY_DATA
-    ? { ...realUserData, ...DUMMY_CHRISTMAS_YEARLY_SUBSCRIBER }
-    : realUserData;
+  const { userData } = useUser();
   const { t, i18n } = useTranslation();
   const userId = getAuth()?.currentUser?.uid;
   const firestore = getFirestore();
@@ -95,10 +91,6 @@ function CancelSubscription({ navigation }: any) {
   );
 
   const cancelSubscription = async () => {
-    if (USE_SUBSCRIPTION_DUMMY_DATA) {
-      Toast.show({ type: "info", text1: "Dummy data: cancel API skipped" });
-      return;
-    }
     if (!userData?.subscriptionId) {
       Toast.show({
         type: "error",
@@ -110,7 +102,7 @@ function CancelSubscription({ navigation }: any) {
     try {
       setIsLoading(true);
       const res = await fetch(
-        "https://buez-server-khaki.vercel.app/api/cancel-subscription",
+        `${PAYMENTS_API_URL}/api/cancel-subscription`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -121,40 +113,62 @@ function CancelSubscription({ navigation }: any) {
         },
       );
       const text = await res.text();
+      let result: any = null;
       try {
-        const result = JSON.parse(text);
-        if (result.success) {
-          const { currentPeriodEnd } = result;
-          if (userId) {
-            const userRef = doc(firestore, "users", userId);
-            try {
-              await updateDoc(userRef, {
-                isCancelled: true,
-                // Keep the stored expiration in sync with what Stripe
-                // actually returns for this cancellation, so the date shown
-                // on this screen always matches the latest backend data.
-                ...(currentPeriodEnd
-                  ? { subscriptionEnd: currentPeriodEnd }
-                  : {}),
-              });
-            } catch (error) {
-              console.log("Failed to update subscription status:", error);
-            }
-          }
-          trackEvent("subscription_cancelled", { plan: String(currentPlan) });
-          Toast.show({
-            type: "success",
-            text1: t("toast.cancelSubscription.three"),
-            text2:
-              isYearlyPlan || isChristmasYearly
-                ? t("cancelSubscription.yearlyCancelled")
-                : t("cancelSubscription.monthlyCancelled"),
-            visibilityTime: 5000,
-          });
-        }
-      } catch (err) {
-        console.log(err);
+        result = JSON.parse(text);
+      } catch {
+        result = null; // non-JSON response (crash page, proxy error)
       }
+      if (!result?.success) {
+        log.warn("cancel failed", {
+          status: res.status,
+          plan: currentPlan,
+          message: result?.message || text?.slice(0, 200),
+        });
+        Toast.show({
+          type: "error",
+          text1: t("toast.cancelSubscription.failedTitle"),
+          text2: t("toast.cancelSubscription.failedBody"),
+          visibilityTime: 5000,
+        });
+        return;
+      }
+      const { currentPeriodEnd } = result;
+      if (userId) {
+        const userRef = doc(firestore, "users", userId);
+        try {
+          await updateDoc(userRef, {
+            isCancelled: true,
+            // Keep the stored expiration in sync with what Stripe
+            // actually returns for this cancellation, so the date shown
+            // on this screen always matches the latest backend data.
+            ...(currentPeriodEnd
+              ? { subscriptionEnd: currentPeriodEnd }
+              : {}),
+          });
+        } catch (error) {
+          console.log("Failed to update subscription status:", error);
+        }
+      }
+      trackEvent("subscription_cancelled", { plan: String(currentPlan) });
+      Toast.show({
+        type: "success",
+        text1: t("toast.cancelSubscription.three"),
+        text2:
+          isYearlyPlan || isChristmasYearly
+            ? t("cancelSubscription.yearlyCancelled")
+            : t("cancelSubscription.monthlyCancelled"),
+        visibilityTime: 5000,
+      });
+    } catch (err) {
+      // Network error: the request never reached the server.
+      log.warn("cancel request error", err);
+      Toast.show({
+        type: "error",
+        text1: t("toast.cancelSubscription.failedTitle"),
+        text2: t("toast.cancelSubscription.failedBody"),
+        visibilityTime: 5000,
+      });
     } finally {
       setIsLoading(false);
     }
@@ -274,6 +288,8 @@ function CancelSubscription({ navigation }: any) {
                 isDark={theme.mode === "dark"}
                 loading={isloading}
                 onCancel={() => setModalVisible2(true)}
+                amountPaid={userData?.subscription?.amountPaid}
+                amountCurrency={userData?.subscription?.currency}
               />
             ) : (
               <>

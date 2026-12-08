@@ -12,13 +12,13 @@ import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../../contexts/themeContext";
 import { CHRISTMAS_YEARLY_DEAL, ChristmasColors } from "../../config/christmas";
 import {
-  formatAmount,
+  formatPrice,
   getDealLastDayLabel,
   getUserCurrency,
   getYearlyDealView,
 } from "./christmasPricing";
 
-const QUESTIONS = ["1", "2", "3", "4"] as const;
+const QUESTIONS = ["1", "2", "3", "4", "5"] as const;
 
 /**
  * FAQ: "Christmas offer" accordion card shown above the regular FAQ sections
@@ -37,8 +37,8 @@ const ChristmasFaqCard: React.FC = () => {
     CHRISTMAS_YEARLY_DEAL.firstYearPrice[currency] ??
     CHRISTMAS_YEARLY_DEAL.firstYearPrice.USD;
   const params = {
-    deal: formatAmount(dealAmount),
-    regular: formatAmount(yearlyAmount),
+    deal: formatPrice(dealAmount, currency),
+    regular: formatPrice(yearlyAmount, currency),
     date: getDealLastDayLabel(i18n.language, "long"),
     menu: t("settings.txt14"),
   };

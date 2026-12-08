@@ -80,7 +80,9 @@
     "cancelSubscription": {
       "one": "Kei aktives Abonnemänt",
       "two": "Du hesch kei Abonnemänt zum abbestelle",
-      "three": "Abonnemänt abbestellt"
+      "three": "Abonnemänt abbestellt",
+      "failedTitle": "Kündigung isch fehlgschlage",
+      "failedBody": "Es isch nüt gänderet worde. Bitte prüef dini Verbindig und versuechs nomol."
     },
     "changePassword": {
       "one": "Passwort gänderet",
@@ -103,6 +105,12 @@
       "nowOnYearly": "Du bisch jetzt im jährliche Plan",
       "upgradeFailed": "Upgrade gscheiteret",
       "tryAgainLater": "Bitte versuechs später nomol"
+    },
+    "offer": {
+      "expiredTitle": "S Wiehnachtsagebot isch abgloffe",
+      "expiredBody": "Es isch nüt belaschtet worde. De regulär Jahresplan isch wiiterhin verfüegbar.",
+      "alreadySubscribedTitle": "Du hesch scho es Abo",
+      "alreadySubscribedBody": "Din aktuelle Plan isch no aktiv. Es isch nüt belaschtet worde."
     }
   },
   "onBoarding": {
@@ -195,7 +203,8 @@
       "benefit3": "Verdien, indem du Nochbere hilfsch",
       "benefit4": "Jederzyt chündbar",
       "note": "Sicheri Zahlig · Jederzyt chündbar",
-      "noteDeal": "Sicheri Zahlig · Jederzyt chündbar · De Wiehnachtspriis gilt nume im erste Jahr"
+      "noteDeal": "Sicheri Zahlig · Jederzyt chündbar · De Wiehnachtspriis gilt nume im erste Jahr",
+      "founderConvert": "Du bisch Founder. Mit em Wiehnachts-Jahresabo wird din Founder-Plan hüt umgwandlet: Dini gratis Founder-Täg höred uf und dis erschte Jahr für {{price}} fangt jetzt aa. Dis Founder-Abzeiche blibt."
     }
   },
   "subscription": {
@@ -518,7 +527,10 @@
     "txt5": "Angenommene Aufgaben",
     "xmas": {
       "founderTitle": "Bhalt Büez nach dinere Founder-Ziit",
-      "founderSub": "Wiehnachts-Jahresabo: {{price}} im erste Jahr · bis {{date}}"
+      "founderSub": "Wiehnachts-Jahresabo: {{price}} im erste Jahr · bis {{date}}",
+      "founderConvertTitle": "Mach din Founder-Plan zum Wiehnachts-Jahresabo",
+      "founderConvertSub_one": "Nur no {{count}} Founder-Tag, nachher Jahres- oder Monetsabo. Wiehnachts-Jahresabo: {{price}} im erschte Jahr · bis {{date}}",
+      "founderConvertSub_other": "Nur no {{count}} Founder-Täg, nachher Jahres- oder Monetsabo. Wiehnachts-Jahresabo: {{price}} im erschte Jahr · bis {{date}}"
     }
   },
   "editProfile": {
@@ -702,7 +714,9 @@
       "q3": "Ich zahle scho monatlich. Chan ich wächsle?",
       "a3": "Ja. Mach im Siitemenü „{{menu}}“ uf und wähl s Wiehnachts-Jahresabo, dänn überchunsch dä Aagebotspriis für dis erschte Jahr.",
       "q4": "Chan ich kündige?",
-      "a4": "Ja, du chasch jederziit kündige. Premium blibt bis zum Änd vo de scho zahlte Periode aktiv."
+      "a4": "Ja, du chasch jederziit kündige. Premium blibt bis zum Änd vo de scho zahlte Periode aktiv.",
+      "q5": "Ich bin Founder. Was passiert, wänn ich abonniere?",
+      "a5": "Din Founder-Plan wird am Tag vom Abschluss in es Wiehnachts-Jahresabo umgwandlet. Dini gratis Founder-Täg höred uf und dis erschte Jahr für {{deal}} fangt sofort aa. Dis Founder-Abzeiche behaltsch."
     }
   },
   "profileRank": {
@@ -949,7 +963,13 @@
     "title": "Du bisch eine vo de 100 Buez-Founder",
     "daysLeft": "No {{days}} Täg gratis Zuegang",
     "dayLeft": "No 1 Tag gratis Zuegang",
-    "expired": "Din Founder-Zuegang isch abglaufe"
+    "expired": "Din Founder-Zuegang isch abglaufe",
+    "xmas": {
+      "endsIn_one": "Dis Founder-Programm lauft nur no {{count}} Tag. Nachher bruchsch es Jahres- oder Monetsabo, zum Buez wiiter z bruuche. Sicher dir jetzt s Wiehnachtsaagebot.",
+      "endsIn_other": "Dis Founder-Programm lauft nur no {{count}} Täg. Nachher bruchsch es Jahres- oder Monetsabo, zum Buez wiiter z bruuche. Sicher dir jetzt s Wiehnachtsaagebot.",
+      "ended": "Dini Founder-Täg sind verbii. Schliess es Jahres- oder Monetsabo ab, zum Buez wiiter z bruuche, und spar mit em Wiehnachtsaagebot.",
+      "cta": "Wiehnachts-Jahresabo · {{price}} im 1. Jahr"
+    }
   },
   "decider": {
     "xmas": {
@@ -1012,7 +1032,8 @@
       "yearly": "Du hesch s Jahresabo. Es verlängeret sich am {{date}} für {{regular}}/Jahr.",
       "monthly": "Du hesch s Monetsabo: {{intro}}/Monet für di erste {{months}} Mönet, denn {{regular}}/Monet.",
       "cta": "Los gahts",
-      "post": "Feschttagsufgab poste"
+      "post": "Feschttagsufgab poste",
+      "founderConverted": "Din Founder-Plan isch jetzt es Wiehnachts-Jahresabo. Dis Founder-Abzeiche blibt dir."
     }
   },
   "drawer": {

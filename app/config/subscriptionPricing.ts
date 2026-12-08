@@ -338,7 +338,8 @@ export const resolveMonthlyPricing = ({
     introEndsAt,
   };
 
-  if (planType === "yearly") return base;
+  // Christmas Yearly ("christmasYearly") is a yearly plan too.
+  if (planType === "yearly" || planType === "christmasYearly") return base;
 
   const billedAmount =
     typeof amountPaid === "number" && amountPaid > 0 ? amountPaid : null;

@@ -15,9 +15,13 @@ import {
   ChristmasColors,
   isChristmasYearlyDealActive,
 } from "../../config/christmas";
-import { hasFounderBadge } from "../../services/Founder.service";
 import {
-  formatAmount,
+  getFounderDaysRemaining,
+  hasFounderBadge,
+  isFounderActive,
+} from "../../services/Founder.service";
+import {
+  formatPrice,
   getDealLastDayLabel,
   getUserCurrency,
 } from "./christmasPricing";
@@ -48,6 +52,10 @@ const ChristmasFounderUpgradeCard: React.FC = () => {
     CHRISTMAS_YEARLY_DEAL.firstYearPrice[currency] ??
     CHRISTMAS_YEARLY_DEAL.firstYearPrice.USD;
 
+  // Still inside the free Founder days → buying converts the Founder plan.
+  const founderActive = isFounderActive(userData);
+  const founderDaysLeft = getFounderDaysRemaining(userData);
+
   const onPress = () =>
     navigation.navigate(plan === "monthly" ? "UpgradePlan" : "SubscriptionV2");
 
@@ -66,12 +74,22 @@ const ChristmasFounderUpgradeCard: React.FC = () => {
         />
       </View>
       <View style={styles.text}>
-        <Text style={styles.title}>{t("profile.xmas.founderTitle")}</Text>
+        <Text style={styles.title}>
+          {founderActive
+            ? t("profile.xmas.founderConvertTitle")
+            : t("profile.xmas.founderTitle")}
+        </Text>
         <Text style={styles.sub}>
-          {t("profile.xmas.founderSub", {
-            price: formatAmount(price),
-            date: getDealLastDayLabel(i18n.language),
-          })}
+          {t(
+            founderActive
+              ? "profile.xmas.founderConvertSub"
+              : "profile.xmas.founderSub",
+            {
+              price: formatPrice(price, currency),
+              date: getDealLastDayLabel(i18n.language),
+              count: founderDaysLeft,
+            },
+          )}
         </Text>
       </View>
       <View style={styles.arrow}>

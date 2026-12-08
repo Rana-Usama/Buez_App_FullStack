@@ -22,9 +22,9 @@ import {
   getIntroMonthlyAmount,
   getPlanAmount,
   INTRO_MONTHS,
+  parseSubscriptionDate,
 } from "../config/subscriptionPricing";
 import {
-  formatAmount,
   formatPrice,
   getUserCurrency,
 } from "../components/christmas/christmasPricing";
@@ -35,6 +35,10 @@ type Params = {
   plan?: "monthly" | "yearly";
   /** Where the purchase flow would have gone next (InterestSelection / TabNavigator). */
   next?: "InterestSelection" | "TabNavigator";
+  /** An active founder's Founder plan was converted into Christmas Yearly. */
+  founderConverted?: boolean;
+  /** Stripe currentPeriodEnd (ISO) from the purchase response, if returned. */
+  renewalAt?: string | null;
 };
 
 /**
@@ -45,15 +49,22 @@ type Params = {
 export default function ChristmasPurchaseSuccess({ navigation, route }: any) {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { plan = "yearly", next = "TabNavigator" }: Params =
-    route?.params || {};
+  const {
+    plan = "yearly",
+    next = "TabNavigator",
+    founderConverted = false,
+    renewalAt = null,
+  }: Params = route?.params || {};
 
   // ── Copy (prices from config/subscriptionPricing + the Christmas deal) ──
   const currency = getUserCurrency();
   const locale = i18n.language?.startsWith("en") ? "en-GB" : i18n.language;
-  const renewal = new Date();
-  if (plan === "yearly") renewal.setFullYear(renewal.getFullYear() + 1);
-  else renewal.setMonth(renewal.getMonth() + 1);
+  // Prefer the period end Stripe actually set; estimate only as a fallback.
+  const renewal = parseSubscriptionDate(renewalAt) ?? new Date();
+  if (!parseSubscriptionDate(renewalAt)) {
+    if (plan === "yearly") renewal.setFullYear(renewal.getFullYear() + 1);
+    else renewal.setMonth(renewal.getMonth() + 1);
+  }
   let renewalLabel: string;
   try {
     renewalLabel = new Intl.DateTimeFormat(locale, {
@@ -78,21 +89,28 @@ export default function ChristmasPurchaseSuccess({ navigation, route }: any) {
         })
       : isChristmasYearlyDealActive()
         ? t("purchaseSuccess.xmas.yearlyDeal", {
-            price: formatAmount(dealAmount),
-            regular: formatAmount(yearlyAmount),
+            price: formatPrice(dealAmount, currency),
+            regular: formatPrice(yearlyAmount, currency),
             date: renewalLabel,
           })
         : t("purchaseSuccess.xmas.yearly", {
-            regular: formatAmount(yearlyAmount),
+            regular: formatPrice(yearlyAmount, currency),
             date: renewalLabel,
           });
 
-  // ── Leaving: replace so Back never returns to payment/success ──
-  const goNext = () => navigation.replace(next);
+  // ── Leaving: reset the stack so Back never returns to the payment
+  // screens (SubscriptionV2 / UpgradePlan) or this success screen ──
+  const goNext = () =>
+    navigation.reset({ index: 0, routes: [{ name: next }] });
   const postHolidayTask = () => {
     if (next === "InterestSelection") {
       // New subscribers still pick interests first; PostRequest opens after.
-      navigation.replace("InterestSelection", { thenOpen: "PostRequest" });
+      navigation.reset({
+        index: 0,
+        routes: [
+          { name: "InterestSelection", params: { thenOpen: "PostRequest" } },
+        ],
+      });
     } else {
       navigation.reset({
         index: 1,
@@ -161,6 +179,11 @@ export default function ChristmasPurchaseSuccess({ navigation, route }: any) {
           <Text style={styles.tag}>{t("purchaseSuccess.xmas.tag")}</Text>
           <Text style={styles.title}>{t("purchaseSuccess.xmas.title")}</Text>
           <Text style={styles.detail}>{detail}</Text>
+          {founderConverted && (
+            <Text style={styles.founderLine}>
+              {t("purchaseSuccess.xmas.founderConverted")}
+            </Text>
+          )}
         </Animated.View>
 
         <Animated.View style={[styles.actions, contentStyle]}>
@@ -222,6 +245,14 @@ const styles = StyleSheet.create({
     fontSize: RFPercentage(1.7),
     lineHeight: RFPercentage(2.6),
     fontFamily: "Poppins_400Regular",
+    textAlign: "center",
+  },
+  founderLine: {
+    marginTop: RFPercentage(1.2),
+    color: ChristmasColors.gold,
+    fontSize: RFPercentage(1.65),
+    lineHeight: RFPercentage(2.5),
+    fontFamily: "Poppins_500Medium",
     textAlign: "center",
   },
   actions: {

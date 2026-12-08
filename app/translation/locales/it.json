@@ -80,7 +80,9 @@
     "cancelSubscription": {
       "one": "Nessun abbonamento attivo",
       "two": "Non hai abbonamenti da cancellare",
-      "three": "Abbonamento cancellato"
+      "three": "Abbonamento cancellato",
+      "failedTitle": "Impossibile annullare l'abbonamento",
+      "failedBody": "Non è stato modificato nulla. Controlla la connessione e riprova."
     },
     "changePassword": {
       "one": "Password cambiata",
@@ -103,6 +105,12 @@
       "nowOnYearly": "Ora sei sul piano annuale",
       "upgradeFailed": "Aggiornamento fallito",
       "tryAgainLater": "Riprova più tardi"
+    },
+    "offer": {
+      "expiredTitle": "L'offerta di Natale è terminata",
+      "expiredBody": "Non ti è stato addebitato nulla. Il piano annuale standard è ancora disponibile.",
+      "alreadySubscribedTitle": "Hai già un abbonamento",
+      "alreadySubscribedBody": "Il tuo piano attuale è ancora attivo. Non ti è stato addebitato nulla."
     }
   },
   "onBoarding": {
@@ -195,7 +203,8 @@
       "benefit3": "Guadagna aiutando i tuoi vicini",
       "benefit4": "Disdici quando vuoi",
       "note": "Pagamento sicuro · Disdici quando vuoi",
-      "noteDeal": "Pagamento sicuro · Disdici quando vuoi · Il prezzo di Natale vale solo per il primo anno"
+      "noteDeal": "Pagamento sicuro · Disdici quando vuoi · Il prezzo di Natale vale solo per il primo anno",
+      "founderConvert": "Sei un Founder. Scegliendo l'Annuale di Natale il tuo piano Founder viene convertito oggi: i giorni Founder gratuiti terminano e il tuo primo anno a {{price}} inizia ora. Il badge Founder resta tuo."
     }
   },
   "subscription": {
@@ -518,7 +527,10 @@
     "txt5": "Attività accettate",
     "xmas": {
       "founderTitle": "Tieni Büez dopo il periodo Founder",
-      "founderSub": "Annuale di Natale: {{price}} il primo anno · fino al {{date}}"
+      "founderSub": "Annuale di Natale: {{price}} il primo anno · fino al {{date}}",
+      "founderConvertTitle": "Trasforma il tuo piano Founder in Annuale di Natale",
+      "founderConvertSub_one": "Solo {{count}} giorno Founder rimasto, poi piano annuale o mensile. Annuale di Natale: {{price}} il primo anno · fino al {{date}}",
+      "founderConvertSub_other": "Solo {{count}} giorni Founder rimasti, poi piano annuale o mensile. Annuale di Natale: {{price}} il primo anno · fino al {{date}}"
     }
   },
   "editProfile": {
@@ -702,7 +714,9 @@
       "q3": "Pago già mensilmente. Posso passare?",
       "a3": "Sì. Apri «{{menu}}» dal menu laterale e scegli l'Annuale di Natale per avere il prezzo dell'offerta per il primo anno.",
       "q4": "Posso disdire?",
-      "a4": "Sì, puoi disdire in qualsiasi momento. Mantieni Premium fino alla fine del periodo già pagato."
+      "a4": "Sì, puoi disdire in qualsiasi momento. Mantieni Premium fino alla fine del periodo già pagato.",
+      "q5": "Sono un Founder. Cosa succede se mi abbono?",
+      "a5": "Il tuo piano Founder diventa Annuale di Natale il giorno in cui ti abboni. I giorni Founder gratuiti terminano e il tuo primo anno a {{deal}} inizia subito. Il badge Founder resta tuo."
     }
   },
   "profileRank": {
@@ -949,7 +963,13 @@
     "title": "Sei uno dei 100 Founder di Buez",
     "daysLeft": "{{days}} giorni di accesso gratuito rimasti",
     "dayLeft": "1 giorno di accesso gratuito rimasto",
-    "expired": "Il tuo accesso Founder è terminato"
+    "expired": "Il tuo accesso Founder è terminato",
+    "xmas": {
+      "endsIn_one": "Il tuo programma Founder dura solo altro {{count}} giorno. Dopo, ti servirà un piano annuale o mensile per continuare a usare Buez. Approfitta ora dell'offerta di Natale.",
+      "endsIn_other": "Il tuo programma Founder dura solo altri {{count}} giorni. Dopo, ti servirà un piano annuale o mensile per continuare a usare Buez. Approfitta ora dell'offerta di Natale.",
+      "ended": "I tuoi giorni Founder sono finiti. Abbonati a un piano annuale o mensile per continuare a usare Buez e risparmia con l'offerta di Natale.",
+      "cta": "Annuale di Natale · {{price}} il 1° anno"
+    }
   },
   "decider": {
     "xmas": {
@@ -1012,7 +1032,8 @@
       "yearly": "Hai l'annuale. Si rinnova a {{regular}}/anno il {{date}}.",
       "monthly": "Hai il mensile: {{intro}}/mese per i primi {{months}} mesi, poi {{regular}}/mese.",
       "cta": "Inizia a esplorare",
-      "post": "Pubblica un lavoretto per le feste"
+      "post": "Pubblica un lavoretto per le feste",
+      "founderConverted": "Il tuo piano Founder ora è Annuale di Natale. Il badge Founder resta tuo."
     }
   },
   "drawer": {

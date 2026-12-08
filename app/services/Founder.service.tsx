@@ -24,7 +24,11 @@ const FOUNDER_CONFIG_COLLECTION = "config";
 const FOUNDER_CONFIG_DOC = "founderProgram";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export type FounderStatus = "active" | "expired";
+/**
+ * "converted" = an active founder bought Christmas Yearly: their free Founder
+ * days ended early and the paid plan took over (badge stays).
+ */
+export type FounderStatus = "active" | "expired" | "converted";
 
 /**
  * Founder enrollment fields persisted on the user document. Field names follow

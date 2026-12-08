@@ -235,7 +235,7 @@ const ChristmasFounderSoldOut: React.FC<Props> = ({ busy, onContinue }) => {
               {dealOn && (
                 <Text style={styles.cardNote}>
                   {t("founderIntro.xmas.thenYearly", {
-                    price: String(yearlyAmount), // bare number, as in the design
+                    price: formatPrice(yearlyAmount, currency),
                     date: endsLabel,
                   })}
                 </Text>

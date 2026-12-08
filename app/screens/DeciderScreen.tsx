@@ -197,6 +197,9 @@ const DeciderScreen = () => {
   useEffect(() => {
     const fetchDeviceId = async () => {
       const id = await DeviceInfo.getUniqueId();
+      // TEMP (dev only): device id used for the Founder one-per-device check
+      // (Firestore founderDevices/{id}). Remove when no longer needed.
+      if (__DEV__) console.log("[Device] uniqueId:", id);
       setDeviceId(id);
     };
     fetchDeviceId();

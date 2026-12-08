@@ -14,9 +14,11 @@ import { RFPercentage } from "react-native-responsive-fontsize";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTranslation } from "react-i18next";
 import { CHRISTMAS_YEARLY_DEAL, ChristmasColors } from "../../config/christmas";
-import { getRegularYearlyEquivalent } from "../../config/subscriptionPricing";
 import {
-  formatAmount,
+  getRegularYearlyEquivalent,
+  PlanCurrency,
+} from "../../config/subscriptionPricing";
+import {
   formatPrice,
   getDealLastDayLabel,
   getUserCurrency,
@@ -33,6 +35,11 @@ type Props = {
   onBack: () => void;
   loading: boolean;
   isDark: boolean;
+  /**
+   * Currency the subscriber is billed in (the upgrade keeps the
+   * subscription's currency). Falls back to the device-locale currency.
+   */
+  billingCurrency?: string | null;
 };
 
 /**
@@ -46,12 +53,18 @@ const ChristmasUpgradePlan: React.FC<Props> = ({
   onBack,
   loading,
   isDark,
+  billingCurrency,
 }) => {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width, height: screenHeight } = useWindowDimensions();
 
-  const currency = getUserCurrency();
+  const billed = billingCurrency?.toUpperCase();
+  const currency: PlanCurrency =
+    billed === "USD" || billed === "EUR" || billed === "CHF"
+      ? billed
+      : getUserCurrency();
+  const money = (amount: number) => formatPrice(amount, currency);
   const deal = getYearlyDealView(currency);
   const dealAmount: number =
     CHRISTMAS_YEARLY_DEAL.firstYearPrice[currency] ??
@@ -136,8 +149,8 @@ const ChristmasUpgradePlan: React.FC<Props> = ({
           <Text style={styles.bandTitle}>{t("upgradePlan.xmas.title")}</Text>
           <Text style={styles.bandSub}>
             {t("upgradePlan.xmas.subtitle", {
-              deal: formatAmount(dealAmount),
-              regular: formatAmount(deal.yearlyAmount),
+              deal: money(dealAmount),
+              regular: money(deal.yearlyAmount),
             })}
           </Text>
         </View>
@@ -200,7 +213,7 @@ const ChristmasUpgradePlan: React.FC<Props> = ({
                 {t("upgradePlan.xmas.monthlyPerYear")}
               </Text>
               <Text style={[styles.compareValue, { color: c.title }]}>
-                {formatAmount(monthlyPerYear)}
+                {money(monthlyPerYear)}
               </Text>
             </View>
             <View style={styles.compareRow}>
@@ -208,7 +221,7 @@ const ChristmasUpgradePlan: React.FC<Props> = ({
                 {t("upgradePlan.xmas.dealFirstYear")}
               </Text>
               <Text style={[styles.compareValue, { color: c.title }]}>
-                {formatAmount(dealAmount)}
+                {money(dealAmount)}
               </Text>
             </View>
             <View style={[styles.divider, { backgroundColor: c.divider }]} />
@@ -217,13 +230,13 @@ const ChristmasUpgradePlan: React.FC<Props> = ({
                 {t("upgradePlan.xmas.savingsYear1")}
               </Text>
               <Text style={[styles.savingsValue, { color: c.savings }]}>
-                {formatAmount(Math.round(savings * 100) / 100)}
+                {money(Math.round(savings * 100) / 100)}
               </Text>
             </View>
             <Text style={[styles.compareNote, { color: c.muted }]}>
               {t("upgradePlan.xmas.note", {
-                regular: formatAmount(deal.yearlyAmount),
-                monthly: formatAmount(monthlyPerYear / 12),
+                regular: money(deal.yearlyAmount),
+                monthly: money(monthlyPerYear / 12),
               })}
             </Text>
           </View>
@@ -313,7 +326,7 @@ const styles = StyleSheet.create({
   bandTitle: {
     marginTop: RFPercentage(1.4),
     color: ChristmasColors.white,
-    fontSize: RFPercentage(2.9),
+    fontSize: RFPercentage(2.5),
     fontFamily: "Poppins_700Bold",
   },
   bandSub: {
@@ -357,7 +370,7 @@ const styles = StyleSheet.create({
   },
   planPrice: {
     marginTop: RFPercentage(0.2),
-    fontSize: RFPercentage(2.3),
+    fontSize: RFPercentage(2),
     fontFamily: "Poppins_700Bold",
   },
   compareCard: {
@@ -404,9 +417,9 @@ const styles = StyleSheet.create({
     lineHeight: RFPercentage(2.3),
     fontFamily: "Poppins_400Regular",
   },
-  benefits: { marginTop: RFPercentage(2.6), gap: RFPercentage(1.4) },
+  benefits: { marginTop: RFPercentage(2.6), gap: RFPercentage(1) },
   benefit: {
-    fontSize: RFPercentage(1.9),
+    fontSize: RFPercentage(1.8),
     fontFamily: "Poppins_400Regular",
   },
   footer: {
@@ -423,8 +436,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   ctaText: {
-    fontSize: RFPercentage(2.1),
+    fontSize: RFPercentage(1.9),
     fontFamily: "Poppins_600SemiBold",
+    lineHeight: RFPercentage(2.4),
   },
   footNote: {
     marginTop: RFPercentage(1.4),

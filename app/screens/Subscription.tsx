@@ -89,11 +89,18 @@ function Subscription({ navigation, route }) {
     });
 
     if (res.success) {
-      if (userData?.interests === undefined) {
-        navigation.navigate("InterestSelection");
-      } else {
-        navigation.navigate("TabNavigator");
-      }
+      // Reset: Back after a purchase must not reopen the payment screen.
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name:
+              userData?.interests === undefined
+                ? "InterestSelection"
+                : "TabNavigator",
+          },
+        ],
+      });
     }
     setLoading(false);
   };

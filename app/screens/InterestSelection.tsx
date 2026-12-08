@@ -12,6 +12,7 @@ import {
   StatusBar,
   KeyboardAvoidingView,
   Dimensions,
+  BackHandler,
 } from "react-native";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { FontAwesome5 } from "@expo/vector-icons";
@@ -329,6 +330,23 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
       navigation.replace("TabNavigator");
     }
   };
+
+  // Reached right after a purchase, this is the first screen in the stack
+  // (the payment screens were reset away). Back then means "skip for now":
+  // continue to Home instead of reopening payment or closing the app.
+  const handleBack = () => {
+    if (navigation.canGoBack()) navigation.goBack();
+    else goHome();
+  };
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (navigation.canGoBack()) return false; // default behaviour
+      goHome();
+      return true;
+    });
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const { theme } = useAppTheme();
   const { t } = useTranslation();
   const isDark = theme.mode === "dark";
@@ -521,7 +539,7 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
           {/* Top row: back + badge */}
           <View style={styles.topRow}>
             <TouchableOpacity
-              onPress={() => navigation.goBack()}
+              onPress={handleBack}
               activeOpacity={0.8}
               style={[
                 styles.backBtn,

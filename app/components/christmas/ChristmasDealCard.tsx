@@ -15,7 +15,7 @@ import {
   isChristmasYearlyDealActive,
 } from "../../config/christmas";
 import {
-  formatAmount,
+  formatPrice,
   getDealLastDayLabel,
   getUserCurrency,
   getYearlyDealView,
@@ -38,12 +38,13 @@ const ChristmasDealCard: React.FC = () => {
   )
     return null;
 
-  const deal = getYearlyDealView(getUserCurrency());
+  const currency = getUserCurrency();
+  const deal = getYearlyDealView(currency);
 
   const tag = t("home.xmas.dealTag");
   const title = t("home.xmas.dealTitle", { price: deal.dealPrice });
   const subtitle = t("home.xmas.dealSub", {
-    price: formatAmount(deal.yearlyAmount),
+    price: formatPrice(deal.yearlyAmount, currency),
     date: getDealLastDayLabel(i18n.language),
   });
 

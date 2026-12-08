@@ -80,7 +80,9 @@
     "cancelSubscription": {
       "one": "Sin suscripción activa",
       "two": "No tienes ninguna suscripción para cancelar",
-      "three": "Suscripción cancelada"
+      "three": "Suscripción cancelada",
+      "failedTitle": "No se pudo cancelar tu suscripción",
+      "failedBody": "No se ha cambiado nada. Comprueba tu conexión e inténtalo de nuevo."
     },
     "changePassword": {
       "one": "Contraseña cambiada",
@@ -103,6 +105,12 @@
       "nowOnYearly": "Ahora estás en el plan anual",
       "upgradeFailed": "Error en la actualización",
       "tryAgainLater": "Por favor, inténtalo más tarde"
+    },
+    "offer": {
+      "expiredTitle": "La oferta de Navidad ha terminado",
+      "expiredBody": "No se te ha cobrado nada. El plan anual estándar sigue disponible.",
+      "alreadySubscribedTitle": "Ya tienes una suscripción",
+      "alreadySubscribedBody": "Tu plan actual sigue activo. No se te ha cobrado nada."
     }
   },
   "onBoarding": {
@@ -195,7 +203,8 @@
       "benefit3": "Gana dinero ayudando a tus vecinos",
       "benefit4": "Cancela cuando quieras",
       "note": "Pago seguro · Cancela cuando quieras",
-      "noteDeal": "Pago seguro · Cancela cuando quieras · El precio de Navidad solo se aplica al primer año"
+      "noteDeal": "Pago seguro · Cancela cuando quieras · El precio de Navidad solo se aplica al primer año",
+      "founderConvert": "Eres Founder. Al elegir el Anual de Navidad tu plan Founder se convierte hoy: tus días Founder gratis terminan y tu primer año a {{price}} empieza ahora. Tu insignia Founder se queda contigo."
     }
   },
   "subscription": {
@@ -518,7 +527,10 @@
     "txt5": "Tareas aceptadas",
     "xmas": {
       "founderTitle": "Sigue con Büez después de tu etapa Founder",
-      "founderSub": "Anual de Navidad: {{price}} el primer año · hasta el {{date}}"
+      "founderSub": "Anual de Navidad: {{price}} el primer año · hasta el {{date}}",
+      "founderConvertTitle": "Convierte tu plan Founder en Anual de Navidad",
+      "founderConvertSub_one": "Solo te queda {{count}} día Founder, luego plan anual o mensual. Anual de Navidad: {{price}} el primer año · hasta el {{date}}",
+      "founderConvertSub_other": "Solo te quedan {{count}} días Founder, luego plan anual o mensual. Anual de Navidad: {{price}} el primer año · hasta el {{date}}"
     }
   },
   "editProfile": {
@@ -702,7 +714,9 @@
       "q3": "Ya pago mensualmente. ¿Puedo cambiarme?",
       "a3": "Sí. Abre «{{menu}}» en el menú lateral y elige el Anual de Navidad para obtener el precio de la oferta en tu primer año.",
       "q4": "¿Puedo cancelar?",
-      "a4": "Sí, puedes cancelar cuando quieras. Mantienes Premium hasta el final del periodo que ya pagaste."
+      "a4": "Sí, puedes cancelar cuando quieras. Mantienes Premium hasta el final del periodo que ya pagaste.",
+      "q5": "Soy Founder. ¿Qué pasa si me suscribo?",
+      "a5": "Tu plan Founder se convierte en Anual de Navidad el día que te suscribes. Tus días Founder gratis terminan y tu primer año a {{deal}} empieza al momento. Conservas tu insignia Founder."
     }
   },
   "profileRank": {
@@ -949,7 +963,13 @@
     "title": "Eres uno de los 100 Founders de Buez",
     "daysLeft": "{{days}} días de acceso gratis restantes",
     "dayLeft": "1 día de acceso gratis restante",
-    "expired": "Tu acceso Founder ha finalizado"
+    "expired": "Tu acceso Founder ha finalizado",
+    "xmas": {
+      "endsIn_one": "Tu programa Founder dura solo {{count}} día más. Después necesitarás un plan anual o mensual para seguir usando Buez. Aprovecha ya la oferta de Navidad.",
+      "endsIn_other": "Tu programa Founder dura solo {{count}} días más. Después necesitarás un plan anual o mensual para seguir usando Buez. Aprovecha ya la oferta de Navidad.",
+      "ended": "Tus días Founder han terminado. Suscríbete a un plan anual o mensual para seguir usando Buez y ahorra con la oferta de Navidad.",
+      "cta": "Anual de Navidad · {{price}} el 1.er año"
+    }
   },
   "decider": {
     "xmas": {
@@ -1012,7 +1032,8 @@
       "yearly": "Tienes el plan anual. Se renueva a {{regular}}/año el {{date}}.",
       "monthly": "Tienes el plan mensual: {{intro}}/mes los primeros {{months}} meses y luego {{regular}}/mes.",
       "cta": "Empezar a explorar",
-      "post": "Publicar una tarea navideña"
+      "post": "Publicar una tarea navideña",
+      "founderConverted": "Tu plan Founder ahora es Anual de Navidad. Tu insignia Founder se queda contigo."
     }
   },
   "drawer": {

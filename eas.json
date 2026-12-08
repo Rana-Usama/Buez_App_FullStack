@@ -9,7 +9,13 @@
       "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_FORCE_CHRISTMAS": "true"
+      },
+      "android": {
+        "buildType": "apk"
+      }
     },
     "production": {
       "developmentClient": false,

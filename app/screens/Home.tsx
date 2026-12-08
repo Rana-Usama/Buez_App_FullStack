@@ -299,7 +299,8 @@ const HomeScreen: React.FC = () => {
           }
         >
           {isChristmas && <ChristmasDealCard />}
-          <FounderBanner />
+          {/* During Christmas the Founder banner lives on Profile instead. */}
+          {!isChristmas && <FounderBanner />}
           <View style={[styles.screen, { backgroundColor: theme.white }]}>
             {/* Search Input (moves into the header during Christmas) */}
             {!isChristmas && (

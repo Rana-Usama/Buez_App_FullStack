@@ -34,7 +34,7 @@ import { getAvatarColors } from "../config/avatarColors";
 import FounderBadge from "../components/common/FounderBadge";
 import { isChristmasCampaignActive } from "../config/christmas";
 import ChristmasProfileHeader from "../components/christmas/ChristmasProfileHeader";
-import ChristmasFounderUpgradeCard from "../components/christmas/ChristmasFounderUpgradeCard";
+import FounderBanner from "../components/common/FounderBanner";
 // import { captureError } from "../observability";
 
 // ─── Category master list (always English — source of truth) ──────────────────
@@ -682,7 +682,9 @@ function Profile({ navigation }: any) {
               onBack={() => navigation.goBack()}
               onEdit={() => navigation.navigate("EditProfile")}
             />
-            <ChristmasFounderUpgradeCard />
+            {/* Founder banner (days left + Christmas deal nudge) replaces
+                the founder gift card during Christmas. */}
+            <FounderBanner />
           </>
         )}
 

@@ -24,7 +24,6 @@ import {
   INTRO_MONTHS,
 } from "../../config/subscriptionPricing";
 import {
-  formatAmount,
   formatPrice,
   getDealLastDayLabel,
   getUserCurrency,
@@ -45,6 +44,8 @@ type Props = {
   isDark: boolean;
   onBack: () => void;
   onMaybeLater: () => void;
+  /** Active founder: Christmas Yearly converts their Founder plan. */
+  founderActive?: boolean;
 };
 
 const BENEFIT_KEYS = [
@@ -68,6 +69,7 @@ const ChristmasSubscription: React.FC<Props> = ({
   isDark,
   onBack,
   onMaybeLater,
+  founderActive = false,
 }) => {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -85,7 +87,7 @@ const ChristmasSubscription: React.FC<Props> = ({
         price: deal.dealPrice,
         suffix: t("founderIntro.xmas.firstYear"),
         note: t("home.xmas.dealSub", {
-          price: formatAmount(deal.yearlyAmount),
+          price: formatPrice(deal.yearlyAmount, currency),
           date: getDealLastDayLabel(i18n.language),
         }),
       }
@@ -224,7 +226,7 @@ const ChristmasSubscription: React.FC<Props> = ({
                   {
                     backgroundColor: c.card,
                     borderColor: selected ? c.cardSelected : c.cardBorder,
-                    borderWidth: selected ? 2 : 1,
+                    borderWidth: selected ? 1.2 : 1,
                   },
                 ]}
               >
@@ -289,6 +291,42 @@ const ChristmasSubscription: React.FC<Props> = ({
               </View>
             ))}
           </View>
+
+          {/* ── Founder → Christmas Yearly conversion note ── */}
+          {founderActive && deal.dealOn && selectedPlan === "yearly" && (
+            <View
+              style={[
+                styles.founderNote,
+                {
+                  backgroundColor: isDark
+                    ? ChristmasColors.goldTintDark
+                    : ChristmasColors.goldTint,
+                },
+              ]}
+            >
+              <Ionicons
+                name="ribbon-outline"
+                size={RFPercentage(2.4)}
+                color={
+                  isDark ? ChristmasColors.gold : ChristmasColors.goldOnSnow
+                }
+              />
+              <Text
+                style={[
+                  styles.founderNoteText,
+                  {
+                    color: isDark
+                      ? ChristmasColors.white
+                      : ChristmasColors.goldOnSnow,
+                  },
+                ]}
+              >
+                {t("subscriptionV2.xmas.founderConvert", {
+                  price: deal.dealPrice,
+                })}
+              </Text>
+            </View>
+          )}
 
           {/* ── CTA ── */}
           <TouchableOpacity
@@ -366,7 +404,7 @@ const styles = StyleSheet.create({
   bandTitle: {
     marginTop: RFPercentage(1),
     color: ChristmasColors.white,
-    fontSize: RFPercentage(2.9),
+    fontSize: RFPercentage(2.5),
     fontFamily: "Poppins_700Bold",
   },
   bandSub: {
@@ -395,7 +433,7 @@ const styles = StyleSheet.create({
   },
   card: {
     marginTop: RFPercentage(2),
-    borderRadius: RFPercentage(2.4),
+    borderRadius: RFPercentage(2),
     padding: RFPercentage(2.4),
   },
   cardHeader: {
@@ -404,7 +442,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   cardTitle: {
-    fontSize: RFPercentage(2.1),
+    fontSize: RFPercentage(2),
     fontFamily: "Poppins_600SemiBold",
   },
   savePill: {
@@ -432,7 +470,7 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   price: {
-    fontSize: RFPercentage(3.4),
+    fontSize: RFPercentage(3),
     fontFamily: "Poppins_700Bold",
     marginRight: RFPercentage(0.8),
   },
@@ -456,8 +494,22 @@ const styles = StyleSheet.create({
   },
   benefitText: {
     flex: 1,
-    fontSize: RFPercentage(1.9),
+    fontSize: RFPercentage(1.8),
     fontFamily: "Poppins_400Regular",
+  },
+  founderNote: {
+    marginTop: RFPercentage(3),
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: RFPercentage(1.2),
+    borderRadius: RFPercentage(1.8),
+    padding: RFPercentage(1.8),
+  },
+  founderNoteText: {
+    flex: 1,
+    fontSize: RFPercentage(1.6),
+    lineHeight: RFPercentage(2.4),
+    fontFamily: "Poppins_500Medium",
   },
   cta: {
     marginTop: RFPercentage(4),
@@ -467,8 +519,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   ctaText: {
-    fontSize: RFPercentage(2.1),
+    fontSize: RFPercentage(1.9),
     fontFamily: "Poppins_600SemiBold",
+    lineHeight: RFPercentage(2.4),
   },
   footNote: {
     marginTop: RFPercentage(1.6),

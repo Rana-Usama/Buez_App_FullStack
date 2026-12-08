@@ -4,6 +4,10 @@ import Toast from "react-native-toast-message";
 import { saveSubscription } from "./User.service";
 import { FIREBASE_DB } from "../../firebaseConfig";
 import { trackEvent } from "../observability/events";
+import { createLogger } from "../utils/logger";
+import { PAYMENTS_API_URL } from "../config/api";
+
+const log = createLogger("Subscription");
 
 const db = FIREBASE_DB;
 
@@ -39,7 +43,7 @@ export const updateSubscriptionStatus = async (start, end, planType) => {
 export const fetchSetupIntent = async (email, userId) => {
   try {
     const response = await fetch(
-      "https://buez-server-khaki.vercel.app/api/payment-sheet",
+      `${PAYMENTS_API_URL}/api/payment-sheet`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -68,6 +72,17 @@ export const handlePaymentSheet = async ({
   email,
   userId,
   t,
+  offer,
+}: {
+  initPaymentSheet: any;
+  presentPaymentSheet: any;
+  selectedPlan: string;
+  userCurrency: string;
+  email?: string;
+  userId?: string;
+  t: any;
+  /** Promotional offer id (yearly only), e.g. the Christmas deal. */
+  offer?: string;
 }) => {
   const setupData = await fetchSetupIntent(email, userId);
   if (!setupData) return { success: false };
@@ -95,9 +110,9 @@ export const handlePaymentSheet = async ({
   let endpoint = "";
   if (selectedPlan === "monthly") {
     endpoint =
-      "https://buez-server-khaki.vercel.app/api/withoutTrial-subscription";
+      `${PAYMENTS_API_URL}/api/withoutTrial-subscription`;
   } else if (selectedPlan === "yearly") {
-    endpoint = "https://buez-server-khaki.vercel.app/api/yearly-subscription";
+    endpoint = `${PAYMENTS_API_URL}/api/yearly-subscription`;
   }
 
   const res = await fetch(endpoint, {
@@ -109,10 +124,27 @@ export const handlePaymentSheet = async ({
       userId,
       planType: selectedPlan,
       currency: userCurrency,
+      ...(selectedPlan === "yearly" && offer ? { offer } : {}),
     }),
   });
 
-  const result = await res.json();
+  // Non-2xx responses (offer refused, price not found, crash) may not carry
+  // JSON; never let parsing turn a refusal into an unhandled exception.
+  let result: any;
+  try {
+    result = await res.json();
+  } catch {
+    result = { success: false, message: `HTTP ${res.status}` };
+  }
+  if (!result?.success) {
+    log.warn("subscribe failed", {
+      status: res.status,
+      plan: selectedPlan,
+      offer: offer || null,
+      code: result?.code,
+      message: result?.message,
+    });
+  }
   if (result.success) {
     await updateSubscriptionStatus(
       result.currentPeriodStart,
@@ -120,7 +152,10 @@ export const handlePaymentSheet = async ({
       selectedPlan
     );
     await saveSubscription(userId, result.subscriptionId);
-    trackEvent("subscription_started", { plan: String(selectedPlan) });
+    trackEvent("subscription_started", {
+      plan: String(selectedPlan),
+      offer: String(result.appliedOffer || "none"),
+    });
     Toast.show({
       type: "success",
       text1: t("toast.subscription.one"),

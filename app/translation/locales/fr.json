@@ -80,7 +80,9 @@
     "cancelSubscription": {
       "one": "Aucun abonnement actif",
       "two": "Vous n'avez aucun abonnement à annuler",
-      "three": "Abonnement annulé"
+      "three": "Abonnement annulé",
+      "failedTitle": "Impossible d'annuler votre abonnement",
+      "failedBody": "Rien n'a été modifié. Vérifiez votre connexion et réessayez."
     },
     "changePassword": {
       "one": "Mot de passe modifié",
@@ -103,6 +105,12 @@
       "nowOnYearly": "Vous êtes maintenant sur le forfait annuel",
       "upgradeFailed": "Échec de la mise à niveau",
       "tryAgainLater": "Veuillez réessayer plus tard"
+    },
+    "offer": {
+      "expiredTitle": "L'offre de Noël est terminée",
+      "expiredBody": "Aucun montant n'a été débité. Le forfait annuel standard reste disponible.",
+      "alreadySubscribedTitle": "Vous êtes déjà abonné",
+      "alreadySubscribedBody": "Votre forfait actuel est toujours actif. Aucun montant n'a été débité."
     }
   },
   "onBoarding": {
@@ -195,7 +203,8 @@
       "benefit3": "Gagne de l'argent en aidant tes voisins",
       "benefit4": "Résiliable à tout moment",
       "note": "Paiement sécurisé · Résiliable à tout moment",
-      "noteDeal": "Paiement sécurisé · Résiliable à tout moment · Le prix de Noël s'applique à la première année uniquement"
+      "noteDeal": "Paiement sécurisé · Résiliable à tout moment · Le prix de Noël s'applique à la première année uniquement",
+      "founderConvert": "Vous êtes Founder. Choisir l'Annuel de Noël convertit votre plan Founder dès aujourd'hui : vos jours Founder gratuits prennent fin et votre première année à {{price}} commence maintenant. Votre badge Founder reste."
     }
   },
   "subscription": {
@@ -518,7 +527,10 @@
     "txt5": "Tâches acceptées",
     "xmas": {
       "founderTitle": "Garde Büez après ta période Founder",
-      "founderSub": "Annuel de Noël : {{price}} la première année · jusqu'au {{date}}"
+      "founderSub": "Annuel de Noël : {{price}} la première année · jusqu'au {{date}}",
+      "founderConvertTitle": "Transformez votre plan Founder en Annuel de Noël",
+      "founderConvertSub_one": "Plus que {{count}} jour Founder, puis forfait annuel ou mensuel. Annuel de Noël : {{price}} la première année · jusqu'au {{date}}",
+      "founderConvertSub_other": "Plus que {{count}} jours Founder, puis forfait annuel ou mensuel. Annuel de Noël : {{price}} la première année · jusqu'au {{date}}"
     }
   },
   "editProfile": {
@@ -702,7 +714,9 @@
       "q3": "Je paie déjà au mois. Puis-je changer ?",
       "a3": "Oui. Ouvrez « {{menu}} » dans le menu latéral et choisissez l'Annuel de Noël pour profiter du prix de l'offre la première année.",
       "q4": "Puis-je résilier ?",
-      "a4": "Oui, vous pouvez résilier à tout moment. Vous gardez Premium jusqu'à la fin de la période déjà payée."
+      "a4": "Oui, vous pouvez résilier à tout moment. Vous gardez Premium jusqu'à la fin de la période déjà payée.",
+      "q5": "Je suis Founder. Que se passe-t-il si je m'abonne ?",
+      "a5": "Votre plan Founder est converti en Annuel de Noël le jour de votre abonnement. Vos jours Founder gratuits prennent fin et votre première année à {{deal}} commence aussitôt. Vous gardez votre badge Founder."
     }
   },
   "profileRank": {
@@ -949,7 +963,13 @@
     "title": "Vous êtes l'un des 100 Founders Buez",
     "daysLeft": "{{days}} jours d'accès gratuit restants",
     "dayLeft": "1 jour d'accès gratuit restant",
-    "expired": "Votre accès Founder a pris fin"
+    "expired": "Votre accès Founder a pris fin",
+    "xmas": {
+      "endsIn_one": "Votre programme Founder ne dure plus que {{count}} jour. Ensuite, il vous faudra un forfait annuel ou mensuel pour continuer à utiliser Buez. Profitez de l'offre de Noël dès maintenant.",
+      "endsIn_other": "Votre programme Founder ne dure plus que {{count}} jours. Ensuite, il vous faudra un forfait annuel ou mensuel pour continuer à utiliser Buez. Profitez de l'offre de Noël dès maintenant.",
+      "ended": "Vos jours Founder sont terminés. Abonnez-vous à un forfait annuel ou mensuel pour continuer à utiliser Buez, et économisez avec l'offre de Noël.",
+      "cta": "Annuel de Noël · {{price}} la 1re année"
+    }
   },
   "decider": {
     "xmas": {
@@ -1012,7 +1032,8 @@
       "yearly": "Tu as l'abonnement annuel. Il se renouvelle à {{regular}}/an le {{date}}.",
       "monthly": "Tu as l'abonnement mensuel : {{intro}}/mois les {{months}} premiers mois, puis {{regular}}/mois.",
       "cta": "Commencer",
-      "post": "Publier une tâche des fêtes"
+      "post": "Publier une tâche des fêtes",
+      "founderConverted": "Votre plan Founder est maintenant l'Annuel de Noël. Vous gardez votre badge Founder."
     }
   },
   "drawer": {

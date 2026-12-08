@@ -39,24 +39,22 @@ import { LinearGradient } from "expo-linear-gradient";
 import Feather from "@expo/vector-icons/Feather";
 import { trackEvent } from "../observability/events";
 import {
+  getChristmasYearlyOffer,
   isChristmasCampaignActive,
   isChristmasYearlyDealActive,
 } from "../config/christmas";
+import { createLogger } from "../utils/logger";
 import ChristmasUpgradePlan from "../components/christmas/ChristmasUpgradePlan";
-import {
-  DUMMY_MONTHLY_SUBSCRIBER,
-  USE_SUBSCRIPTION_DUMMY_DATA,
-} from "../dev/subscriptionDummyData";
+import { applyChristmasYearlyPurchase } from "../services/ChristmasDeal.service";
+import { PAYMENTS_API_URL } from "../config/api";
+
+const log = createLogger("UpgradePlan");
 
 const { width: screenWidth } = Dimensions.get("window");
 
 function UpgradePlan(props) {
   const { t } = useTranslation();
-  const { userData: realUserData } = useUser();
-  // TEMP dummy data for UI testing (dev only) — see dev/subscriptionDummyData.
-  const userData = USE_SUBSCRIPTION_DUMMY_DATA
-    ? { ...realUserData, ...DUMMY_MONTHLY_SUBSCRIBER }
-    : realUserData;
+  const { userData } = useUser();
   const userId = getAuth()?.currentUser?.uid;
   const firestore = getFirestore();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
@@ -146,7 +144,7 @@ function UpgradePlan(props) {
   const fetchSetupIntent = async () => {
     try {
       const response = await fetch(
-        "https://buez-server-khaki.vercel.app/api/payment-sheet",
+        `${PAYMENTS_API_URL}/api/payment-sheet`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -165,17 +163,6 @@ function UpgradePlan(props) {
   };
 
   const openPaymentSheet = async () => {
-    if (USE_SUBSCRIPTION_DUMMY_DATA) {
-      // Dummy data: skip Stripe, just walk through the success UI.
-      Toast.show({ type: "info", text1: "Dummy data: payment skipped" });
-      if (isChristmasCampaignActive()) {
-        props.navigation.navigate("ChristmasPurchaseSuccess", {
-          plan: "yearly",
-          next: "TabNavigator",
-        });
-      }
-      return;
-    }
     setLoading(true);
     const setupData = await fetchSetupIntent();
     if (!setupData) return;
@@ -204,10 +191,12 @@ function UpgradePlan(props) {
     }
 
     const setupIntentId = setupIntentClientSecret.split("_secret")[0];
+    // Christmas deal ($59 first year) while it runs; the server decides.
+    const christmasOffer = getChristmasYearlyOffer();
 
     try {
       const res = await fetch(
-        "https://buez-server-khaki.vercel.app/api/upgrade-plan",
+        `${PAYMENTS_API_URL}/api/upgrade-plan`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -216,12 +205,28 @@ function UpgradePlan(props) {
             currentSubscriptionId: userData.subscriptionId,
             userId,
             setupIntentId,
-            userCurrency,
+            // Server reads `currency` (it also accepts the old `userCurrency`
+            // key and prefers the subscription's own billing currency).
+            currency: userCurrency,
+            ...(christmasOffer ? { offer: christmasOffer } : {}),
           }),
         },
       );
 
-      const result = await res.json();
+      let result: any;
+      try {
+        result = await res.json();
+      } catch {
+        result = { success: false, message: `HTTP ${res.status}` };
+      }
+      if (!result?.success) {
+        log.warn("upgrade failed", {
+          status: res.status,
+          offer: christmasOffer || null,
+          code: result?.code,
+          message: result?.message,
+        });
+      }
 
       if (result.success) {
         await updateSubscriptionStatus(
@@ -231,10 +236,17 @@ function UpgradePlan(props) {
         await saveSubscription(userId, result?.subscriptionId);
         trackEvent("subscription_upgraded", { plan: "yearly" });
         if (isChristmasCampaignActive()) {
+          // Christmas Yearly purchase (+ founder conversion) only when the
+          // server applied the deal.
+          const { founderConverted } = result.appliedOffer
+            ? await applyChristmasYearlyPurchase(userId, userData)
+            : { founderConverted: false };
           // Christmas success screen replaces the toast, then Home.
           props.navigation.navigate("ChristmasPurchaseSuccess", {
             plan: "yearly",
             next: "TabNavigator",
+            founderConverted,
+            renewalAt: result?.currentPeriodEnd,
           });
         } else {
           Toast.show({
@@ -244,6 +256,18 @@ function UpgradePlan(props) {
           });
           props.navigation.navigate("TabNavigator");
         }
+      } else if (result.code === "SUBSCRIPTION_NOT_ACTIVE") {
+        // Their monthly plan already ended: nothing to upgrade, so subscribe
+        // again (SubscriptionV2 shows the Christmas deal while it runs).
+        props.navigation.replace("SubscriptionV2");
+      } else if (result.code === "OFFER_EXPIRED") {
+        // Deal ended server-side: nothing was charged, plan unchanged.
+        Toast.show({
+          type: "info",
+          text1: t("toast.offer.expiredTitle"),
+          text2: t("toast.offer.expiredBody"),
+          visibilityTime: 6000,
+        });
       } else {
         Toast.show({
           type: "error",
@@ -631,6 +655,7 @@ function UpgradePlan(props) {
     return (
       <ChristmasUpgradePlan
         monthlyPrice={monthlyCardPrice}
+        billingCurrency={monthlyPricing.currentCurrency}
         onUpgrade={openPaymentSheet}
         onBack={() => navigation.goBack()}
         loading={loading}

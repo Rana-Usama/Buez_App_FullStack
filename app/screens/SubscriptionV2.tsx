@@ -35,8 +35,13 @@ import {
 } from "../config/subscriptionPricing";
 import { Icons } from "../config/theme";
 import { LinearGradient } from "expo-linear-gradient";
-import { isChristmasCampaignActive } from "../config/christmas";
+import {
+  getChristmasYearlyOffer,
+  isChristmasCampaignActive,
+} from "../config/christmas";
 import ChristmasSubscription from "../components/christmas/ChristmasSubscription";
+import { applyChristmasYearlyPurchase } from "../services/ChristmasDeal.service";
+import { isFounderActive } from "../services/Founder.service";
 import Feather from "@expo/vector-icons/Feather";
 import {
   useNavigation,
@@ -99,18 +104,45 @@ function SubscriptionV2(props: any) {
         email: userData?.email,
         userId,
         t,
+        // Christmas deal: the server decides whether it still applies.
+        offer: selectedPlan === "yearly" ? getChristmasYearlyOffer() : undefined,
       });
-      console.log("res.........", result);
       if (result.success) {
         if (isChristmas) {
+          // Christmas Yearly purchase (server confirmed the deal): mirror the
+          // plan and convert an active founder's Founder plan into it.
+          const { founderConverted } = result.appliedOffer
+            ? await applyChristmasYearlyPurchase(userId, userData)
+            : { founderConverted: false };
           // Christmas success screen, then on to InterestSelection as before.
           props.navigation.navigate("ChristmasPurchaseSuccess", {
             plan: selectedPlan,
             next: "InterestSelection",
+            founderConverted,
+            renewalAt: result.currentPeriodEnd,
           });
         } else {
-          props.navigation.navigate("InterestSelection");
+          // Reset: Back from InterestSelection must not reopen payment.
+          props.navigation.reset({
+            index: 0,
+            routes: [{ name: "InterestSelection" }],
+          });
         }
+      } else if (result.code === "OFFER_EXPIRED") {
+        // Deal ended server-side: nothing was charged. Offer the regular plan.
+        Toast.show({
+          type: "info",
+          text1: t("toast.offer.expiredTitle"),
+          text2: t("toast.offer.expiredBody"),
+          visibilityTime: 6000,
+        });
+      } else if (result.code === "ALREADY_SUBSCRIBED") {
+        Toast.show({
+          type: "info",
+          text1: t("toast.offer.alreadySubscribedTitle"),
+          text2: t("toast.offer.alreadySubscribedBody"),
+          visibilityTime: 6000,
+        });
       } else {
         setModalVisible2(true);
       }
@@ -525,6 +557,7 @@ function SubscriptionV2(props: any) {
         isDark={isDark}
         onBack={leaveScreen}
         onMaybeLater={leaveScreen}
+        founderActive={isFounderActive(userData)}
       />
     );
   }

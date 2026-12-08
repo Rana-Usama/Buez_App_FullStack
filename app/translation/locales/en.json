@@ -86,7 +86,9 @@
     "cancelSubscription": {
       "one": "No active subscription",
       "two": "You don't have any subscription to cancel",
-      "three": "Subscription cancelled"
+      "three": "Subscription cancelled",
+      "failedTitle": "Couldn't cancel your subscription",
+      "failedBody": "Nothing has changed. Please check your connection and try again."
     },
     "changePassword": {
       "one": "Password Changed",
@@ -109,6 +111,12 @@
       "nowOnYearly": "You're now on the yearly plan",
       "upgradeFailed": "Upgrade failed",
       "tryAgainLater": "Please try again later"
+    },
+    "offer": {
+      "expiredTitle": "The Christmas deal has ended",
+      "expiredBody": "You were not charged. The regular yearly plan is still available.",
+      "alreadySubscribedTitle": "You're already subscribed",
+      "alreadySubscribedBody": "Your current plan is still active. You were not charged."
     }
   },
   "onBoarding": {
@@ -201,7 +209,8 @@
       "benefit3": "Earn by helping your neighbours",
       "benefit4": "Cancel anytime",
       "note": "Secure payment · Cancel anytime",
-      "noteDeal": "Secure payment · Cancel anytime · Christmas price applies to the first year only"
+      "noteDeal": "Secure payment · Cancel anytime · Christmas price applies to the first year only",
+      "founderConvert": "You're a Founder. Choosing Christmas Yearly converts your Founder plan today: your free Founder days end and your first year at {{price}} starts now. Your Founder badge stays."
     }
   },
   "subscription": {
@@ -531,7 +540,10 @@
     "txt5": "Accepted Tasks",
     "xmas": {
       "founderTitle": "Keep Buez after your Founder days",
-      "founderSub": "Christmas Yearly: {{price}} first year · until {{date}}"
+      "founderSub": "Christmas Yearly: {{price}} first year · until {{date}}",
+      "founderConvertTitle": "Turn your Founder plan into Christmas Yearly",
+      "founderConvertSub_one": "Only {{count}} Founder day left, then Yearly or Monthly. Christmas Yearly: {{price}} first year · until {{date}}",
+      "founderConvertSub_other": "Only {{count}} Founder days left, then Yearly or Monthly. Christmas Yearly: {{price}} first year · until {{date}}"
     }
   },
   "editProfile": {
@@ -720,7 +732,9 @@
       "q3": "I already pay monthly. Can I switch?",
       "a3": "Yes. Open “{{menu}}” from the side menu and choose Christmas Yearly to get the offer price for your first year.",
       "q4": "Can I cancel?",
-      "a4": "Yes, you can cancel anytime. You keep Premium until the end of the period you've already paid for."
+      "a4": "Yes, you can cancel anytime. You keep Premium until the end of the period you've already paid for.",
+      "q5": "I'm a Founder. What happens if I subscribe?",
+      "a5": "Your Founder plan converts into Christmas Yearly on the day you subscribe. Your free Founder days end and your first year at {{deal}} starts right away. You keep your Founder badge."
     }
   },
   "profileRank": {
@@ -967,7 +981,13 @@
     "title": "You're one of the 100 Buez Founders",
     "daysLeft": "{{days}} days of free access left",
     "dayLeft": "1 day of free access left",
-    "expired": "Your founder access has ended"
+    "expired": "Your founder access has ended",
+    "xmas": {
+      "endsIn_one": "Your Founder program lasts only {{count}} more day. After that, you'll need a Yearly or Monthly plan to keep using Buez. Lock in the Christmas deal now.",
+      "endsIn_other": "Your Founder program lasts only {{count}} more days. After that, you'll need a Yearly or Monthly plan to keep using Buez. Lock in the Christmas deal now.",
+      "ended": "Your Founder days are over. Subscribe to a Yearly or Monthly plan to keep using Buez, and save with the Christmas deal.",
+      "cta": "Get Christmas Yearly · {{price}} first year"
+    }
   },
   "decider": {
     "xmas": {
@@ -1030,7 +1050,8 @@
       "yearly": "You're on Yearly. It renews at {{regular}}/year on {{date}}.",
       "monthly": "You're on Monthly: {{intro}}/month for the first {{months}} months, then {{regular}}/month.",
       "cta": "Start exploring",
-      "post": "Post a holiday task"
+      "post": "Post a holiday task",
+      "founderConverted": "Your Founder plan is now Christmas Yearly. Your Founder badge stays with you."
     }
   },
   "drawer": {

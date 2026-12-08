@@ -4,7 +4,8 @@ import { RFPercentage } from "react-native-responsive-fontsize";
 import { useTranslation } from "react-i18next";
 import { CHRISTMAS_YEARLY_DEAL, ChristmasColors } from "../../config/christmas";
 import { getPlanAmount } from "../../config/subscriptionPricing";
-import { formatAmount, getUserCurrency } from "./christmasPricing";
+import { formatPrice, getUserCurrency } from "./christmasPricing";
+import type { PlanCurrency } from "../../config/subscriptionPricing";
 
 type Props = {
   /** Formatted renewal / expiry date (Stripe currentPeriodEnd), if synced. */
@@ -13,6 +14,10 @@ type Props = {
   isDark: boolean;
   loading: boolean;
   onCancel: () => void;
+  /** What Stripe last billed (userData.subscription.amountPaid), if synced. */
+  amountPaid?: number | null;
+  /** Billing currency of that payment (userData.subscription.currency). */
+  amountCurrency?: string | null;
 };
 
 /**
@@ -26,14 +31,27 @@ const ChristmasYearlySubscription: React.FC<Props> = ({
   isDark,
   loading,
   onCancel,
+  amountPaid,
+  amountCurrency,
 }) => {
   const { t } = useTranslation();
-  const currency = getUserCurrency();
-  const deal = formatAmount(
+  // Show prices in the currency the user is actually billed in (Stripe sends
+  // it lowercase, e.g. "eur"); fall back to the device-locale currency.
+  const billed = amountCurrency?.toUpperCase();
+  const currency: PlanCurrency =
+    billed === "USD" || billed === "EUR" || billed === "CHF"
+      ? billed
+      : getUserCurrency();
+  const deal = formatPrice(
     CHRISTMAS_YEARLY_DEAL.firstYearPrice[currency] ??
       CHRISTMAS_YEARLY_DEAL.firstYearPrice.USD,
+    currency,
   );
-  const regular = formatAmount(getPlanAmount("yearly", currency));
+  const regular = formatPrice(getPlanAmount("yearly", currency), currency);
+  // amountPaid is the last invoice: 59 in year 1, 79 after a renewal.
+  const isRenewedAtRegular =
+    typeof amountPaid === "number" &&
+    amountPaid >= getPlanAmount("yearly", currency) - 0.005;
 
   const c = isDark
     ? {
@@ -65,7 +83,10 @@ const ChristmasYearlySubscription: React.FC<Props> = ({
   const rows = [
     {
       label: t("cancelSubscription.currentPriceLabel"),
-      value: t("cancelSubscription.xmas.firstYearValue", { price: deal }),
+      // From the first renewal on, Stripe bills the regular yearly price.
+      value: isRenewedAtRegular
+        ? t("cancelSubscription.xmas.perYearValue", { price: regular })
+        : t("cancelSubscription.xmas.firstYearValue", { price: deal }),
     },
     {
       label: t("cancelSubscription.xmas.fromYear2"),
@@ -98,9 +119,13 @@ const ChristmasYearlySubscription: React.FC<Props> = ({
           </View>
         </View>
         <View style={styles.heroPriceRow}>
-          <Text style={styles.heroPrice}>{deal}</Text>
+          <Text style={styles.heroPrice}>
+            {isRenewedAtRegular ? regular : deal}
+          </Text>
           <Text style={styles.heroSuffix}>
-            {t("founderIntro.xmas.firstYear")}
+            {isRenewedAtRegular
+              ? t("founderIntro.xmas.perYear")
+              : t("founderIntro.xmas.firstYear")}
           </Text>
         </View>
         <Text style={styles.heroLine}>{heroLine}</Text>
