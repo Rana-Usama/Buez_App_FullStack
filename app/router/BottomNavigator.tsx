@@ -159,6 +159,12 @@ const CustomDrawerContent = (props: any) => {
       iconType: "ionicons",
       route: "AcceptedTasks",
     },
+    {
+      label: t("referral.menu"),
+      icon: "gift-outline",
+      iconType: "ionicons",
+      route: "Referral",
+    },
 
     ...(isMonthlyPlan
       ? [

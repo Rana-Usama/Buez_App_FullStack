@@ -1076,5 +1076,122 @@
         "subtitle": "Essayez un autre nom, les meilleurs lutins se cachent peut-être."
       }
     }
+  },
+  "referral": {
+    "menu": "Inviter des amis",
+    "screenTitle": "Inviter & récompenses",
+    "retry": "Réessayer",
+    "hero": {
+      "title": "Invitez vos amis, gagnez des récompenses",
+      "body": "Gagnez {{points}} points pour chaque ami qui rejoint Büez et publie sa première demande ou postule à une tâche. Votre ami reçoit un Boost de publication gratuit de 24 heures."
+    },
+    "code": {
+      "label": "Votre code d'invitation"
+    },
+    "share": {
+      "button": "Partager le lien d'invitation",
+      "title": "Rejoignez-moi sur Büez",
+      "message": "Rejoignez-moi sur Büez : trouvez de l'aide ou proposez la vôtre près de chez vous. Utilisez mon code {{code}} à l'inscription et recevez un Boost de publication gratuit de 24 heures : {{url}}"
+    },
+    "stats": {
+      "points": "Points",
+      "successful": "Réussies",
+      "pending": "En attente"
+    },
+    "progress": {
+      "toNext": "Encore {{remaining}} points pour : {{reward}}",
+      "allUnlocked": "Vous pouvez échanger toutes les récompenses",
+      "points": "{{points}} / {{cost}} points",
+      "pointsOnly": "{{points}} points",
+      "onHold": "{{count}} parrainage(s) confirmé(s) — les points arrivent sous {{hours}} heures."
+    },
+    "rewards": {
+      "title": "Récompenses",
+      "cost": "{{points}} pts",
+      "redeem": "Échanger",
+      "comingSoon": "Bientôt",
+      "carryOver": "Les points sont déduits lors de l'échange. Les points restants sont conservés pour la prochaine récompense.",
+      "boost_24h": {
+        "title": "Boost de publication gratuit",
+        "desc": "Affichez l'une de vos publications en tête des annonces à proximité pendant 24 heures."
+      },
+      "premium_7d": {
+        "title": "7 jours de Premium",
+        "desc": "Accès Premium supplémentaire."
+      },
+      "premium_1m": {
+        "title": "1 mois de Premium",
+        "desc": "Un mois complet d'accès Premium."
+      }
+    },
+    "redeem": {
+      "successTitle": "Récompense échangée",
+      "successBody": "Un Boost de publication a été ajouté à votre compte.",
+      "failedTitle": "Échange impossible"
+    },
+    "boost": {
+      "label": "Boostée",
+      "credits": "{{count}} Boost de publication",
+      "credits_plural": "{{count}} Boosts de publication",
+      "creditsBody": "Chaque boost place une publication active en tête des annonces à proximité pendant {{hours}} heures.",
+      "use": "Utiliser",
+      "pickTitle": "Booster une publication",
+      "pickBody": "Vous avez {{count}} boost. Choisissez une publication active.",
+      "pickBody_plural": "Vous avez {{count}} boosts. Choisissez une publication active.",
+      "noPosts": "Vous n'avez pas encore de publication active.",
+      "boost": "Booster",
+      "extend": "Prolonger",
+      "boostedUntil": "Boostée jusqu'à {{time}}",
+      "successTitle": "Publication boostée",
+      "successBody": "Votre publication est en tête jusqu'à {{time}}.",
+      "failedTitle": "Boost impossible",
+      "untitled": "Votre publication"
+    },
+    "ambassador": {
+      "badge": "Ambassadeur Büez",
+      "title": "Ambassadeur Büez",
+      "earned": "Vous êtes Ambassadeur Büez. Merci de faire grandir la communauté !",
+      "progress": "{{count}} parrainage(s) réussi(s) sur {{threshold}} pour obtenir le badge permanent d'Ambassadeur."
+    },
+    "how": {
+      "title": "Comment ça marche",
+      "step1": "Partagez votre lien ou votre code d'invitation avec vos amis.",
+      "step2": "Votre ami s'inscrit et publie sa première demande ou postule à une tâche. Vous gagnez {{points}} points.",
+      "step3": "Échangez vos points contre des récompenses sur cet écran.",
+      "fairUse": "Seuls les nouveaux comptes comptent. L'auto-parrainage et les comptes multiples ne donnent pas droit aux récompenses. Postuler à une tâche de votre parrain ne compte pas."
+    },
+    "prompt": {
+      "title": "Vous avez un code de parrainage ?",
+      "body": "Saisissez le code d'un ami. Après votre première publication ou candidature, vous recevrez un Boost de publication gratuit de 24 heures.",
+      "placeholder": "Code de parrainage",
+      "apply": "Appliquer le code",
+      "skip": "Je n'ai pas de code"
+    },
+    "signup": {
+      "placeholder": "Code de parrainage (facultatif)"
+    },
+    "toast": {
+      "appliedTitle": "Code de parrainage appliqué",
+      "appliedBody": "Publiez votre première demande ou postulez à une tâche pour recevoir votre Boost gratuit.",
+      "notAppliedTitle": "Code de parrainage non appliqué",
+      "savedTitle": "Code d'invitation {{code}} enregistré",
+      "savedBody": "Il sera appliqué lors de la création de votre compte."
+    },
+    "errors": {
+      "invalid_code": "Ce code de parrainage n'existe pas.",
+      "self_referral": "Vous ne pouvez pas utiliser votre propre code.",
+      "already_referred": "Un code de parrainage a déjà été utilisé sur ce compte.",
+      "too_late": "Les codes de parrainage ne peuvent être saisis que dans les premiers jours suivant l'inscription.",
+      "not_new": "Les codes de parrainage sont réservés aux nouveaux comptes.",
+      "device_used": "Cet appareil a déjà été utilisé avec un autre compte Büez.",
+      "insufficient_points": "Vous n'avez pas encore assez de points.",
+      "reward_unavailable": "Cette récompense n'est pas encore disponible.",
+      "no_boost_credits": "Vous n'avez plus de Boost de publication.",
+      "post_not_found": "Cette publication ne peut pas être boostée.",
+      "post_not_active": "Seules les publications actives peuvent être boostées.",
+      "unauthenticated": "Veuillez vous reconnecter.",
+      "network": "Pas de connexion. Veuillez réessayer.",
+      "unknown": "Une erreur s'est produite. Veuillez réessayer."
+    }
   }
 }

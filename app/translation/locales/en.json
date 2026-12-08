@@ -1094,5 +1094,122 @@
         "subtitle": "Try another name, Santa's best helpers might be hiding."
       }
     }
+  },
+  "referral": {
+    "menu": "Invite friends",
+    "screenTitle": "Invite & Rewards",
+    "retry": "Try again",
+    "hero": {
+      "title": "Invite friends, earn rewards",
+      "body": "Earn {{points}} points for every friend who joins Büez and makes their first post or application. Your friend gets a free 24-hour Post Boost."
+    },
+    "code": {
+      "label": "Your invite code"
+    },
+    "share": {
+      "button": "Share invite link",
+      "title": "Join me on Büez",
+      "message": "Join me on Büez — get help or offer help nearby. Use my code {{code}} when you sign up and get a free 24-hour Post Boost: {{url}}"
+    },
+    "stats": {
+      "points": "Points",
+      "successful": "Successful",
+      "pending": "Pending"
+    },
+    "progress": {
+      "toNext": "{{remaining}} points to {{reward}}",
+      "allUnlocked": "You can redeem every reward",
+      "points": "{{points}} / {{cost}} points",
+      "pointsOnly": "{{points}} points",
+      "onHold": "{{count}} referral(s) confirmed — points arrive within {{hours}} hours."
+    },
+    "rewards": {
+      "title": "Rewards",
+      "cost": "{{points}} pts",
+      "redeem": "Redeem",
+      "comingSoon": "Coming soon",
+      "carryOver": "Points are deducted when you redeem. Remaining points carry over to the next reward.",
+      "boost_24h": {
+        "title": "Free Post Boost",
+        "desc": "Show one of your posts at the top of nearby listings for 24 hours."
+      },
+      "premium_7d": {
+        "title": "7 days of Premium",
+        "desc": "Extra Premium access."
+      },
+      "premium_1m": {
+        "title": "1 month of Premium",
+        "desc": "A full month of Premium access."
+      }
+    },
+    "redeem": {
+      "successTitle": "Reward redeemed",
+      "successBody": "A Post Boost was added to your account.",
+      "failedTitle": "Couldn't redeem"
+    },
+    "boost": {
+      "label": "Boosted",
+      "credits": "{{count}} Post Boost",
+      "credits_plural": "{{count}} Post Boosts",
+      "creditsBody": "Each boost puts one active post at the top of nearby listings for {{hours}} hours.",
+      "use": "Use",
+      "pickTitle": "Boost a post",
+      "pickBody": "You have {{count}} boost. Choose an active post.",
+      "pickBody_plural": "You have {{count}} boosts. Choose an active post.",
+      "noPosts": "You don't have any active posts yet.",
+      "boost": "Boost",
+      "extend": "Extend",
+      "boostedUntil": "Boosted until {{time}}",
+      "successTitle": "Post boosted",
+      "successBody": "Your post is at the top until {{time}}.",
+      "failedTitle": "Couldn't boost",
+      "untitled": "Your post"
+    },
+    "ambassador": {
+      "badge": "Büez Ambassador",
+      "title": "Büez Ambassador",
+      "earned": "You're a Büez Ambassador. Thank you for growing the community!",
+      "progress": "{{count}} of {{threshold}} successful referrals to earn the permanent Ambassador badge."
+    },
+    "how": {
+      "title": "How it works",
+      "step1": "Share your invite link or code with friends.",
+      "step2": "Your friend signs up and makes their first post or applies for a task. You earn {{points}} points.",
+      "step3": "Redeem your points for rewards in this screen.",
+      "fairUse": "Only new accounts count. Self-referrals and duplicate accounts don't earn rewards. Applying to your inviter's own task doesn't count."
+    },
+    "prompt": {
+      "title": "Have a referral code?",
+      "body": "Enter a friend's code. After your first post or application you'll get a free 24-hour Post Boost.",
+      "placeholder": "Referral code",
+      "apply": "Apply code",
+      "skip": "I don't have a code"
+    },
+    "signup": {
+      "placeholder": "Referral code (optional)"
+    },
+    "toast": {
+      "appliedTitle": "Referral code applied",
+      "appliedBody": "Make your first post or apply for a task to get your free Post Boost.",
+      "notAppliedTitle": "Referral code not applied",
+      "savedTitle": "Invite code {{code}} saved",
+      "savedBody": "It will be applied when you create your account."
+    },
+    "errors": {
+      "invalid_code": "This referral code doesn't exist.",
+      "self_referral": "You can't use your own referral code.",
+      "already_referred": "A referral code has already been used on this account.",
+      "too_late": "Referral codes can only be entered within the first days after signing up.",
+      "not_new": "Referral codes are only for new accounts.",
+      "device_used": "This device has already been used with another Büez account.",
+      "insufficient_points": "You don't have enough points yet.",
+      "reward_unavailable": "This reward isn't available yet.",
+      "no_boost_credits": "You don't have any Post Boosts left.",
+      "post_not_found": "This post can't be boosted.",
+      "post_not_active": "Only active posts can be boosted.",
+      "unauthenticated": "Please sign in again.",
+      "network": "No connection. Please try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }

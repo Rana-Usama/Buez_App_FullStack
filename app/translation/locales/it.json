@@ -1076,5 +1076,122 @@
         "subtitle": "Prova un altro nome, gli elfi migliori potrebbero nascondersi."
       }
     }
+  },
+  "referral": {
+    "menu": "Invita amici",
+    "screenTitle": "Inviti e premi",
+    "retry": "Riprova",
+    "hero": {
+      "title": "Invita amici, ottieni premi",
+      "body": "Ottieni {{points}} punti per ogni amico che si iscrive a Büez e pubblica il suo primo post o si candida a un'attività. Il tuo amico riceve un Boost gratuito di 24 ore."
+    },
+    "code": {
+      "label": "Il tuo codice invito"
+    },
+    "share": {
+      "button": "Condividi link di invito",
+      "title": "Unisciti a me su Büez",
+      "message": "Unisciti a me su Büez: trova aiuto o offri il tuo aiuto vicino a te. Usa il mio codice {{code}} durante la registrazione e ricevi un Boost gratuito di 24 ore: {{url}}"
+    },
+    "stats": {
+      "points": "Punti",
+      "successful": "Riusciti",
+      "pending": "In attesa"
+    },
+    "progress": {
+      "toNext": "Mancano {{remaining}} punti per: {{reward}}",
+      "allUnlocked": "Puoi riscattare tutti i premi",
+      "points": "{{points}} / {{cost}} punti",
+      "pointsOnly": "{{points}} punti",
+      "onHold": "{{count}} invito/i confermato/i: i punti arrivano entro {{hours}} ore."
+    },
+    "rewards": {
+      "title": "Premi",
+      "cost": "{{points}} pt",
+      "redeem": "Riscatta",
+      "comingSoon": "In arrivo",
+      "carryOver": "I punti vengono detratti al riscatto. I punti rimanenti valgono per il premio successivo.",
+      "boost_24h": {
+        "title": "Boost gratuito",
+        "desc": "Mostra uno dei tuoi post in cima agli annunci vicini per 24 ore."
+      },
+      "premium_7d": {
+        "title": "7 giorni di Premium",
+        "desc": "Accesso Premium aggiuntivo."
+      },
+      "premium_1m": {
+        "title": "1 mese di Premium",
+        "desc": "Un mese intero di accesso Premium."
+      }
+    },
+    "redeem": {
+      "successTitle": "Premio riscattato",
+      "successBody": "Un Boost è stato aggiunto al tuo account.",
+      "failedTitle": "Impossibile riscattare"
+    },
+    "boost": {
+      "label": "In evidenza",
+      "credits": "{{count}} Boost",
+      "credits_plural": "{{count}} Boost",
+      "creditsBody": "Ogni boost mette un post attivo in cima agli annunci vicini per {{hours}} ore.",
+      "use": "Usa",
+      "pickTitle": "Metti in evidenza un post",
+      "pickBody": "Hai {{count}} boost. Scegli un post attivo.",
+      "pickBody_plural": "Hai {{count}} boost. Scegli un post attivo.",
+      "noPosts": "Non hai ancora post attivi.",
+      "boost": "Boost",
+      "extend": "Prolunga",
+      "boostedUntil": "In evidenza fino a {{time}}",
+      "successTitle": "Post in evidenza",
+      "successBody": "Il tuo post è in cima fino a {{time}}.",
+      "failedTitle": "Boost non riuscito",
+      "untitled": "Il tuo post"
+    },
+    "ambassador": {
+      "badge": "Ambasciatore Büez",
+      "title": "Ambasciatore Büez",
+      "earned": "Sei un Ambasciatore Büez. Grazie per far crescere la community!",
+      "progress": "{{count}} di {{threshold}} inviti riusciti per ottenere il badge permanente di Ambasciatore."
+    },
+    "how": {
+      "title": "Come funziona",
+      "step1": "Condividi il tuo link o codice di invito con gli amici.",
+      "step2": "Il tuo amico si iscrive e pubblica il suo primo post o si candida a un'attività. Ottieni {{points}} punti.",
+      "step3": "Riscatta i tuoi punti in premi da questa schermata.",
+      "fairUse": "Contano solo i nuovi account. Auto-inviti e account duplicati non danno diritto a premi. Candidarsi a un'attività di chi ti ha invitato non conta."
+    },
+    "prompt": {
+      "title": "Hai un codice invito?",
+      "body": "Inserisci il codice di un amico. Dopo il tuo primo post o la tua prima candidatura riceverai un Boost gratuito di 24 ore.",
+      "placeholder": "Codice invito",
+      "apply": "Applica codice",
+      "skip": "Non ho un codice"
+    },
+    "signup": {
+      "placeholder": "Codice invito (facoltativo)"
+    },
+    "toast": {
+      "appliedTitle": "Codice invito applicato",
+      "appliedBody": "Pubblica il tuo primo post o candidati a un'attività per ricevere il tuo Boost gratuito.",
+      "notAppliedTitle": "Codice invito non applicato",
+      "savedTitle": "Codice invito {{code}} salvato",
+      "savedBody": "Verrà applicato quando crei il tuo account."
+    },
+    "errors": {
+      "invalid_code": "Questo codice invito non esiste.",
+      "self_referral": "Non puoi usare il tuo codice.",
+      "already_referred": "Su questo account è già stato usato un codice invito.",
+      "too_late": "I codici invito si possono inserire solo nei primi giorni dopo l'iscrizione.",
+      "not_new": "I codici invito sono riservati ai nuovi account.",
+      "device_used": "Questo dispositivo è già stato usato con un altro account Büez.",
+      "insufficient_points": "Non hai ancora abbastanza punti.",
+      "reward_unavailable": "Questo premio non è ancora disponibile.",
+      "no_boost_credits": "Non hai più Boost disponibili.",
+      "post_not_found": "Questo post non può essere messo in evidenza.",
+      "post_not_active": "Solo i post attivi possono essere messi in evidenza.",
+      "unauthenticated": "Accedi di nuovo.",
+      "network": "Nessuna connessione. Riprova.",
+      "unknown": "Qualcosa è andato storto. Riprova."
+    }
   }
 }

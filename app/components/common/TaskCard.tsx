@@ -22,6 +22,7 @@ import { Icons } from "../../config/theme";
 import Colors from "../../config/Colors";
 import AvatarInitials from "./DefaultAvatars";
 import FounderBadgeById from "./FounderBadgeById";
+import { getBoostedUntilMs, isPostBoosted } from "../referral/boost";
 
 const { width } = Dimensions.get("window");
 
@@ -236,6 +237,15 @@ const TaskCard: React.FC<TaskCardProps> = ({
           </View>
         )}
       </View>
+
+      {isPostBoosted(task) && (
+        <View style={styles.boostedBadge}>
+          <Ionicons name="rocket" size={RFPercentage(1.5)} color={Colors.primary} />
+          <Text style={styles.boostedBadgeText} numberOfLines={1}>
+            {t("referral.boost.label")}
+          </Text>
+        </View>
+      )}
 
       {/* Task Type Badge */}
       <View style={[styles.bulkBadge, styles.view]}>
@@ -856,6 +866,24 @@ const styles = StyleSheet.create({
     fontFamily: "Poppins_700Bold",
     fontSize: RFPercentage(1.6),
   },
+  boostedBadge: {
+    position: "absolute",
+    top: RFPercentage(1.5),
+    left: RFPercentage(1.5),
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: RFPercentage(1),
+    paddingVertical: RFPercentage(0.6),
+    borderRadius: RFPercentage(100),
+    backgroundColor: Colors.rewardGoldTint,
+    zIndex: 10,
+  },
+  boostedBadgeText: {
+    color: Colors.primary,
+    fontFamily: "Poppins_600SemiBold",
+    fontSize: RFPercentage(1.4),
+  },
   bulkBadge: {
     position: "absolute",
     top: RFPercentage(1.5),
@@ -894,7 +922,8 @@ const areEqual = (prevProps: TaskCardProps, nextProps: TaskCardProps) => {
     prevProps.task.confirmedWorkers?.length ===
       nextProps.task.confirmedWorkers?.length &&
     prevProps.task.appliedWorkers?.length ===
-      nextProps.task.appliedWorkers?.length
+      nextProps.task.appliedWorkers?.length &&
+    getBoostedUntilMs(prevProps.task) === getBoostedUntilMs(nextProps.task)
   );
 };
 

@@ -23,6 +23,7 @@ import OfferDetail from "../screens/OfferDetail";
 import PostRequest from "../screens/PostRequest";
 import TermsAndConditions from "../screens/TermsAndConditions";
 import FAQ from "../screens/FAQ";
+import Referral from "../screens/Referral";
 import PrivacyPolicy from "../screens/PrivacyPolicy";
 import Profile from "../screens/Profile";
 import EditProfile from "../screens/EditProfile";
@@ -173,6 +174,7 @@ const StackNavigator = () => {
           component={TermsAndConditions}
         />
         <Stack.Screen name="FAQ" component={FAQ} />
+        <Stack.Screen name="Referral" component={Referral} />
         <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
         <Stack.Screen name="Location" component={Location} />
         <Stack.Screen

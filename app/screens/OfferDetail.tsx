@@ -71,6 +71,7 @@ import { StyleProp, ViewStyle, TextStyle } from "react-native";
 import { ShareButton } from "../job-sharing/ShareButton";
 import { deepLinkState } from "../job-sharing/deepLinkState";
 import { trackEvent } from "../observability/events";
+import { reportReferralActivity } from "../services/Referral.service";
 
 interface CustomAppButtonProps {
   title: string;
@@ -941,6 +942,7 @@ function OfferDetail({ navigation, route }) {
       setAppliedWorkers(updatedAppliedWorkers);
       setHasApplied(true);
       trackEvent("task_applied");
+      reportReferralActivity("application", postRequest?.id);
 
       Toast.show({
         type: "success",

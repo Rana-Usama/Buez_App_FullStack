@@ -25,6 +25,8 @@ export interface Task {
     profileImage?: string;
   };
   createdAt: any;
+  /** Set by Buez-Server when the owner spends a Post Boost. */
+  boostedUntil?: any;
 
   // Bulk request properties
   numberOfWorkers?: number;

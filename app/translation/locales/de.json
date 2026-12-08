@@ -658,5 +658,122 @@
       "benefit2": "Di gliiche Premium-Funktione",
       "footer": "Aagebot lauft am {{date}} ab · Wiehnachtspriis gilt nur im erschte Jahr"
     }
+  },
+  "referral": {
+    "menu": "Freunde einladen",
+    "screenTitle": "Einladen & Belohnungen",
+    "retry": "Erneut versuchen",
+    "hero": {
+      "title": "Freunde einladen, Belohnungen erhalten",
+      "body": "Du erhältst {{points}} Punkte für jede Person, die Büez beitritt und ihren ersten Post erstellt oder sich auf eine Aufgabe bewirbt. Deine Freundin oder dein Freund erhält einen kostenlosen 24-Stunden-Post-Boost."
+    },
+    "code": {
+      "label": "Dein Einladungscode"
+    },
+    "share": {
+      "button": "Einladungslink teilen",
+      "title": "Komm zu Büez",
+      "message": "Komm zu Büez – finde Hilfe oder biete Hilfe in deiner Nähe an. Gib bei der Registrierung meinen Code {{code}} ein und erhalte einen kostenlosen 24-Stunden-Post-Boost: {{url}}"
+    },
+    "stats": {
+      "points": "Punkte",
+      "successful": "Erfolgreich",
+      "pending": "Ausstehend"
+    },
+    "progress": {
+      "toNext": "Noch {{remaining}} Punkte bis: {{reward}}",
+      "allUnlocked": "Du kannst alle Belohnungen einlösen",
+      "points": "{{points}} / {{cost}} Punkte",
+      "pointsOnly": "{{points}} Punkte",
+      "onHold": "{{count}} Empfehlung(en) bestätigt – die Punkte kommen innerhalb von {{hours}} Stunden."
+    },
+    "rewards": {
+      "title": "Belohnungen",
+      "cost": "{{points}} Pkt.",
+      "redeem": "Einlösen",
+      "comingSoon": "Demnächst",
+      "carryOver": "Beim Einlösen werden die Punkte abgezogen. Übrige Punkte zählen für die nächste Belohnung.",
+      "boost_24h": {
+        "title": "Kostenloser Post-Boost",
+        "desc": "Zeige einen deiner Posts 24 Stunden lang ganz oben in den Angeboten in der Nähe."
+      },
+      "premium_7d": {
+        "title": "7 Tage Premium",
+        "desc": "Zusätzlicher Premium-Zugang."
+      },
+      "premium_1m": {
+        "title": "1 Monat Premium",
+        "desc": "Ein ganzer Monat Premium-Zugang."
+      }
+    },
+    "redeem": {
+      "successTitle": "Belohnung eingelöst",
+      "successBody": "Deinem Konto wurde ein Post-Boost gutgeschrieben.",
+      "failedTitle": "Einlösen fehlgeschlagen"
+    },
+    "boost": {
+      "label": "Geboostet",
+      "credits": "{{count}} Post-Boost",
+      "credits_plural": "{{count}} Post-Boosts",
+      "creditsBody": "Jeder Boost zeigt einen aktiven Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
+      "use": "Nutzen",
+      "pickTitle": "Post boosten",
+      "pickBody": "Du hast {{count}} Boost. Wähle einen aktiven Post.",
+      "pickBody_plural": "Du hast {{count}} Boosts. Wähle einen aktiven Post.",
+      "noPosts": "Du hast noch keine aktiven Posts.",
+      "boost": "Boosten",
+      "extend": "Verlängern",
+      "boostedUntil": "Geboostet bis {{time}}",
+      "successTitle": "Post geboostet",
+      "successBody": "Dein Post steht bis {{time}} ganz oben.",
+      "failedTitle": "Boost fehlgeschlagen",
+      "untitled": "Dein Post"
+    },
+    "ambassador": {
+      "badge": "Büez-Botschafter",
+      "title": "Büez-Botschafter",
+      "earned": "Du bist Büez-Botschafter. Danke, dass du die Community wachsen lässt!",
+      "progress": "{{count}} von {{threshold}} erfolgreichen Empfehlungen für das dauerhafte Botschafter-Abzeichen."
+    },
+    "how": {
+      "title": "So funktioniert's",
+      "step1": "Teile deinen Einladungslink oder Code mit Freunden.",
+      "step2": "Deine Freunde registrieren sich und erstellen ihren ersten Post oder bewerben sich auf eine Aufgabe. Du erhältst {{points}} Punkte.",
+      "step3": "Löse deine Punkte hier gegen Belohnungen ein.",
+      "fairUse": "Es zählen nur neue Konten. Eigene Empfehlungen und Mehrfachkonten werden nicht belohnt. Eine Bewerbung auf eine Aufgabe der einladenden Person zählt nicht."
+    },
+    "prompt": {
+      "title": "Hast du einen Empfehlungscode?",
+      "body": "Gib den Code deiner Freundin oder deines Freundes ein. Nach deinem ersten Post oder deiner ersten Bewerbung erhältst du einen kostenlosen 24-Stunden-Post-Boost.",
+      "placeholder": "Empfehlungscode",
+      "apply": "Code einlösen",
+      "skip": "Ich habe keinen Code"
+    },
+    "signup": {
+      "placeholder": "Empfehlungscode (optional)"
+    },
+    "toast": {
+      "appliedTitle": "Empfehlungscode eingelöst",
+      "appliedBody": "Erstelle deinen ersten Post oder bewirb dich auf eine Aufgabe, um deinen Post-Boost zu erhalten.",
+      "notAppliedTitle": "Empfehlungscode nicht eingelöst",
+      "savedTitle": "Einladungscode {{code}} gespeichert",
+      "savedBody": "Er wird eingelöst, sobald du dein Konto erstellst."
+    },
+    "errors": {
+      "invalid_code": "Diesen Empfehlungscode gibt es nicht.",
+      "self_referral": "Du kannst deinen eigenen Code nicht verwenden.",
+      "already_referred": "Für dieses Konto wurde bereits ein Empfehlungscode verwendet.",
+      "too_late": "Empfehlungscodes können nur in den ersten Tagen nach der Registrierung eingegeben werden.",
+      "not_new": "Empfehlungscodes gelten nur für neue Konten.",
+      "device_used": "Dieses Gerät wurde bereits mit einem anderen Büez-Konto verwendet.",
+      "insufficient_points": "Du hast noch nicht genug Punkte.",
+      "reward_unavailable": "Diese Belohnung ist noch nicht verfügbar.",
+      "no_boost_credits": "Du hast keine Post-Boosts mehr.",
+      "post_not_found": "Dieser Post kann nicht geboostet werden.",
+      "post_not_active": "Nur aktive Posts können geboostet werden.",
+      "unauthenticated": "Bitte melde dich erneut an.",
+      "network": "Keine Verbindung. Bitte versuche es erneut.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    }
   }
 }

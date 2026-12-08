@@ -9,6 +9,7 @@ import { useLocation } from "../utils/useLocation";
 import { selectLocation } from "../redux/Actions";
 import { cachedTranslate } from "../utils/cachedTranslations";
 import { getRequestList } from "../services/Post.service";
+import { getBoostedUntilMs } from "../components/referral/boost";
 import { updateUserLocation } from "../services/User.service";
 import { fetchUsersWithTaskStats } from "../services/Review.service";
 import haversine from "haversine";
@@ -297,8 +298,11 @@ export const useHomeScreen = () => {
 
           // Update state only if tasks changed
           setAllTasks((prevTasks) => {
-            const prevIds = prevTasks.map((t) => t.id).join(",");
-            const newIds = translatedTasks.map((t) => t.id).join(",");
+            // Boost changes count as a change too (same ids, new ranking).
+            const listKey = (tasks: Task[]) =>
+              tasks.map((t) => `${t.id}:${getBoostedUntilMs(t)}`).join(",");
+            const prevIds = listKey(prevTasks);
+            const newIds = listKey(translatedTasks);
 
             if (prevIds !== newIds) {
               setTaskRecords(translatedTasks);

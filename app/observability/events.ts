@@ -14,7 +14,12 @@ export type AppEvent =
   | "task_completed"
   | "subscription_started"
   | "subscription_upgraded"
-  | "subscription_cancelled";
+  | "subscription_cancelled"
+  | "referral_link_shared"
+  | "referral_code_applied"
+  | "referral_qualified"
+  | "referral_reward_redeemed"
+  | "post_boost_applied";
 
 /** Non-identifying details only (plan type, login method…). No ids, emails or free text. */
 export type AppEventData = Record<string, string | number | boolean>;

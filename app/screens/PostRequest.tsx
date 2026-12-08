@@ -58,6 +58,7 @@ import CustomNav from "../components/common/CustomNav";
 
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { trackEvent } from "../observability/events";
+import { reportReferralActivity } from "../services/Referral.service";
 import { isChristmasCampaignActive } from "../config/christmas";
 import ChristmasPostIdeasCard, {
   PostHolidayIdea,
@@ -1097,6 +1098,7 @@ function PostRequest({ navigation, route }) {
         };
 
         trackEvent("task_posted", { workers: numberOfWorkers });
+        reportReferralActivity("post", savedPost?.id);
         // Navigate with task data
         navigation.navigate("SuccessScreen", {
           taskData: taskDataForSuccess,

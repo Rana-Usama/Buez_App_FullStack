@@ -30,6 +30,9 @@ import { useHomeScreen } from "../hooks/useHomeScreen";
 import { useExitAppOnBack } from "../utils/appBack";
 import { usePostContext } from "../contexts/PostContext";
 import FounderBanner from "../components/common/FounderBanner";
+import ReferralCodePrompt from "../components/referral/ReferralCodePrompt";
+import { sortBoostedFirst } from "../components/referral/boost";
+import { useReferralOnboarding } from "../hooks/useReferralSummary";
 // Utils & Config
 import {
   formatCurrency,
@@ -55,6 +58,7 @@ const HomeScreen: React.FC = () => {
   useExitAppOnBack();
   const isChristmas = useRef(isChristmasCampaignActive()).current;
   const [holidayIdea, setHolidayIdea] = useState<HolidayIdeaKey | null>(null);
+  const referralOnboarding = useReferralOnboarding();
 
   const {
     t,
@@ -196,8 +200,10 @@ const HomeScreen: React.FC = () => {
   const visibleTasks = useMemo(
     () =>
       holidayIdea
-        ? displayTasks.filter((task) => matchesHolidayIdea(task, holidayIdea))
-        : displayTasks,
+        ? sortBoostedFirst(
+            displayTasks.filter((task) => matchesHolidayIdea(task, holidayIdea)),
+          )
+        : sortBoostedFirst(displayTasks),
     [displayTasks, holidayIdea],
   );
 
@@ -450,6 +456,10 @@ const HomeScreen: React.FC = () => {
           </View>
         </ScrollView>
       </TouchableWithoutFeedback>
+      <ReferralCodePrompt
+        visible={referralOnboarding.promptVisible}
+        onClose={referralOnboarding.closePrompt}
+      />
     </View>
   );
 };

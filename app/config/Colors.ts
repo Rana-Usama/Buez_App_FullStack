@@ -24,6 +24,8 @@ const Colors = {
   gold: "#FFD700",
   orange: "#FFA500",
   gold20: "#FFD70020",
+  rewardGoldTint: "#FFE9A8", // referral badges (Boosted, Ambassador)
+  rewardNight: "#141A3D", // referral hero card in dark mode
   memberBubble: "rgba(242,249,249,1)",
 
   star: "#FFD700",

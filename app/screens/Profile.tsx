@@ -34,6 +34,7 @@ import { getAvatarColors } from "../config/avatarColors";
 import FounderBadge from "../components/common/FounderBadge";
 import { isChristmasCampaignActive } from "../config/christmas";
 import ChristmasProfileHeader from "../components/christmas/ChristmasProfileHeader";
+import AmbassadorBadge from "../components/referral/AmbassadorBadge";
 import FounderBanner from "../components/common/FounderBanner";
 // import { captureError } from "../observability";
 
@@ -676,7 +677,12 @@ function Profile({ navigation }: any) {
               name={userName}
               profileImage={profileImgUrl}
               rankLabel={userBadge?.text ?? null}
-              pills={<FounderBadge variant="pill" />}
+              pills={
+                <>
+                  <FounderBadge variant="pill" />
+                  <AmbassadorBadge userId={FIREBASE_AUTH.currentUser?.uid} />
+                </>
+              }
               pageBg={theme.white}
               isDark={theme.mode === "dark"}
               onBack={() => navigation.goBack()}
@@ -704,6 +710,11 @@ function Profile({ navigation }: any) {
           <View style={styles.view}>
             <FounderBadge variant="pill" />
           </View>
+          )}
+          {!isChristmas && (
+            <View style={styles.ambassadorCorner}>
+              <AmbassadorBadge userId={FIREBASE_AUTH.currentUser?.uid} />
+            </View>
           )}
           {!isChristmas && (
           <View style={styles.imageSection}>
@@ -1395,6 +1406,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   view: {position:"absolute", left:RFPercentage(1), top:RFPercentage(1)},
+  ambassadorCorner: { position: "absolute", right: RFPercentage(1), top: RFPercentage(1) },
   avatarInitials: {
                     borderRadius: RFPercentage(10),
                     width: RFPercentage(12),

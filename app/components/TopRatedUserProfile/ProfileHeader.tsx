@@ -11,6 +11,7 @@ import { AntDesign, Ionicons } from "@expo/vector-icons";
 import Colors from "../../config/Colors";
 import { HomeGradients } from "../../config/Gradients";
 import AvatarInitials from "../common/DefaultAvatars";
+import AmbassadorBadge from "../referral/AmbassadorBadge";
 import FounderBadgeById from "../common/FounderBadgeById";
 import { isChristmasCampaignActive } from "../../config/christmas";
 import SantaHat, { santaHatOverhang } from "../christmas/SantaHat";
@@ -211,6 +212,7 @@ export default function ProfileHeader({
 
        <View style={styles.view4}>
         <FounderBadgeById user={userBasic} variant="pill" />
+        <AmbassadorBadge userId={userBasic?.userId} style={styles.ambassadorBadge} />
         </View>
 
         {applier && isConfirmed && (
@@ -347,6 +349,7 @@ export default function ProfileHeader({
 }
 
 const styles = StyleSheet.create({
+  ambassadorBadge: { marginTop: RFPercentage(0.6) },
   linearGradient: {
         paddingTop: RFPercentage(2),
         paddingBottom: RFPercentage(5),

@@ -39,6 +39,15 @@ import { serverTimestamp } from "firebase/firestore";
 import { LinearGradient } from "expo-linear-gradient";
 import { identifyCurrentUser } from "../observability/identity";
 import { trackEvent } from "../observability/events";
+import {
+  getPendingReferralCode,
+  savePendingReferralCode,
+} from "../services/Referral.service";
+import {
+  normalizeReferralCode,
+  REFERRAL_CODE_PATTERN,
+} from "../config/referral";
+import { applyPendingReferralWithFeedback } from "../hooks/useReferralInvites";
 import { isChristmasCampaignActive } from "../config/christmas";
 import ChristmasAuthHeader, {
   ChristmasAuthGreeting,
@@ -60,6 +69,14 @@ function Signup({ navigation }: any) {
       .string()
       .oneOf([yup.ref("password")], `${t("validations.passwordMatch")}`)
       .required(`${t("validations.passwordMatch")}`),
+    referralCode: yup
+      .string()
+      .transform((value) => normalizeReferralCode(value))
+      .test(
+        "referral-code",
+        `${t("referral.errors.invalid_code")}`,
+        (value) => !value || REFERRAL_CODE_PATTERN.test(value),
+      ),
   });
 
   const [indicator, showIndicator] = useState(false);
@@ -70,6 +87,14 @@ function Signup({ navigation }: any) {
   // Christmas band runs under the status bar, so skip Screen's top safe area.
   const ScreenContainer: React.ComponentType<any> = isChristmas ? View : Screen;
   const [deviceId, setDeviceId] = useState("");
+  // Pre-filled when the user arrived through an invite link.
+  const [inviteCode, setInviteCode] = useState("");
+
+  useEffect(() => {
+    getPendingReferralCode()
+      .then((code) => code && setInviteCode(code))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fetchId = async () => {
@@ -109,6 +134,9 @@ function Signup({ navigation }: any) {
       const userName = values.name.trim();
       const email = values.email.trim().toLowerCase();
       const password = values.password.trim();
+      const referralCode = normalizeReferralCode(values.referralCode);
+      // Stored before the account exists; applied right after it does.
+      if (referralCode) await savePendingReferralCode(referralCode);
       const user = await createAccountWithEmail(email, password);
       await SecureStore.setItemAsync("loggedOut", "false");
       if (user) {
@@ -128,6 +156,7 @@ function Signup({ navigation }: any) {
         };
         await addUser(user?.uid, userData);
         await saveCredentials(email, password);
+        if (referralCode) applyPendingReferralWithFeedback();
       }
       Toast.show({
         type: "success",
@@ -206,7 +235,9 @@ function Signup({ navigation }: any) {
             email: "",
             password: "",
             confirmPassword: "",
+            referralCode: inviteCode,
           }}
+          enableReinitialize
           validationSchema={validationSchema}
           onSubmit={(values) => handleSignup(values)}
         >
@@ -307,6 +338,29 @@ function Signup({ navigation }: any) {
                       </Text>
                     </View>
                   </>
+                )}
+
+                {/* Referral code (optional) */}
+                <InputFieldNew
+                  placeholder={`${t("referral.signup.placeholder")}`}
+                  onChangeText={(text) =>
+                    handleChange("referralCode")(text.toUpperCase())
+                  }
+                  handleBlur={handleBlur("referralCode")}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                  value={values.referralCode}
+                  customStyle={{
+                    borderColor:
+                      touched.referralCode && errors.referralCode
+                        ? Colors.red
+                        : theme.border,
+                  }}
+                />
+                {touched.referralCode && errors.referralCode && (
+                  <View style={styles.errorContainer}>
+                    <Text style={styles.errorText}>{errors.referralCode}</Text>
+                  </View>
                 )}
               </View>
 

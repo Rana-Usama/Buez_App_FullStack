@@ -1076,5 +1076,122 @@
         "subtitle": "Prueba otro nombre, los mejores elfos podrían estar escondidos."
       }
     }
+  },
+  "referral": {
+    "menu": "Invitar amigos",
+    "screenTitle": "Invitar y recompensas",
+    "retry": "Reintentar",
+    "hero": {
+      "title": "Invita a tus amigos y gana recompensas",
+      "body": "Gana {{points}} puntos por cada amigo que se una a Büez y haga su primera publicación o solicite una tarea. Tu amigo recibe un Boost gratuito de 24 horas."
+    },
+    "code": {
+      "label": "Tu código de invitación"
+    },
+    "share": {
+      "button": "Compartir enlace de invitación",
+      "title": "Únete a Büez",
+      "message": "Únete a mí en Büez: encuentra ayuda u ofrece la tuya cerca de ti. Usa mi código {{code}} al registrarte y recibe un Boost gratuito de 24 horas: {{url}}"
+    },
+    "stats": {
+      "points": "Puntos",
+      "successful": "Exitosas",
+      "pending": "Pendientes"
+    },
+    "progress": {
+      "toNext": "Faltan {{remaining}} puntos para: {{reward}}",
+      "allUnlocked": "Puedes canjear todas las recompensas",
+      "points": "{{points}} / {{cost}} puntos",
+      "pointsOnly": "{{points}} puntos",
+      "onHold": "{{count}} invitación(es) confirmada(s): los puntos llegan en un máximo de {{hours}} horas."
+    },
+    "rewards": {
+      "title": "Recompensas",
+      "cost": "{{points}} pts",
+      "redeem": "Canjear",
+      "comingSoon": "Próximamente",
+      "carryOver": "Los puntos se descuentan al canjear. Los puntos restantes se conservan para la siguiente recompensa.",
+      "boost_24h": {
+        "title": "Boost gratuito",
+        "desc": "Muestra una de tus publicaciones arriba del todo en los anuncios cercanos durante 24 horas."
+      },
+      "premium_7d": {
+        "title": "7 días de Premium",
+        "desc": "Acceso Premium adicional."
+      },
+      "premium_1m": {
+        "title": "1 mes de Premium",
+        "desc": "Un mes completo de acceso Premium."
+      }
+    },
+    "redeem": {
+      "successTitle": "Recompensa canjeada",
+      "successBody": "Se ha añadido un Boost a tu cuenta.",
+      "failedTitle": "No se pudo canjear"
+    },
+    "boost": {
+      "label": "Destacada",
+      "credits": "{{count}} Boost",
+      "credits_plural": "{{count}} Boosts",
+      "creditsBody": "Cada boost coloca una publicación activa arriba del todo en los anuncios cercanos durante {{hours}} horas.",
+      "use": "Usar",
+      "pickTitle": "Destacar una publicación",
+      "pickBody": "Tienes {{count}} boost. Elige una publicación activa.",
+      "pickBody_plural": "Tienes {{count}} boosts. Elige una publicación activa.",
+      "noPosts": "Aún no tienes publicaciones activas.",
+      "boost": "Destacar",
+      "extend": "Ampliar",
+      "boostedUntil": "Destacada hasta {{time}}",
+      "successTitle": "Publicación destacada",
+      "successBody": "Tu publicación está arriba del todo hasta {{time}}.",
+      "failedTitle": "No se pudo destacar",
+      "untitled": "Tu publicación"
+    },
+    "ambassador": {
+      "badge": "Embajador Büez",
+      "title": "Embajador Büez",
+      "earned": "Eres Embajador Büez. ¡Gracias por hacer crecer la comunidad!",
+      "progress": "{{count}} de {{threshold}} invitaciones exitosas para conseguir la insignia permanente de Embajador."
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "step1": "Comparte tu enlace o código de invitación con tus amigos.",
+      "step2": "Tu amigo se registra y hace su primera publicación o solicita una tarea. Ganas {{points}} puntos.",
+      "step3": "Canjea tus puntos por recompensas en esta pantalla.",
+      "fairUse": "Solo cuentan las cuentas nuevas. Las autoinvitaciones y las cuentas duplicadas no dan recompensas. Solicitar una tarea de quien te invitó no cuenta."
+    },
+    "prompt": {
+      "title": "¿Tienes un código de invitación?",
+      "body": "Introduce el código de un amigo. Tras tu primera publicación o solicitud recibirás un Boost gratuito de 24 horas.",
+      "placeholder": "Código de invitación",
+      "apply": "Aplicar código",
+      "skip": "No tengo código"
+    },
+    "signup": {
+      "placeholder": "Código de invitación (opcional)"
+    },
+    "toast": {
+      "appliedTitle": "Código de invitación aplicado",
+      "appliedBody": "Haz tu primera publicación o solicita una tarea para recibir tu Boost gratuito.",
+      "notAppliedTitle": "Código de invitación no aplicado",
+      "savedTitle": "Código de invitación {{code}} guardado",
+      "savedBody": "Se aplicará cuando crees tu cuenta."
+    },
+    "errors": {
+      "invalid_code": "Este código de invitación no existe.",
+      "self_referral": "No puedes usar tu propio código.",
+      "already_referred": "Ya se ha usado un código de invitación en esta cuenta.",
+      "too_late": "Los códigos de invitación solo se pueden introducir en los primeros días tras el registro.",
+      "not_new": "Los códigos de invitación son solo para cuentas nuevas.",
+      "device_used": "Este dispositivo ya se ha usado con otra cuenta de Büez.",
+      "insufficient_points": "Aún no tienes suficientes puntos.",
+      "reward_unavailable": "Esta recompensa aún no está disponible.",
+      "no_boost_credits": "No te quedan Boosts.",
+      "post_not_found": "Esta publicación no se puede destacar.",
+      "post_not_active": "Solo se pueden destacar publicaciones activas.",
+      "unauthenticated": "Vuelve a iniciar sesión.",
+      "network": "Sin conexión. Inténtalo de nuevo.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

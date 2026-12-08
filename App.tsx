@@ -34,6 +34,7 @@ import LanguageOnboardingModal, {
 } from "./app/translation/OnBoardingSelection";
 import { initializeLanguage } from "./app/utils/cachedTranslations";
 import { useDeepLinking } from "./app/job-sharing/useDeepLinking";
+import { useReferralInvites } from "./app/hooks/useReferralInvites";
 import { navigate } from "./app/router/navigationRef";
 import { initLiveRates } from "./app/utils/currencyChange";
 import { applyGlobalFontScaling } from "./app/utils/fontScaling";
@@ -95,6 +96,7 @@ function MainApp() {
   const [appReady, setAppReady] = useState(false);
   const { userData, authUser, loading: userLoading } = useUser();
   useObservabilityIdentity(authUser?.uid);
+  useReferralInvites();
   useDeepLinking({
     userData,
     userLoading,
