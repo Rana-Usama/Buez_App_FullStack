@@ -8,7 +8,7 @@ Updated 8 Dec 2026: new dates (were 7 Dec – 6 Jan), CHF on every price, Santa-
 ## App Store (ships with the Christmas release; screenshots can only change with a new version)
 | Folder / file | Size | Notes |
 | --- | --- | --- |
-| app-store/iphone-6.9/ | 1320 × 2868 | Upload 01–06 in order (real device screenshots). |
+| app-store/iphone-6.9/ | 1320 × 2868 | Upload 01–06 in order: welcome, post request, founder, home, Christmas Yearly, welcome to Premium. The background runs continuously across the set. |
 | app-store/ipad-13/ | 2064 × 2752 | 01–06. Shows the phone UI in a device frame. |
 | app-store/in-app-event/event-card-1920x1080.png | 1920 × 1080 | In-app event "Buez Christmas", 20 Dec – 20 Jan |
 | app-store/in-app-event/event-detail-1080x1920.png | 1080 × 1920 | Event details page media |
@@ -17,7 +17,7 @@ Updated 8 Dec 2026: new dates (were 7 Dec – 6 Jan), CHF on every price, Santa-
 ## Google Play (listing assets can be changed any time; reviewed by Google)
 | File | Size | Notes |
 | --- | --- | --- |
-| google-play/phone/01–06 | 1080 × 1920 | Real device screenshots, same set as iPhone |
+| google-play/phone/01–06 | 1080 × 1920 | Same 6 screens and order as iPhone |
 | google-play/feature-graphic-1024x500.png | 1024 × 500 | Unchanged (no dates or prices on it) |
 | app-icon/google-play-512.png | 512 × 512 | Santa-hat icon. Upload in Play Console → Main store listing → App icon. |
 

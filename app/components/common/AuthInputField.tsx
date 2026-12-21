@@ -4,6 +4,7 @@ import {
   TextInput,
   TouchableOpacity,
   Image,
+  Keyboard,
   TextInputProps, StyleSheet } from "react-native";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import Ionicons from "react-native-vector-icons/Ionicons";
@@ -159,18 +160,41 @@ const InputField: React.FC<InputFieldProps> = ({
           </TouchableOpacity>
         )}
 
-        {icon && (
-          <TouchableOpacity
-            style={styles.touchableOpacity}
-          >
-            <Ionicons
-              color={Colors.lightGrey}
-              style={styles.ionicons}
-              size={RFPercentage(2.7)}
-              name={"search-outline"}
-            />
-          </TouchableOpacity>
-        )}
+        {/* Search field: magnifier while empty, clear (X) once there's text */}
+        {icon &&
+          (value ? (
+            <TouchableOpacity
+              style={styles.touchableOpacity}
+              onPress={() => handleFeild?.("")}
+              hitSlop={10}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Ionicons
+                color={Colors.lightGrey}
+                style={styles.ionicons}
+                size={RFPercentage(2.5)}
+                name={"close-circle"}
+              />
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.touchableOpacity}
+              onPress={Keyboard.dismiss}
+              hitSlop={10}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Search"
+            >
+              <Ionicons
+                color={Colors.lightGrey}
+                style={styles.ionicons}
+                size={RFPercentage(2.7)}
+                name={"search-outline"}
+              />
+            </TouchableOpacity>
+          ))}
 
         {iconName === "Wifi" && (
           <TouchableOpacity

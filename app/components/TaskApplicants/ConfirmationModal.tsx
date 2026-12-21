@@ -38,10 +38,14 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   const { theme } = useAppTheme();
   const [fadeAnim] = useState(new Animated.Value(0));
   const [scaleAnim] = useState(new Animated.Value(0.9));
+  // Stay mounted until the close animation finishes (returning null on
+  // `visible=false` used to cut the modal off instantly).
+  const [isMounted, setIsMounted] = useState(visible);
 
   // ── ANIMATIONS ──
   useEffect(() => {
     if (visible) {
+      setIsMounted(true);
       Animated.parallel([
         Animated.timing(fadeAnim, {
           toValue: 1,
@@ -56,11 +60,20 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
         }),
       ]).start();
     } else {
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 150,
-        useNativeDriver: true,
-      }).start();
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: 150,
+          useNativeDriver: true,
+        }),
+        Animated.timing(scaleAnim, {
+          toValue: 0.9,
+          duration: 150,
+          useNativeDriver: true,
+        }),
+      ]).start(({ finished }) => {
+        if (finished) setIsMounted(false);
+      });
     }
   }, [visible]);
 
@@ -101,10 +114,10 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   const typeColors = getTypeColors();
 
-  if (!visible) return null;
+  if (!isMounted) return null;
 
   return (
-    <Modal transparent visible={visible} animationType="none" onRequestClose={onClose}>
+    <Modal transparent visible={isMounted} animationType="none" onRequestClose={onClose}>
       <Animated.View
         style={[
           styles.modalOverlay,

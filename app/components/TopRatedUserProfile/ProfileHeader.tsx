@@ -200,11 +200,15 @@ export default function ProfileHeader({
         </View>
 
         <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
           style={{
             fontSize: RFPercentage(2.4),
             fontFamily: "Poppins_700Bold",
             color: ui.name,
             marginBottom: RFPercentage(0.5),
+            maxWidth: "90%",
+            textAlign: "center",
           }}
         >
           {userBasic?.userName}
@@ -349,7 +353,7 @@ export default function ProfileHeader({
 }
 
 const styles = StyleSheet.create({
-  ambassadorBadge: { marginTop: RFPercentage(0.6) },
+  ambassadorBadge: { marginTop: RFPercentage(0.6), alignSelf: "flex-end" },
   linearGradient: {
         paddingTop: RFPercentage(2),
         paddingBottom: RFPercentage(5),

@@ -82,6 +82,8 @@ export default function ReviewCard({
         )}
         <View style={styles.view3}>
           <Text
+            numberOfLines={1}
+            ellipsizeMode="tail"
             style={{
               fontSize: RFPercentage(1.4),
               fontFamily: "Poppins_600SemiBold",

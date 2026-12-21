@@ -129,6 +129,19 @@ export const boostPost = (postId: string) =>
     return result;
   });
 
+// ── invitee reward event ─────────────────────────────────────────────────────
+
+export type InviteeReward = { boostCredits: number; action: ReferralActivity };
+const inviteeRewardListeners = new Set<(reward: InviteeReward) => void>();
+
+/** Fires once, when the user's own referral qualifies and they get their Boost. */
+export const onInviteeRewarded = (listener: (reward: InviteeReward) => void) => {
+  inviteeRewardListeners.add(listener);
+  return () => {
+    inviteeRewardListeners.delete(listener);
+  };
+};
+
 /**
  * Tells the server the user just posted / applied, so a pending referral can
  * qualify. Fire-and-forget: never throws, never blocks the calling flow. Once
@@ -145,12 +158,14 @@ export const reportReferralActivity = async (
   try {
     if ((await SecureStore.getItemAsync(doneKey)) === "true") return;
 
-    const result = await referralRequest<{ status: ReferralStatus }>(
-      "activity",
-      { action, refId },
-    );
-    if (result.status === "qualified") {
+    const result = await referralRequest<{
+      status: ReferralStatus;
+      inviteeReward?: { boostCredits: number };
+    }>("activity", { action, refId });
+    if (result.status === "qualified" && result.inviteeReward) {
       trackEvent("referral_qualified", { action });
+      const reward = { boostCredits: result.inviteeReward.boostCredits, action };
+      inviteeRewardListeners.forEach((listener) => listener(reward));
     }
     if (result.status !== "pending_activity") {
       await SecureStore.setItemAsync(doneKey, "true");

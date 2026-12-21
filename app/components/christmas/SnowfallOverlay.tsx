@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, StyleSheet, View } from "react-native";
 import LottieView from "lottie-react-native";
+import { useDrawerAwareLottie } from "./useDrawerAwareLottie";
 
 const SNOW_ON_DARK = require("../../../assets/lottie/snow-falling.json");
 // Same animation with flakes tinted #C8CFE6 (soft, light) so they read on light backgrounds.
@@ -23,6 +24,9 @@ const SnowfallOverlay: React.FC<Props> = ({
   background = "dark",
 }) => {
   const [reduceMotion, setReduceMotion] = useState(false);
+  const lottieRef = useRef<LottieView>(null);
+  // Pauses the snow while the side drawer slides (see hook).
+  const { autoPlay } = useDrawerAwareLottie(lottieRef, !reduceMotion);
 
   useEffect(() => {
     let mounted = true;
@@ -47,8 +51,9 @@ const SnowfallOverlay: React.FC<Props> = ({
       accessibilityElementsHidden
     >
       <LottieView
+        ref={lottieRef}
         source={background === "light" ? SNOW_ON_LIGHT : SNOW_ON_DARK}
-        autoPlay={!reduceMotion}
+        autoPlay={autoPlay}
         loop={!reduceMotion}
         progress={reduceMotion ? 0.3 : undefined}
         speed={speed}

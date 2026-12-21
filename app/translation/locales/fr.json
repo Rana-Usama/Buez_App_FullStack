@@ -513,7 +513,24 @@
     "txt11": "Vous recevrez une notification chaque fois que quelqu'un postule.",
     "txt12": "Voir mes demandes",
     "editedTitle": "Demande modifiée avec succès",
-    "editedSubtitle": "Votre tâche a été mise à jour avec succès !"
+    "editedSubtitle": "Votre tâche a été mise à jour avec succès !",
+    "v2": {
+      "title": "Demande publiée !",
+      "subtitle": "Les aidants près de chez vous voient maintenant votre tâche.",
+      "subtitleBulk": "Les aidants près de chez vous voient maintenant votre tâche. Vous cherchez {{count}} aidants.",
+      "growTitle": "Trouver des aidants plus vite",
+      "share": "Partager",
+      "shareCaption": "Envoyez-la à vos amis et groupes",
+      "boost": "Booster",
+      "boostCaption": "En tête à proximité pendant {{hours}} h",
+      "boosted": "Boostée",
+      "boostedCaption": "Jusqu'à {{time}}",
+      "nextTitle": "Et ensuite",
+      "step1": "Les aidants postulent, vous êtes notifié(e)",
+      "step2": "Vous choisissez qui vous aide",
+      "step2Bulk": "Vous confirmez jusqu'à {{count}} aidants",
+      "step3": "Discutez et c'est fait"
+    }
   },
   "profile": {
     "txt1": "Profil",
@@ -1192,6 +1209,18 @@
       "unauthenticated": "Veuillez vous reconnecter.",
       "network": "Pas de connexion. Veuillez réessayer.",
       "unknown": "Une erreur s'est produite. Veuillez réessayer."
+    },
+    "rewardToast": {
+      "title": "🎉 Vous avez reçu un Boost gratuit !",
+      "body": "Placez une publication en tête des annonces à proximité pendant 24 heures.",
+      "action": "Booster"
+    },
+    "boostThisPost": {
+      "title": "Booster cette publication",
+      "body": "Vous avez {{count}} Boost gratuit. Affichez cette publication en tête des annonces à proximité pendant {{hours}} heures.",
+      "body_plural": "Vous avez {{count}} Boosts gratuits. Affichez cette publication en tête des annonces à proximité pendant {{hours}} heures.",
+      "button": "Booster",
+      "doneTitle": "Publication boostée"
     }
   }
 }

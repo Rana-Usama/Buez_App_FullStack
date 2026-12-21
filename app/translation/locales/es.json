@@ -513,7 +513,24 @@
     "txt11": "Recibirás una notificación cada vez que alguien se postule.",
     "txt12": "Ver mis solicitudes",
     "editedTitle": "Solicitud editada exitosamente",
-    "editedSubtitle": "¡Tu tarea ha sido actualizada exitosamente!"
+    "editedSubtitle": "¡Tu tarea ha sido actualizada exitosamente!",
+    "v2": {
+      "title": "¡Solicitud publicada!",
+      "subtitle": "Los ayudantes cercanos ya pueden ver tu tarea.",
+      "subtitleBulk": "Los ayudantes cercanos ya pueden ver tu tarea. Buscas {{count}} ayudantes.",
+      "growTitle": "Encuentra ayuda más rápido",
+      "share": "Compartir",
+      "shareCaption": "Envíala a amigos y grupos",
+      "boost": "Destacar",
+      "boostCaption": "Arriba en tu zona durante {{hours}} h",
+      "boosted": "Destacada",
+      "boostedCaption": "Hasta {{time}}",
+      "nextTitle": "Qué pasa ahora",
+      "step1": "Los ayudantes se postulan y recibes un aviso",
+      "step2": "Tú eliges quién te ayuda",
+      "step2Bulk": "Confirmas hasta {{count}} ayudantes",
+      "step3": "Chatea y listo"
+    }
   },
   "profile": {
     "txt1": "Perfil",
@@ -1192,6 +1209,18 @@
       "unauthenticated": "Vuelve a iniciar sesión.",
       "network": "Sin conexión. Inténtalo de nuevo.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "rewardToast": {
+      "title": "🎉 ¡Tienes un Boost gratuito!",
+      "body": "Coloca una publicación arriba del todo en los anuncios cercanos durante 24 horas.",
+      "action": "Destacar"
+    },
+    "boostThisPost": {
+      "title": "Destacar esta publicación",
+      "body": "Tienes {{count}} Boost gratuito. Muestra esta publicación arriba del todo en los anuncios cercanos durante {{hours}} horas.",
+      "body_plural": "Tienes {{count}} Boosts gratuitos. Muestra esta publicación arriba del todo en los anuncios cercanos durante {{hours}} horas.",
+      "button": "Destacar",
+      "doneTitle": "Publicación destacada"
     }
   }
 }

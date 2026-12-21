@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
+  Animated,
+  Easing,
   Modal,
   View,
   Text,
@@ -41,6 +43,12 @@ interface ConfirmationModalProps {
   /** When true: no Cancel button — single centered CTA + a close (X) icon top-right instead. */
   hideCancel?: boolean;
 }
+
+// Open: backdrop fades in while the card fades + scales up from slightly smaller.
+// Close: quicker reverse, then the native Modal is unmounted.
+const OPEN_DURATION = 220;
+const CLOSE_DURATION = 160;
+const CARD_START_SCALE = 0.92;
 
 const ConfirmationModal = ({
   isVisible,
@@ -89,18 +97,59 @@ const ConfirmationModal = ({
 
   const iconConfig = getIconConfig();
 
+  // Keep the native Modal mounted until the close animation has finished,
+  // otherwise it disappears instantly when `isVisible` flips to false.
+  const [isMounted, setIsMounted] = useState(isVisible);
+  const progress = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (isVisible) {
+      setIsMounted(true);
+      Animated.timing(progress, {
+        toValue: 1,
+        duration: OPEN_DURATION,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }).start();
+      return;
+    }
+
+    Animated.timing(progress, {
+      toValue: 0,
+      duration: CLOSE_DURATION,
+      easing: Easing.in(Easing.cubic),
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished) setIsMounted(false);
+    });
+  }, [isVisible, progress]);
+
+  const cardScale = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [CARD_START_SCALE, 1],
+  });
+
   return (
     <Modal
       animationType="none"
       transparent
-      visible={isVisible}
+      visible={isMounted}
       onRequestClose={onClose}
     >
-      <BlurView
-        intensity={8}
-        style={[styles.modalBackground, { backgroundColor: theme.modal }]}
-      >
-        <View style={[styles.modalContainer, { backgroundColor: theme.white }]}>
+      <Animated.View style={[styles.modalBackground, { opacity: progress }]}>
+        <BlurView
+          intensity={8}
+          style={[StyleSheet.absoluteFill, { backgroundColor: theme.modal }]}
+        />
+        <Animated.View
+          style={[
+            styles.modalContainer,
+            {
+              backgroundColor: theme.white,
+              transform: [{ scale: cardScale }],
+            },
+          ]}
+        >
           {/* Close (X) — replaces the Cancel button for single-CTA modals */}
           {hideCancel && (
             <Pressable
@@ -195,8 +244,8 @@ const ConfirmationModal = ({
               // backgroundColor={iconConfig.color}
             />
           </View>
-        </View>
-      </BlurView>
+        </Animated.View>
+      </Animated.View>
     </Modal>
   );
 };

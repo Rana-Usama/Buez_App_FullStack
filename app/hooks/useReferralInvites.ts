@@ -7,9 +7,11 @@ import { FIREBASE_AUTH } from "../../firebaseConfig";
 import { extractInviteCode } from "../config/referral";
 import {
   applyPendingReferralCode,
+  onInviteeRewarded,
   referralErrorKey,
   savePendingReferralCode,
 } from "../services/Referral.service";
+import { navigate } from "../router/navigationRef";
 
 let applying = false;
 
@@ -97,4 +99,23 @@ export const useReferralInvites = () => {
     );
     return () => subscription.remove();
   }, []);
+
+  // The invited user's first post/application just earned their free Boost.
+  useEffect(
+    () =>
+      onInviteeRewarded(({ boostCredits }) => {
+        Toast.show({
+          type: "reward",
+          text1: i18n.t("referral.rewardToast.title"),
+          text2: i18n.t("referral.rewardToast.body", { count: boostCredits }),
+          visibilityTime: 8000,
+          props: { actionLabel: i18n.t("referral.rewardToast.action") },
+          onPress: () => {
+            Toast.hide();
+            navigate("Referral", { openBoost: true });
+          },
+        });
+      }),
+    [],
+  );
 };

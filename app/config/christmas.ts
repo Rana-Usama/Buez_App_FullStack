@@ -1,41 +1,22 @@
 /**
  * Christmas campaign configuration — single switch for all seasonal UI.
  *
- * Every Christmas element (splash, banners, snow, etc.) must check
- * `isChristmasCampaignActive()` so the whole campaign turns off on its own
- * after `endsAt`, without an app update.
+ * Every Christmas element (splash, banners, snow, etc.) checks
+ * `isChristmasCampaignActive()`, so the seasonal UI can be switched off in one
+ * place.
  */
-
-/** Campaign window in the device's local time. Start inclusive, end exclusive. */
-export const CHRISTMAS_CAMPAIGN = {
-  startsAt: new Date(2026, 11, 20, 0, 0, 0), // 20 Dec 2026, 00:00
-  endsAt: new Date(2027, 0, 21, 0, 0, 0), // 21 Jan 2027, 00:00 (campaign ends 20 Jan, 23:59)
-} as const;
 
 /**
- * Dev-only override so the seasonal UI can be built and QA'd before the
- * campaign starts. Has no effect in release builds.
+ * Christmas UI is ON for this whole release (TestFlight now, App Store
+ * through the season). It is not date-gated: the release after 20 Jan 2027
+ * removes the Christmas flow (see the January revert list).
+ *
+ * The $59 yearly DEAL below keeps its own end date, because the server's
+ * Stripe coupon stops on 21 Jan and the app must not show a price it can no
+ * longer charge.
  */
-const FORCE_CHRISTMAS_IN_DEV = true;
-
-/**
- * Test-build override: `EXPO_PUBLIC_FORCE_CHRISTMAS=true` (set only on the
- * EAS "preview" profile) shows the seasonal UI in release APKs before the
- * campaign starts. Inlined at bundle time; production builds never set it, so
- * they always follow the real dates.
- */
-const FORCE_CHRISTMAS_IN_BUILD =
-  process.env.EXPO_PUBLIC_FORCE_CHRISTMAS === "true";
-
-export const isChristmasCampaignActive = (now: Date = new Date()): boolean => {
-  if ((__DEV__ && FORCE_CHRISTMAS_IN_DEV) || FORCE_CHRISTMAS_IN_BUILD) {
-    return true;
-  }
-  return (
-    now.getTime() >= CHRISTMAS_CAMPAIGN.startsAt.getTime() &&
-    now.getTime() < CHRISTMAS_CAMPAIGN.endsAt.getTime()
-  );
-};
+export const isChristmasCampaignActive = (_now: Date = new Date()): boolean =>
+  true;
 
 /** Seasonal palette (matches the "Buez Christmas" Figma variables). */
 export const ChristmasColors = {

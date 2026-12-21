@@ -266,7 +266,6 @@ const Nav: React.FC<NavProps> = ({
             onChangeText={handleSearchChange}
             autoFocus={autoFocusSearch}
             returnKeyType="search"
-            clearButtonMode="while-editing"
             selectionColor={Colors.whiteAlpha50}
           />
           {searchQuery.length > 0 && (

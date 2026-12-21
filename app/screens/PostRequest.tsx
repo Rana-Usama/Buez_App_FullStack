@@ -60,6 +60,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { trackEvent } from "../observability/events";
 import { reportReferralActivity } from "../services/Referral.service";
 import { isChristmasCampaignActive } from "../config/christmas";
+import { pickHolidayIdeaImage } from "../components/christmas/holidayIdeaImages";
 import ChristmasPostIdeasCard, {
   PostHolidayIdea,
 } from "../components/christmas/ChristmasPostIdeasCard";
@@ -1072,7 +1073,12 @@ function PostRequest({ navigation, route }) {
         // No photo uploaded → use a default category image URL directly.
         // savePost keeps http(s) URLs as-is (no re-upload), so we skip the
         // slow download → compress → upload round-trip entirely.
-        const defaultImageUrl = getRandomImage(originalTaskType);
+        // A Christmas holiday idea gets a matching holiday photo first.
+        const holidayImageUrl = activeHolidayKey
+          ? await pickHolidayIdeaImage(activeHolidayKey)
+          : null;
+        const defaultImageUrl =
+          holidayImageUrl || getRandomImage(originalTaskType);
         if (defaultImageUrl) {
           imgs.push(optimizeRemoteImage(defaultImageUrl));
         }

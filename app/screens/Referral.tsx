@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   RefreshControl,
@@ -14,6 +14,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useTranslation } from "react-i18next";
 import Toast from "react-native-toast-message";
+import { useRoute } from "@react-navigation/native";
 import CustomNav from "../components/common/CustomNav";
 import MyAppButton from "../components/common/MyAppButton";
 import Colors from "../config/Colors";
@@ -41,7 +42,21 @@ function Referral() {
   const [codePromptVisible, setCodePromptVisible] = useState(false);
   const [boostPickerVisible, setBoostPickerVisible] = useState(false);
 
+  // Arriving from the "free Post Boost" toast → open the picker once loaded.
+  const route = useRoute<any>();
+  const openBoostOnLoad = useRef(route.params?.openBoost === true);
+  useEffect(() => {
+    if (openBoostOnLoad.current && summary && summary.boostCredits > 0) {
+      openBoostOnLoad.current = false;
+      setBoostPickerVisible(true);
+    }
+  }, [summary]);
+
   const accent = isDark ? theme.primary2 : Colors.primary;
+  // Disabled pill buttons: solid muted fill + muted label instead of fading
+  // the whole button (white text at 40% opacity was unreadable).
+  const disabledBtnBg = isDark ? "#1E293B" : Colors.primaryAlpha10;
+  const disabledBtnText = theme.darkGrey2;
   const cardStyle = {
     backgroundColor: isDark ? theme.cartsBackground : Colors.white,
     borderColor: theme.border,
@@ -203,13 +218,20 @@ function Referral() {
                   onPress={() => handleRedeem(reward)}
                   style={[
                     styles.redeemBtn,
-                    { backgroundColor: accent, opacity: affordable ? 1 : 0.4 },
+                    { backgroundColor: affordable ? accent : disabledBtnBg },
                   ]}
                 >
                   {redeemingId === reward.id ? (
                     <ActivityIndicator size="small" color={Colors.white} />
                   ) : (
-                    <Text style={styles.redeemText}>{t("referral.rewards.redeem")}</Text>
+                    <Text
+                      style={[
+                        styles.redeemText,
+                        !affordable && { color: disabledBtnText },
+                      ]}
+                    >
+                      {t("referral.rewards.redeem")}
+                    </Text>
                   )}
                 </TouchableOpacity>
               ) : (
@@ -245,9 +267,19 @@ function Referral() {
         <TouchableOpacity
           disabled={summary.boostCredits < 1}
           onPress={() => setBoostPickerVisible(true)}
-          style={[styles.redeemBtn, { backgroundColor: accent, opacity: summary.boostCredits < 1 ? 0.4 : 1 }]}
+          style={[
+            styles.redeemBtn,
+            { backgroundColor: summary.boostCredits < 1 ? disabledBtnBg : accent },
+          ]}
         >
-          <Text style={styles.redeemText}>{t("referral.boost.use")}</Text>
+          <Text
+            style={[
+              styles.redeemText,
+              summary.boostCredits < 1 && { color: disabledBtnText },
+            ]}
+          >
+            {t("referral.boost.use")}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -256,21 +288,37 @@ function Referral() {
   const renderAmbassador = () => {
     if (!summary) return null;
     const threshold = summary.config.ambassadorThreshold;
+    const count = Math.min(summary.lifetimeReferrals, threshold);
+
+    // Earned: the badge itself is the heading (no repeated title).
+    if (summary.ambassador) {
+      return (
+        <View style={[styles.card, cardStyle]}>
+          <AmbassadorBadge force style={styles.ambassadorEarnedBadge} />
+          <Text style={[styles.cardSub, { color: theme.darkGrey2 }]}>
+            {t("referral.ambassador.earned")}
+          </Text>
+        </View>
+      );
+    }
+
     return (
       <View style={[styles.card, cardStyle]}>
         <View style={styles.ambassadorHeader}>
           <Text style={[styles.sectionTitle, styles.flex, { color: theme.heading }]}>
             {t("referral.ambassador.title")}
           </Text>
-          {summary.ambassador && <AmbassadorBadge force />}
+          <Text style={[styles.ambassadorCount, { color: accent }]}>
+            {count}/{threshold}
+          </Text>
+        </View>
+        <View style={[styles.track, { backgroundColor: isDark ? "#1E293B" : Colors.primaryAlpha10 }]}>
+          <View
+            style={[styles.fill, { width: `${(count / threshold) * 100}%`, backgroundColor: accent }]}
+          />
         </View>
         <Text style={[styles.cardSub, { color: theme.darkGrey2 }]}>
-          {summary.ambassador
-            ? t("referral.ambassador.earned")
-            : t("referral.ambassador.progress", {
-                count: Math.min(summary.lifetimeReferrals, threshold),
-                threshold,
-              })}
+          {t("referral.ambassador.progress", { count, threshold })}
         </Text>
       </View>
     );
@@ -509,6 +557,8 @@ const styles = StyleSheet.create({
   },
   boostText: { flex: 1 },
   ambassadorHeader: { flexDirection: "row", alignItems: "center" },
+  ambassadorCount: { fontFamily: "Poppins_700Bold", fontSize: RFPercentage(1.9) },
+  ambassadorEarnedBadge: { alignSelf: "flex-start" },
   codeEntryRow: { flexDirection: "row", alignItems: "center", gap: RFPercentage(1.4) },
   stepRow: { flexDirection: "row", alignItems: "flex-start", marginTop: RFPercentage(1.4) },
   stepDot: {
@@ -519,7 +569,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: RFPercentage(1.2),
   },
-  stepNum: { color: Colors.white, fontFamily: "Poppins_600SemiBold", fontSize: RFPercentage(1.5) },
+  // Line box = dot height so the digit centres; Poppins' extra Android font
+  // padding otherwise pushes it low.
+  stepNum: {
+    color: Colors.white,
+    fontFamily: "Poppins_600SemiBold",
+    fontSize: RFPercentage(1.5),
+    lineHeight: RFPercentage(3),
+    textAlign: "center",
+    textAlignVertical: "center",
+    includeFontPadding: false,
+  },
   stepText: {
     flex: 1,
     fontFamily: "Poppins_400Regular",

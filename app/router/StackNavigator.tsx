@@ -1,7 +1,12 @@
 // navigation/StackNavigator.js
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { View, BackHandler } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+  Theme as NavigationTheme,
+} from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import NetInfo from "@react-native-community/netinfo";
 import { RFPercentage } from "react-native-responsive-fontsize";
@@ -67,6 +72,22 @@ const Stack = createNativeStackNavigator();
 
 const StackNavigator = () => {
   const { theme } = useAppTheme();
+
+  // Navigator/screen container colours follow the app theme. Without this,
+  // React Navigation's light default sits behind every screen and shows
+  // through as a white strip under the translucent status bar (during
+  // transitions or before a screen paints) in dark mode.
+  const navigationTheme = useMemo<NavigationTheme>(() => {
+    const base = theme.mode === "dark" ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        background: theme.white,
+        card: theme.white,
+      },
+    };
+  }, [theme.mode, theme.white]);
   const [isConnected, setIsConnected] = useState(true);
 
   useEffect(() => {
@@ -98,6 +119,7 @@ const StackNavigator = () => {
   return (
     <NavigationContainer
       ref={navigationRef}
+      theme={navigationTheme}
       onReady={onNavigationReady}
       onStateChange={onNavigationStateChange}
     >

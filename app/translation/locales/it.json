@@ -513,7 +513,24 @@
     "txt11": "Riceverai una notifica ogni volta che qualcuno si candida.",
     "txt12": "Vedi le mie richieste",
     "editedTitle": "Richiesta modificata con successo",
-    "editedSubtitle": "La tua attività è stata aggiornata con successo!"
+    "editedSubtitle": "La tua attività è stata aggiornata con successo!",
+    "v2": {
+      "title": "Richiesta pubblicata!",
+      "subtitle": "Gli aiutanti vicini ora vedono la tua attività.",
+      "subtitleBulk": "Gli aiutanti vicini ora vedono la tua attività. Cerchi {{count}} aiutanti.",
+      "growTitle": "Trova aiutanti più in fretta",
+      "share": "Condividi",
+      "shareCaption": "Inviala ad amici e gruppi",
+      "boost": "Boost",
+      "boostCaption": "In cima vicino a te per {{hours}} h",
+      "boosted": "In evidenza",
+      "boostedCaption": "Fino a {{time}}",
+      "nextTitle": "Cosa succede ora",
+      "step1": "Gli aiutanti si candidano e ricevi una notifica",
+      "step2": "Scegli tu chi ti aiuta",
+      "step2Bulk": "Confermi fino a {{count}} aiutanti",
+      "step3": "Chatta e porta a termine"
+    }
   },
   "profile": {
     "txt1": "Profilo",
@@ -1192,6 +1209,18 @@
       "unauthenticated": "Accedi di nuovo.",
       "network": "Nessuna connessione. Riprova.",
       "unknown": "Qualcosa è andato storto. Riprova."
+    },
+    "rewardToast": {
+      "title": "🎉 Hai ricevuto un Boost gratuito!",
+      "body": "Metti un post in cima agli annunci vicini per 24 ore.",
+      "action": "Usa ora"
+    },
+    "boostThisPost": {
+      "title": "Metti in evidenza questo post",
+      "body": "Hai {{count}} Boost gratuito. Mostra questo post in cima agli annunci vicini per {{hours}} ore.",
+      "body_plural": "Hai {{count}} Boost gratuiti. Mostra questo post in cima agli annunci vicini per {{hours}} ore.",
+      "button": "Usa ora",
+      "doneTitle": "Post in evidenza"
     }
   }
 }

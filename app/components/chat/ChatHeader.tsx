@@ -61,6 +61,8 @@ const ChatHeader = memo(({ navigation, receiver, theme }: Props) => {
 
       <View style={styles.view3}>
         <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
           style={{
             color: theme.heading,
             fontSize: RFPercentage(2),

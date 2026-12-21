@@ -348,10 +348,6 @@ const HomeScreen: React.FC = () => {
               </>
             )}
 
-            {/* Top Rated Users Section */}
-            {/* Loading only ever shows before the very first fetch resolves
-                (no cached data yet). Every subsequent focus refreshes silently
-                behind the already-visible list/banner — no spinner, no flicker. */}
             {topRatedLoading ? (
               <View style={styles.topRatedLoadingContainer}>
                 <ActivityIndicator size="small" color={Colors.primary} />

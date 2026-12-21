@@ -526,7 +526,24 @@
     "shareDescription": "Share this opportunity with friends and family to find helpers faster!",
     "shareButton": "Share Now",
     "editedTitle": "Request Edited Successfully",
-    "editedSubtitle": "Your task has been updated successfully!"
+    "editedSubtitle": "Your task has been updated successfully!",
+    "v2": {
+      "title": "Request posted!",
+      "subtitle": "Helpers nearby can now see your task.",
+      "subtitleBulk": "Helpers nearby can now see your task. You're looking for {{count}} helpers.",
+      "growTitle": "Get helpers faster",
+      "share": "Share",
+      "shareCaption": "Send it to friends & groups",
+      "boost": "Boost",
+      "boostCaption": "Top of nearby list for {{hours}}h",
+      "boosted": "Boosted",
+      "boostedCaption": "Until {{time}}",
+      "nextTitle": "What happens next",
+      "step1": "Helpers apply, and you get notified",
+      "step2": "You choose who helps",
+      "step2Bulk": "You confirm up to {{count}} helpers",
+      "step3": "Chat and get it done"
+    }
   },
   "profile": {
     "txt1": "Profile",
@@ -1210,6 +1227,18 @@
       "unauthenticated": "Please sign in again.",
       "network": "No connection. Please try again.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "rewardToast": {
+      "title": "🎉 You got a free Post Boost!",
+      "body": "Put a post at the top of nearby listings for 24 hours.",
+      "action": "Boost now"
+    },
+    "boostThisPost": {
+      "title": "Boost this post",
+      "body": "You have {{count}} free Post Boost. Show this post at the top of nearby listings for {{hours}} hours.",
+      "body_plural": "You have {{count}} free Post Boosts. Show this post at the top of nearby listings for {{hours}} hours.",
+      "button": "Boost now",
+      "doneTitle": "Post boosted"
     }
   }
 }

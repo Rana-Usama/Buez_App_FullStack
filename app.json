@@ -2,7 +2,7 @@
   "expo": {
     "name": "Buez",
     "slug": "Buez",
-    "version": "2.0",
+    "version": "2.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "newArchEnabled": true,
@@ -54,7 +54,7 @@
       },
       "bundleIdentifier": "com.adamburg.Buez",
       "appleTeamId": "34G27X37J4",
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "android": {
       "adaptiveIcon": {
@@ -63,7 +63,7 @@
       },
       "googleServicesFile": "./google-services.json",
       "package": "com.adamburg.buez",
-      "versionCode": 7,
+      "versionCode": 8,
       "permissions": [
         "android.permission.INTERNET"
       ]

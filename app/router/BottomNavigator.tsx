@@ -16,6 +16,7 @@ import {
 } from "@react-navigation/bottom-tabs";
 import {
   createDrawerNavigator,
+  DrawerContentComponentProps,
   DrawerContentScrollView,
 } from "@react-navigation/drawer";
 import { useNavigation } from "@react-navigation/native";
@@ -60,6 +61,7 @@ import {
   isChristmasYearlyDealActive,
 } from "../config/christmas";
 import ChristmasDrawerHeader from "../components/christmas/ChristmasDrawerHeader";
+import { DrawerPanelContext } from "../components/christmas/useDrawerAwareLottie";
 import { isFounderActive } from "../services/Founder.service";
 import { isChristmasYearlyPlan } from "../config/christmas";
 import { PAYMENTS_API_URL } from "../config/api";
@@ -389,7 +391,7 @@ const CustomDrawerContent = (props: any) => {
   };
 
   return (
-    <>
+    <DrawerPanelContext.Provider value={true}>
       <DrawerContentScrollView
         {...props}
         contentContainerStyle={[
@@ -643,9 +645,26 @@ const CustomDrawerContent = (props: any) => {
           hideCancel
         />
       </View>
-    </>
+    </DrawerPanelContext.Provider>
   );
 };
+
+// Opening/closing the drawer changes the drawer's navigation state (its
+// history), which re-renders the panel on every toggle — right as the slide
+// starts. Nothing in the panel depends on that history (only the focused
+// route index), so skip those re-renders. Context-driven updates (user,
+// theme, language) still re-render it as before.
+const MemoizedDrawerContent = React.memo(
+  CustomDrawerContent,
+  (prev: DrawerContentComponentProps, next: DrawerContentComponentProps) =>
+    prev.navigation === next.navigation &&
+    prev.state?.index === next.state?.index &&
+    prev.state?.routeNames === next.state?.routeNames,
+);
+
+const renderDrawerContent = (props: DrawerContentComponentProps) => (
+  <MemoizedDrawerContent {...props} />
+);
 
 // Create a Drawer Navigator that wraps the Tab Navigator
 function DrawerNavigator() {
@@ -654,7 +673,7 @@ function DrawerNavigator() {
       // v7 types require `id`. Inert at runtime — only ever used as a lookup
       // key by navigation.getParent(id), which nothing in the app calls.
       id="RootDrawer"
-      drawerContent={(props) => <CustomDrawerContent {...props} />}
+      drawerContent={renderDrawerContent}
       screenOptions={{
         headerShown: false,
         drawerStyle: {

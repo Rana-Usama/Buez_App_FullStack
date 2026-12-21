@@ -482,7 +482,24 @@
     "txt9": "Wenn kein Deal zustande kommt, posten Sie sie unter 'Meine Anfragen' im Bereich 'Aktiv' erneut.",
     "txt10": "Bleiben Sie auf dem Laufenden",
     "txt11": "Sie erhalten Benachrichtigungen, wenn jemand interessiert ist oder ein Angebot sendet.",
-    "txt12": "Meine Anfragen ansehen"
+    "txt12": "Meine Anfragen ansehen",
+    "v2": {
+      "title": "Anfrage veröffentlicht!",
+      "subtitle": "Helfer in deiner Nähe sehen jetzt deine Aufgabe.",
+      "subtitleBulk": "Helfer in deiner Nähe sehen jetzt deine Aufgabe. Du suchst {{count}} Helfer.",
+      "growTitle": "Schneller Helfer finden",
+      "share": "Teilen",
+      "shareCaption": "An Freunde & Gruppen senden",
+      "boost": "Boosten",
+      "boostCaption": "{{hours}} Std. ganz oben in der Nähe",
+      "boosted": "Geboostet",
+      "boostedCaption": "Bis {{time}}",
+      "nextTitle": "So geht es weiter",
+      "step1": "Helfer bewerben sich – du wirst benachrichtigt",
+      "step2": "Du wählst aus, wer hilft",
+      "step2Bulk": "Du bestätigst bis zu {{count}} Helfer",
+      "step3": "Chatten und erledigen"
+    }
   },
   "profile": {
     "txt1": "Profil",
@@ -774,6 +791,18 @@
       "unauthenticated": "Bitte melde dich erneut an.",
       "network": "Keine Verbindung. Bitte versuche es erneut.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    },
+    "rewardToast": {
+      "title": "🎉 Du hast einen kostenlosen Post-Boost!",
+      "body": "Zeige einen Post 24 Stunden lang ganz oben in den Angeboten in der Nähe.",
+      "action": "Jetzt boosten"
+    },
+    "boostThisPost": {
+      "title": "Diesen Post boosten",
+      "body": "Du hast {{count}} kostenlosen Post-Boost. Zeige diesen Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
+      "body_plural": "Du hast {{count}} kostenlose Post-Boosts. Zeige diesen Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
+      "button": "Jetzt boosten",
+      "doneTitle": "Post geboostet"
     }
   }
 }

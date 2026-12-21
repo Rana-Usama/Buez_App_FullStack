@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { Appearance } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as SystemUI from "expo-system-ui";
 import { lightTheme, darkTheme } from "./colorTheme";
 
 
@@ -31,6 +32,12 @@ export const ThemeContext = createContext<ThemeContextType>({
  */
 const syncNativeAppearance = (mode: ThemeType["mode"]) => {
   Appearance.setColorScheme(mode === "dark" ? "dark" : "light");
+  // Native root view / window background — what shows behind screens while
+  // they mount or animate. Left at the default it stays white in dark mode.
+  const rootBackground = mode === "dark" ? darkTheme.white : lightTheme.white;
+  SystemUI.setBackgroundColorAsync(rootBackground).catch((error) => {
+    console.warn("[theme] Failed to set root background colour", error);
+  });
 };
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

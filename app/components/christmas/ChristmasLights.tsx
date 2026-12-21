@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useRef } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import LottieView from "lottie-react-native";
+import { useDrawerAwareLottie } from "./useDrawerAwareLottie";
 
 const LIGHTS = require("../../../assets/lottie/christmas-lights.json");
 
@@ -27,6 +28,9 @@ const ChristmasLights: React.FC<Props> = ({ top, width: widthProp }) => {
   const width = widthProp ?? screenWidth;
   const scale = width / COMP_W;
   const height = COMP_H * scale;
+  const lottieRef = useRef<LottieView>(null);
+  // Pauses the lights while the side drawer slides (see hook).
+  const { autoPlay } = useDrawerAwareLottie(lottieRef, true);
 
   return (
     <View
@@ -34,8 +38,9 @@ const ChristmasLights: React.FC<Props> = ({ top, width: widthProp }) => {
       style={[styles.wrap, { top: top - PAD_Y * scale, height }]}
     >
       <LottieView
+        ref={lottieRef}
         source={LIGHTS}
-        autoPlay
+        autoPlay={autoPlay}
         loop
         resizeMode="contain"
         style={{ width, height }}

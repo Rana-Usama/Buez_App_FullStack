@@ -720,8 +720,17 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  userName: { fontSize: RFPercentage(2), fontFamily: "Poppins_400Regular" },
-  timeText: { fontSize: RFPercentage(1.5), fontFamily: "Poppins_400Regular" },
+  userName: {
+    fontSize: RFPercentage(2),
+    fontFamily: "Poppins_400Regular",
+    flexShrink: 1, // let long names ellipsize instead of pushing the time off-screen
+    marginRight: RFPercentage(1),
+  },
+  timeText: {
+    fontSize: RFPercentage(1.5),
+    fontFamily: "Poppins_400Regular",
+    flexShrink: 0,
+  },
   messagePreview: {
     flexDirection: "row",
     alignItems: "center",

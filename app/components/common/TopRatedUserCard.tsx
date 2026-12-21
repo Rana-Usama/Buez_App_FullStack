@@ -229,10 +229,15 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
             <Text
               style={[styles.userName, { color: c.title }]}
               numberOfLines={1}
+              ellipsizeMode="tail"
             >
               {user.name || "User"}
             </Text>
-            <Text style={[styles.userHandle, { color: c.handle }]}>
+            <Text
+              style={[styles.userHandle, { color: c.handle }]}
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
               @{user.name?.split(" ")[0]?.toLowerCase() || "user"}
             </Text>
           </View>
@@ -343,6 +348,8 @@ const styles = StyleSheet.create({
   },
   nameContainer: {
     alignItems: "center",
+    alignSelf: "stretch",
+    paddingHorizontal: RFPercentage(1),
     // backgroundColor:"red"
   },
   userName: {
