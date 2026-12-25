@@ -1,0 +1,230 @@
+rules_version = '2';
+
+// Buez (buez-b73cc) - Firestore security rules.
+// Buez-Server uses the Admin SDK, which bypasses these rules.
+// Anything not matched below is denied (subscriptions, clickAnalytics, emails...).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function uid() {
+      return request.auth.uid;
+    }
+    // Top-level fields added, changed or removed by an update.
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------- users ----------
+    // Any signed-in user can read profiles (home feed, chats, reviews).
+    match /users/{userId} {
+      // stripeCustomerId is written by Buez-Server only. The app may leave it
+      // as it is or drop it (account deletion), never set or change it.
+      function customerIdNotForged() {
+        return !('stripeCustomerId' in request.resource.data)
+          || (resource != null
+              && request.resource.data.stripeCustomerId
+                 == resource.data.get('stripeCustomerId', null));
+      }
+
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && uid() == userId
+        && customerIdNotForged();
+      allow delete: if false;
+    }
+
+    // ---------- taskRequests ----------
+    match /taskRequests/{taskId} {
+      // Post Boost fields are written by Buez-Server only.
+      function boostKeys() {
+        return ['boostedUntil', 'boostedAt', 'boostCount'];
+      }
+
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && !request.resource.data.keys().hasAny(boostKeys());
+
+      // Owner: everything except the boost fields and the ownership.
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        && request.resource.data.userId == uid()
+        && !changedKeys().hasAny(boostKeys());
+
+      // Helpers: apply, accept, withdraw, and clean up on account deletion.
+      // The only status a helper can set is "Active" (reopen on withdrawal).
+      allow update: if signedIn()
+        && changedKeys().hasOnly([
+             'appliedWorkers', 'appliedWorkerIds',
+             'confirmedWorkers', 'confirmedWorkerIds',
+             'acceptedBy', 'slotsAvailable', 'status'
+           ])
+        && (!changedKeys().hasAny(['status'])
+            || request.resource.data.status == 'Active');
+
+      allow delete: if signedIn() && resource.data.userId == uid();
+    }
+
+    // ---------- completedTask ----------
+    match /completedTask/{id} {
+      function isOwner(data) {
+        return data.taskOwnerId == uid() || data.taskDetails.userId == uid();
+      }
+      function isHelper(data) {
+        return data.acceptedBy.userId == uid();
+      }
+
+      // Top Rated reads the whole collection.
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && (isOwner(request.resource.data) || isHelper(request.resource.data));
+      allow update, delete: if signedIn()
+        && (isOwner(resource.data) || isHelper(resource.data));
+    }
+
+    // ---------- reviews ----------
+    match /reviews/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.reviewer.userId == uid()
+        && request.resource.data.rating >= 0
+        && request.resource.data.rating <= 5;
+      // Author only (account deletion anonymizes the author).
+      allow update: if signedIn()
+        && (resource.data.reviewer.userId == uid()
+            || resource.data.reviewerId == uid());
+      // Recipient only (account deletion removes the reviews they received).
+      allow delete: if signedIn()
+        && (resource.data.recipient.userId == uid()
+            || resource.data.reviewedUserId == uid());
+    }
+
+    match /helperReviews/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.helperId == uid();
+      allow update: if false;
+      allow delete: if signedIn()
+        && (resource.data.helperId == uid() || resource.data.taskOwnerId == uid());
+    }
+
+    // ---------- notifications ----------
+    match /notifications/{id} {
+      allow read: if signedIn() && resource.data.receiver.userId == uid();
+      allow read: if signedIn() && resource.data.sender.userId == uid();
+      allow create: if signedIn() && request.resource.data.sender.userId == uid();
+      // Receiver marks as read.
+      allow update: if signedIn()
+        && resource.data.receiver.userId == uid()
+        && changedKeys().hasOnly(['isRead']);
+      // Sender identity is anonymized on account deletion.
+      allow update: if signedIn()
+        && resource.data.sender.userId == uid()
+        && request.resource.data.sender.userId == uid()
+        && changedKeys().hasOnly(['sender']);
+      allow delete: if signedIn() && resource.data.receiver.userId == uid();
+    }
+
+    // ---------- 1:1 chats ----------
+    match /chats/{chatId} {
+      allow read: if signedIn() && uid() in resource.data.participants;
+      allow create: if signedIn()
+        && uid() in request.resource.data.participants
+        && request.resource.data.participants.size() == 2;
+      allow update: if signedIn()
+        && uid() in resource.data.participants
+        && request.resource.data.participants == resource.data.participants;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function isParticipant() {
+          return uid() in
+            get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        }
+        allow read: if signedIn() && isParticipant();
+        allow create: if signedIn() && isParticipant()
+          && request.resource.data.senderId == uid();
+        allow update: if false;
+        allow delete: if signedIn() && isParticipant()
+          && resource.data.senderId == uid();
+      }
+    }
+
+    // ---------- group chats (doc id = task id) ----------
+    match /groupChats/{groupId} {
+      // The app checks whether the group exists before creating it.
+      allow get: if signedIn() && resource == null;
+      allow read: if signedIn() && uid() in resource.data.memberIds;
+      allow create: if signedIn() && uid() in request.resource.data.memberIds;
+      allow update: if signedIn() && uid() in resource.data.memberIds;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function isMember() {
+          return uid() in
+            get(/databases/$(database)/documents/groupChats/$(groupId)).data.memberIds;
+        }
+        allow read: if signedIn() && isMember();
+        allow create: if signedIn() && isMember()
+          && request.resource.data.senderId == uid();
+        allow update: if false;
+        allow delete: if signedIn() && isMember()
+          && resource.data.senderId == uid();
+      }
+    }
+
+    // ---------- Founder programme ----------
+    // Public read: buezapp.com shows the counter without signing in.
+    match /config/founderProgram {
+      allow read: if true;
+      // Only as part of the claim transaction: +1, inside the limit, and only
+      // when the caller's own profile receives exactly that founder number.
+      allow update: if signedIn()
+        && changedKeys().hasOnly(['limit', 'claimedCount'])
+        && request.resource.data.limit == resource.data.get('limit', 100)
+        && request.resource.data.claimedCount == resource.data.get('claimedCount', 0) + 1
+        && request.resource.data.claimedCount <= request.resource.data.limit
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.isFounder == true
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.founderNumber
+             == request.resource.data.claimedCount;
+      allow create, delete: if false;
+    }
+
+    match /founderDevices/{deviceId} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.userId == uid();
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        && request.resource.data.userId == uid();
+      allow delete: if false;
+    }
+
+    // ---------- share links (written by Buez-Server) ----------
+    // get is public: a link can be opened before the user has signed in.
+    match /shareLinks/{shortCode} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    match /shortLinks/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---------- Referral programme (written by Buez-Server) ----------
+    match /referralAccounts/{userId} {
+      allow read: if signedIn(); // Ambassador badge on profiles
+      allow write: if false;
+    }
+    match /referrals/{inviteeUid} {
+      allow read: if signedIn() && uid() == inviteeUid;
+      allow write: if false;
+    }
+    // referralCodes, referralLedger, referralDevices: denied by default.
+  }
+}

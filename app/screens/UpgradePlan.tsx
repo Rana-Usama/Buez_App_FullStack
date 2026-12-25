@@ -165,7 +165,10 @@ function UpgradePlan(props) {
   const openPaymentSheet = async () => {
     setLoading(true);
     const setupData = await fetchSetupIntent();
-    if (!setupData) return;
+    if (!setupData) {
+      setLoading(false);
+      return;
+    }
     const { setupIntentClientSecret, customerId } = setupData;
 
     const { error: initError } = await initPaymentSheet({

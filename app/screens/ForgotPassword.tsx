@@ -12,8 +12,7 @@ import {
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
-import { collection, query, where, getDocs } from "firebase/firestore";
-import { FIREBASE_AUTH, FIREBASE_DB } from "../../firebaseConfig";
+import { FIREBASE_AUTH } from "../../firebaseConfig";
 import { sendPasswordResetEmail } from "firebase/auth";
 import InputFieldNew from "../components/common/NewField";
 import Colors from "../config/Colors";
@@ -357,20 +356,15 @@ function ForgotPassword(props: any) {
     setLoader(true);
     setErrorMessage("");
     try {
-      const q = query(
-        collection(FIREBASE_DB, "users"),
-        where("email", "==", email),
-      );
-      const querySnapshot = await getDocs(q);
-      if (querySnapshot.empty) {
-        setErrorMessage(t("forgetPassword.txt6"));
-        return;
-      }
       await sendPasswordResetEmail(FIREBASE_AUTH, email);
       setModalVisible(true);
     } catch (error: any) {
-      console.log("Error:", error.message);
-      setErrorMessage(t("validations.somethingWentWrong"));
+      console.log("Error:", error?.message);
+      setErrorMessage(
+        error?.code === "auth/user-not-found"
+          ? t("forgetPassword.txt6")
+          : t("validations.somethingWentWrong"),
+      );
     } finally {
       setLoader(false);
     }
