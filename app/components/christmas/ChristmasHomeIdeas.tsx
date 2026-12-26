@@ -17,16 +17,10 @@ const SIDE = RFPercentage(2.4);
 
 type IdeasProps = {
   isDark: boolean;
-  /** The idea currently filtering the request list (null = none). */
   activeIdea: HolidayIdeaKey | null;
-  /** Tap toggles: same idea again → null (filter off). */
   onChangeIdea: (idea: HolidayIdeaKey | null) => void;
 };
 
-/**
- * "Holiday help ideas" heading + NEW pill + horizontal idea chips. Each chip
- * filters Home's nearby requests (see holidayIdeas.ts); tap again to clear.
- */
 export const ChristmasHomeIdeas: React.FC<IdeasProps> = ({
   isDark,
   activeIdea,

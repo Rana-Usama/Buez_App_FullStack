@@ -63,9 +63,7 @@ const MessageItem = memo(
                   },
             ]}
           >
-            <View
-              style={styles.view}
-            >
+            <View style={styles.view}>
               {profileImage ? (
                 <Image
                   source={{ uri: profileImage }}
@@ -175,10 +173,10 @@ const styles = StyleSheet.create({
     minWidth: RFPercentage(10),
   },
   view: {
-                marginRight: RFPercentage(1.2),
-                flexDirection: "row",
-                alignItems: "center",
-              },
+    marginRight: RFPercentage(1.2),
+    flexDirection: "row",
+    alignItems: "center",
+  },
   view2: { marginLeft: RFPercentage(1.2) },
 });
 

@@ -23,10 +23,6 @@ export const formatPrice = (amount: number, currency: string) => {
 export const formatAmount = (amount: number) =>
   Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
 
-/**
- * Last day of the yearly deal, day-first like the design ("20 Jan"); English
- * uses en-GB so it isn't "Jan 6". endsAt is the exclusive midnight after.
- */
 export const getDealLastDayLabel = (
   language: string,
   month: "short" | "long" = "short",

@@ -15,20 +15,14 @@ import ChristmasLights from "./ChristmasLights";
 import SnowfallOverlay from "./SnowfallOverlay";
 
 type Props = {
-  /** Drawer width (the header and lights are sized to it). */
   width: number;
   name: string;
   profileImage?: string;
-  /** Gold line under the name, e.g. "Monthly plan". */
   planLabel: string;
 };
 
 const AVATAR = RFPercentage(7.4);
 
-/**
- * Christmas header for the side drawer: navy band with hanging lights,
- * falling snow and a decorated tree, avatar + name + plan on the left.
- */
 const ChristmasDrawerHeader: React.FC<Props> = ({
   width,
   name,

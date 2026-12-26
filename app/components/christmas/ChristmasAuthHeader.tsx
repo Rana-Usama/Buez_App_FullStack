@@ -16,19 +16,11 @@ import SnowfallOverlay from "./SnowfallOverlay";
 import ChristmasLights, { getLightsStrandHeight } from "./ChristmasLights";
 
 type Props = {
-  /** Show the white Büez tile in the band (Login / Signup). */
   showLogo?: boolean;
-  /** Small centred title in the band (replaces CustomNav on ForgotPassword). */
   navTitle?: string;
-  /** Renders a back button in the band when set. */
   onBack?: () => void;
 };
 
-/**
- * Christmas header band for the auth screens: navy band under the status bar,
- * hanging lights (Lottie), falling snow (Lottie), optional logo tile / back button,
- * and a curved bottom edge. Presentational only — the form stays in the screen.
- */
 const ChristmasAuthHeader: React.FC<Props> = ({
   showLogo = true,
   navTitle,

@@ -1,11 +1,3 @@
-/**
- * Referral programme (Invite a Friend) — app-side settings.
- *
- * Points, milestones, reward costs and hold times come from the server
- * (/api/referral/me → `config`, `rewards`), so they can change without a
- * release. Only transport and link parsing live here.
- */
-
 const DEFAULT_REFERRAL_API_URL = "https://buez-server-khaki.vercel.app";
 
 export const REFERRAL_API_URL = (

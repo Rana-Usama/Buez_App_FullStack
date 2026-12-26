@@ -55,12 +55,6 @@ const BENEFIT_KEYS = [
   "subscriptionV2.xmas.benefit4",
 ];
 
-/**
- * Christmas layout for SubscriptionV2. Presentational: plan selection state
- * and the Stripe payment sheet stay in the screen. The yearly card shows the
- * Christmas deal ($59 first year) while isChristmasYearlyDealActive(), and the
- * regular yearly price after the deal ends (20 Jan).
- */
 const ChristmasSubscription: React.FC<Props> = ({
   selectedPlan,
   onSelectPlan,

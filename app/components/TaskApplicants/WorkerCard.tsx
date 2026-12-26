@@ -102,11 +102,6 @@ const WorkerCard: React.FC<WorkerCardProps> = ({
               />
             </View>
           )}
-
-          {/* Founder Badge — top-left, so it never collides with the
-              confirmed checkmark at bottom-right. Applicant/confirmed
-              entries are stored snapshots without isFounder, so this is
-              resolved by userId. */}
           <FounderBadgeById
             userId={worker.userId}
             size={RFPercentage(2.4)}

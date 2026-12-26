@@ -21,11 +21,8 @@ type Props = {
   title: string;
   name: string;
   profileImage?: string;
-  /** Rank label (e.g. "Buezer"); hidden when null. */
   rankLabel?: string | null;
-  /** Extra pills after the rank pill (e.g. the FounderBadge pill). */
   pills?: React.ReactNode;
-  /** Page background under the header (the snow hill takes this colour). */
   pageBg: string;
   isDark: boolean;
   onBack: () => void;
@@ -36,7 +33,6 @@ const AVATAR = RFPercentage(12);
 const RING = 4;
 const HILL_H = RFPercentage(7);
 
-/** Pine tree (same shape family as SnowyGround), 40 × 52 viewBox. */
 const Pine: React.FC<{ size: number; star?: boolean }> = ({ size, star }) => (
   <Svg width={size} height={size * 1.3} viewBox="0 0 40 52">
     <Polygon
@@ -52,11 +48,6 @@ const Pine: React.FC<{ size: number; star?: boolean }> = ({ size, star }) => (
   </Svg>
 );
 
-/**
- * Christmas header for the Profile screen: night sky with falling snow and
- * pine trees, a snow hill rising into the page, back / title / edit, and
- * the avatar sitting on the hill with name + pills underneath.
- */
 const ChristmasProfileHeader: React.FC<Props> = ({
   title,
   name,

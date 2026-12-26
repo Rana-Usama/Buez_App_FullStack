@@ -23,14 +23,10 @@ import ChristmasLights, { getLightsStrandHeight } from "./ChristmasLights";
 type Props = {
   title: string;
   subtitle: string;
-  /** Rendered at the bottom of the band (Home passes its search field). */
   children?: React.ReactNode;
 };
 
-/**
- * Christmas header for Home: navy band with rounded bottom corners, hanging
- * lights, falling snow, drawer + notifications buttons (same actions as Nav).
- */
+
 const ChristmasHomeHeader: React.FC<Props> = ({
   title,
   subtitle,

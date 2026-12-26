@@ -20,11 +20,6 @@ import {
 
 const QUESTIONS = ["1", "2", "3", "4", "5"] as const;
 
-/**
- * FAQ: "Christmas offer" accordion card shown above the regular FAQ sections
- * while the Christmas Yearly deal runs. First question open by default.
- * (LayoutAnimation is enabled for Android by the FAQ screen.)
- */
 const ChristmasFaqCard: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { theme } = useAppTheme();

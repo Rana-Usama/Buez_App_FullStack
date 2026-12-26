@@ -120,10 +120,6 @@ function ChangePassword({ navigation }: ChangePasswordProps) {
         {/* If Google login → show message + manage account link */}
         {provider === "google.com" || provider === "apple.com" ? (
           <View style={styles.googleContainer}>
-            {/* Provider badge — same circular treatment for both Google and
-                Apple so the two variants stay visually identical. A fixed
-                white backdrop (not theme-swapped) keeps each brand mark
-                rendering correctly in both Light and Dark mode. */}
             <View
               style={[
                 styles.providerIconCircle,

@@ -12,11 +12,6 @@ import { resolveFounderRoute } from "../services/Founder.service";
 
 // ─── Must match the key used in DeciderScreen.tsx ────────────────────────────
 const PENDING_JOB_KEY = "pendingDeepLinkJobId";
-
-// Hosts that serve short share links of the form https://<host>/<shortCode>.
-// iOS Universal Links hand this raw short URL straight to the app, so we must
-// resolve the shortCode → jobId ourselves (the share page's button-fired
-// buez://job/<jobId> deep link never runs in that flow).
 const SHARE_HOSTS = ["buez-server-khaki.vercel.app"];
 
 type DeepLinkHandler = (jobId: string) => void;
@@ -143,9 +138,6 @@ export const useDeepLinking = ({
         return;
       }
 
-      // ── Founder Phase routing: first eligible user on the device sees the
-      //    intro once; a device already claimed by another account goes to
-      //    the standard plans; otherwise continue and open the job.
       const founderRoute = await resolveFounderRoute(deviceId, currentUserData);
       if (founderRoute !== "TabNavigator") {
         console.log(`[DeepLink] → ${founderRoute}`);

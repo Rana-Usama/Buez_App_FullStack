@@ -26,15 +26,10 @@ type Props = {
   footer: string;
 };
 
-// Source logo is 212 × 304 (tile + "Büez" wordmark).
 const LOGO_W = RFPercentage(17);
 const LOGO_H = (LOGO_W * 304) / 212;
 const STAR_SIZE = RFPercentage(4.2);
 
-/**
- * Christmas variant of the splash / Decider screen. Purely presentational:
- * all animation values and routing stay in DeciderScreen.
- */
 const ChristmasSplash: React.FC<Props> = ({
   logoOpacity,
   logoScale,

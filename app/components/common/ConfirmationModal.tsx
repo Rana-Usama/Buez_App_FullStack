@@ -27,25 +27,15 @@ interface ConfirmationModalProps {
   onClose: () => void;
   onConfirm: () => void;
   title: string;
-  /** App theme object (see contexts/colorTheme). */
   theme: any;
-  /** i18next translate function. */
   t: (key: string, options?: any) => string;
   loading?: boolean;
-  /**
-   * Rendered inside a <Text> when truthy. Callers pass `false` to omit it,
-   * so this is a ReactNode rather than a string.
-   */
   message?: React.ReactNode;
   type?: ConfirmationModalType;
-  /** Override for the confirm button label (defaults to buttons.yes). */
   confirmText?: string;
-  /** When true: no Cancel button — single centered CTA + a close (X) icon top-right instead. */
   hideCancel?: boolean;
 }
 
-// Open: backdrop fades in while the card fades + scales up from slightly smaller.
-// Close: quicker reverse, then the native Modal is unmounted.
 const OPEN_DURATION = 220;
 const CLOSE_DURATION = 160;
 const CARD_START_SCALE = 0.92;
@@ -59,11 +49,10 @@ const ConfirmationModal = ({
   t,
   loading,
   message,
-  type = "info", // Default type is "delete", other options: "logout", "warning", "info", "cancel"
-  confirmText, // Optional override for the confirm button label (defaults to buttons.yes)
-  hideCancel = false, // When true: no Cancel button — single centered CTA + a close (X) icon top-right instead
+  type = "info", 
+  confirmText, 
+  hideCancel = false, 
 }: ConfirmationModalProps) => {
-  // Function to get icon based on type
   const getIconConfig = () => {
     switch (type) {
       case "logout":
@@ -97,8 +86,6 @@ const ConfirmationModal = ({
 
   const iconConfig = getIconConfig();
 
-  // Keep the native Modal mounted until the close animation has finished,
-  // otherwise it disappears instantly when `isVisible` flips to false.
   const [isMounted, setIsMounted] = useState(isVisible);
   const progress = useRef(new Animated.Value(0)).current;
 
@@ -226,9 +213,6 @@ const ConfirmationModal = ({
               height={
                  RFPercentage(5)
               }
-              // Custom CTAs (e.g. "Active Tasks") are longer than "Yes" — give
-              // them more room instead of clipping to the default width. A
-              // single centered CTA (no Cancel alongside it) gets even more.
               width={
                 hideCancel
                   ? RFPercentage(28)
@@ -239,9 +223,6 @@ const ConfirmationModal = ({
               onPress={onConfirm}
               loading={loading}
               borderRadius={RFPercentage(100)}
-
-              // You can add color prop to MyAppButton based on type if needed
-              // backgroundColor={iconConfig.color}
             />
           </View>
         </Animated.View>

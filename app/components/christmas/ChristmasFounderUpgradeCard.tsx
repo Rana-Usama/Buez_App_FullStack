@@ -26,11 +26,6 @@ import {
   getUserCurrency,
 } from "./christmasPricing";
 
-/**
- * Profile: "Keep Buez after your Founder days" — Christmas Yearly deal for
- * founders. Hidden for non-founders, yearly subscribers and after the deal.
- * Monthly subscribers go to UpgradePlan, everyone else to SubscriptionV2.
- */
 const ChristmasFounderUpgradeCard: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { userData } = useUser();

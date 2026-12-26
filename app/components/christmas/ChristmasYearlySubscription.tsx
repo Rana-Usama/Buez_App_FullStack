@@ -8,23 +8,15 @@ import { formatPrice, getUserCurrency } from "./christmasPricing";
 import type { PlanCurrency } from "../../config/subscriptionPricing";
 
 type Props = {
-  /** Formatted renewal / expiry date (Stripe currentPeriodEnd), if synced. */
   renewalDate: string | null;
   isCancelled: boolean;
   isDark: boolean;
   loading: boolean;
   onCancel: () => void;
-  /** What Stripe last billed (userData.subscription.amountPaid), if synced. */
   amountPaid?: number | null;
-  /** Billing currency of that payment (userData.subscription.currency). */
   amountCurrency?: string | null;
 };
 
-/**
- * My Subscription for a Christmas Yearly subscriber (first year at the deal
- * price). Per design the cancel flow stays undecorated: no snow, no offers.
- * The screen keeps its own cancelled banner, confirmation modal and API call.
- */
 const ChristmasYearlySubscription: React.FC<Props> = ({
   renewalDate,
   isCancelled,
@@ -35,8 +27,6 @@ const ChristmasYearlySubscription: React.FC<Props> = ({
   amountCurrency,
 }) => {
   const { t } = useTranslation();
-  // Show prices in the currency the user is actually billed in (Stripe sends
-  // it lowercase, e.g. "eur"); fall back to the device-locale currency.
   const billed = amountCurrency?.toUpperCase();
   const currency: PlanCurrency =
     billed === "USD" || billed === "EUR" || billed === "CHF"

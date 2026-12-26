@@ -15,15 +15,8 @@ import { fetchUsersWithTaskStats } from "../services/Review.service";
 import haversine from "haversine";
 import { FilterOption, Task, TopRatedUser } from "../types/home.types";
 
-// Module-level cache for Top Rated Users — persists across Home screen
-// focus/blur cycles (and remounts) within the same app session. This is what
-// lets the Home screen show the last-known list instantly on focus instead of
-// an empty/loading state, while a fresh copy is fetched silently underneath.
 let topRatedUsersCache: TopRatedUser[] | null = null;
 
-// Cheap fingerprint used to skip redundant state updates (and the re-render/
-// flicker that would come with them) when a background refresh returns data
-// that's identical to what's already on screen.
 const fingerprintTopRatedUsers = (users: TopRatedUser[]) =>
   users.map((u: any) => `${u.userId}:${u.rating ?? ""}`).join(",");
 
@@ -334,11 +327,6 @@ export const useHomeScreen = () => {
     };
   }, [activeFilter, searchQuery, selectedLocation, filterMap, currentLocation]);
 
-  // Load top rated users — cache-first, silent background refresh.
-  // Runs on mount AND every time the Home screen regains focus, but never
-  // clears the existing list or flips the loading flag once cached data
-  // exists: the list stays on screen and updates seamlessly when fresh data
-  // arrives. The loading flag is only ever true before the first-ever fetch.
   const loadTopRatedUsers = useCallback(async () => {
     try {
       const users = await fetchUsersWithTaskStats();

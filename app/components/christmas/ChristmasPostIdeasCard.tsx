@@ -6,18 +6,11 @@ import { ChristmasColors } from "../../config/christmas";
 
 export type PostHolidayIdea = {
   key: "tree" | "decorating" | "gifts" | "party" | "snow";
-  /** Existing PostRequest task type (English name from taskOptions). */
   taskType: string;
-  /** Sub-task ids (from subTaskOptions) to pre-select. */
   subTaskIds?: string[];
-  /** For "Other": use the translated label as the custom title (≤ 20 chars). */
   customTitle?: boolean;
 };
 
-/**
- * Each idea maps onto the app's existing task types (no new category in the
- * data), so filtering, default images and sub-tasks keep working.
- */
 export const POST_HOLIDAY_IDEAS: PostHolidayIdea[] = [
   { key: "tree", taskType: "Moving", subTaskIds: ["move_7"] }, // Transport
   { key: "decorating", taskType: "Event Setup", subTaskIds: ["event_3"] }, // Decoration

@@ -68,9 +68,7 @@ export default function UserCard({
             />
           )}
 
-          {/* Founder Badge for the task poster — resolved from the
-              authoritative postRequest.userId, since the embedded user
-              snapshot's founder fields can be stale. */}
+          
           <FounderBadgeById
             userId={postRequest?.userId || postRequest?.user?.userId}
             size={RFPercentage(2.6)}

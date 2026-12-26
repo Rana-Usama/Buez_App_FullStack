@@ -24,19 +24,11 @@ export type ChristmasSlide = {
   title: string;
   description: string;
   lottie: any;
-  /** Small pill above the title, e.g. "Help is the best gift". */
   tag?: string;
-  /** Pill colour: pine (default) or gold, e.g. the Founder badge. */
   tagTone?: "pine" | "gold";
-  /**
-   * Play the intro once, then loop only [loopFrom, loopTo]. Used when frame 0
-   * is empty (build-in intro) so the loop doesn't blink every cycle.
-   */
   loopFrom?: number;
   loopTo?: number;
-  /** width / height of the Lottie composition. Defaults to 1 (square). */
   aspectRatio?: number;
-  /** Span the full screen width (ignores the side padding), e.g. wide scenes. */
   fullBleed?: boolean;
 };
 
@@ -74,8 +66,7 @@ const SlideLottie: React.FC<{
   const isFirstRun = useRef(true);
   const segmented = slide.loopFrom != null && slide.loopTo != null;
 
-  // Every slide stays mounted (parsed once, images decoded once), so switching
-  // slides never waits on a fresh Lottie load. Only the visible one plays.
+
   useEffect(() => {
     activeRef.current = active;
     if (isFirstRun.current) {
@@ -108,10 +99,7 @@ const SlideLottie: React.FC<{
   );
 };
 
-/**
- * Christmas layout for the onboarding carousel. Purely presentational: slide
- * data, navigation and the "onboard" flag stay in screens/Onboarding.tsx.
- */
+
 const ChristmasOnboarding: React.FC<Props> = ({
   slides,
   activeIndex,
@@ -181,16 +169,9 @@ const ChristmasOnboarding: React.FC<Props> = ({
         };
         return style;
       }),
-    // Only the slide COUNT matters; the parent rebuilds `slides` every render
-    // and fresh interpolations mid-animation would stop it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [slides.length, position, width],
   );
 
-  // ── Copy: fade out → swap → title types letter by letter → typing dots →
-  //    description types letter by letter ──
-  // Native-driver notes: the copy style is built once (fresh interpolations
-  // mid-animation stop it) and the animated wrapper is never unmounted.
   const [copy, setCopy] = useState<{ index: number; phase: CopyPhase }>({
     index: activeIndex,
     phase: "title",
@@ -230,11 +211,10 @@ const ChristmasOnboarding: React.FC<Props> = ({
     }).start();
   };
 
-  // Step changed → fade the current copy out, then swap and restart typing.
   useEffect(() => {
-    const id = ++transitionId.current; // cancels any pending swap
+    const id = ++transitionId.current; 
     if (activeIndex === copy.index) {
-      fadeCopyIn(); // quick back-and-forth landed on the copy already shown
+      fadeCopyIn(); 
       return;
     }
     copyAnim.stopAnimation();
@@ -248,21 +228,16 @@ const ChristmasOnboarding: React.FC<Props> = ({
         setCopy({ index: activeIndex, phase: "title" });
       }
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex]);
 
-  // New copy rendered → fade its block (tag pill) in while the title types.
   useEffect(() => {
     fadeCopyIn();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [textIndex]);
 
-  // Typing dots between title and description.
   useEffect(() => {
     if (copy.phase !== "dots") return;
     const timer = setTimeout(() => advance(copy.index, "desc"), TYPING_DOTS_MS);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [copy]);
 
   const advance = (index: number, phase: CopyPhase) =>

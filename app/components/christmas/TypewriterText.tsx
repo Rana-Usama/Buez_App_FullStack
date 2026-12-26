@@ -3,22 +3,13 @@ import { StyleProp, Text, TextStyle } from "react-native";
 
 type Props = {
   text: string;
-  /** Start typing when true; while false nothing is visible (space is kept). */
   play: boolean;
-  /** Milliseconds per character. */
   charDelay: number;
-  /** Show the whole text at once (e.g. Reduce Motion). */
   instant?: boolean;
   onDone?: () => void;
   style?: StyleProp<TextStyle>;
 };
 
-/**
- * Types `text` out character by character. The not-yet-typed part is rendered
- * transparent, so the final line wrapping and height are reserved from the
- * start — nothing around it moves while it types. Only this component
- * re-renders on each tick.
- */
 const TypewriterText: React.FC<Props> = ({
   text,
   play,

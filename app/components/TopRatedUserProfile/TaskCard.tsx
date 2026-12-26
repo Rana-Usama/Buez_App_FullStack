@@ -23,9 +23,7 @@ export default function TaskCard({
         backgroundColor:
           theme.mode === "dark" ? Colors.whiteAlpha04 : Colors.white,
         borderColor:
-          theme.mode === "dark"
-            ? Colors.whiteAlpha10
-            : Colors.slateAlpha08,
+          theme.mode === "dark" ? Colors.whiteAlpha10 : Colors.slateAlpha08,
       }}
     >
       <Image
@@ -57,13 +55,8 @@ export default function TaskCard({
             : ""}
         </Text>
       </View>
-      <View
-        style={styles.view2}
-      >
-        <Text
-          numberOfLines={1}
-          style={styles.text}
-        >
+      <View style={styles.view2}>
+        <Text numberOfLines={1} style={styles.text}>
           {translatedTaskType ?? item.taskDetails.taskType}
         </Text>
       </View>
@@ -75,22 +68,22 @@ const styles = StyleSheet.create({
   image: { width: "100%", height: RFPercentage(20) },
   view: { padding: RFPercentage(2) },
   view2: {
-          backgroundColor: Colors.slateAlpha55,
-          borderWidth: 1,
-          borderColor: Colors.whiteAlpha22,
-          paddingVertical: RFPercentage(0.6),
-          paddingHorizontal: RFPercentage(1.4),
-          maxWidth: "60%",
-          borderRadius: RFPercentage(100),
-          alignItems: "center",
-          justifyContent: "center",
-          position: "absolute",
-          top: RFPercentage(1),
-          right: RFPercentage(1),
-        },
+    backgroundColor: Colors.slateAlpha55,
+    borderWidth: 1,
+    borderColor: Colors.whiteAlpha22,
+    paddingVertical: RFPercentage(0.6),
+    paddingHorizontal: RFPercentage(1.4),
+    maxWidth: "60%",
+    borderRadius: RFPercentage(100),
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    top: RFPercentage(1),
+    right: RFPercentage(1),
+  },
   text: {
-            fontSize: RFPercentage(1.3),
-            color: Colors.white,
-            fontFamily: "Poppins_600SemiBold",
-          },
+    fontSize: RFPercentage(1.3),
+    color: Colors.white,
+    fontFamily: "Poppins_600SemiBold",
+  },
 });

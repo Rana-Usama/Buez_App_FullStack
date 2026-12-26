@@ -3,14 +3,6 @@ import { Task } from "../../types/home.types";
 
 export type HolidayIdeaKey = "idea1" | "idea2" | "idea3" | "idea4";
 
-/**
- * Home "Holiday help ideas". Requests have no holiday category, so each idea
- * matches by keyword: a word in the request (title, description, type or
- * sub-tasks) that STARTS with one of the stems ("=word" = whole word only,
- * for short stems like "fir" that would otherwise hit "first"). Stems cover en / de / Swiss
- * German / fr / it / es and are matched per word, so "tree" doesn't hit
- * "street" while "Weihnachtsbaumtransport" still hits "weihnachtsbaum".
- */
 export const HOLIDAY_IDEAS: {
   key: HolidayIdeaKey;
   dot: string;

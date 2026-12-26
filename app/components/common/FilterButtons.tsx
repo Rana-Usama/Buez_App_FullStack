@@ -30,9 +30,6 @@ const FilterButtons: React.FC<FilterButtonsProps> = ({
   onFilterPress,
   theme,
 }) => {
-  // ── NEUTRAL CATEGORY COLORS ──
-  // All categories share a single neutral, theme-driven palette to stay
-  // consistent with the design system. Active state uses filterActiveGradient.
   const neutralCategoryColors = useMemo(
     () => ({
       backgroundColor: theme.lightWhite,

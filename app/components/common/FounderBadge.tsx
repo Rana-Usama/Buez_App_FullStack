@@ -17,27 +17,12 @@ import Colors from "../../config/Colors";
 const GOLD = Colors.orange5;
 
 interface FounderBadgeProps {
-  /**
-   * "avatar" — the badge icon, meant to be overlaid on a profile picture.
-   * "pill"   — a labelled chip ("Founder #12"), meant for info sections.
-   */
   variant?: "avatar" | "pill";
-  /** Icon size (avatar variant). Defaults to RFPercentage(6). */
   size?: number;
-  /** Optional user record; defaults to the signed-in user from context. */
   user?: any;
   style?: StyleProp<ViewStyle>;
 }
 
-/**
- * Permanent Founder Badge.
- *
- * Renders ONLY from `hasFounderBadge` (i.e. `isFounder === true`). It has no
- * knowledge of subscriptions, trial expiry, or `founderStatus` — once awarded
- * to one of the first 100 founders, it is never removed by any lifecycle
- * change. Premium access is a separate concern (`isFounderActive` /
- * `isSubscribed`) and must never gate this component.
- */
 const FounderBadge: React.FC<FounderBadgeProps> = ({
   variant = "avatar",
   size,

@@ -58,11 +58,6 @@ export const useReferralSummary = () => {
   };
 };
 
-/**
- * Home-screen onboarding: applies a stored code (invite link / signup form),
- * otherwise asks new accounts once for a referral code. After the question is
- * answered, or the account can no longer use a code, it never calls again.
- */
 export const useReferralOnboarding = () => {
   const [promptVisible, setPromptVisible] = useState(false);
   const checked = useRef(false);

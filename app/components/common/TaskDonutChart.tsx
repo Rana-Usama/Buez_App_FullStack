@@ -22,11 +22,6 @@ type Props = {
   trackColor?: string;
 };
 
-/**
- * Lightweight, dependency-light donut chart built on react-native-svg.
- * Segments are drawn as arcs via strokeDasharray; the ring starts at 12 o'clock.
- * Fully theme-driven — all colours are passed in by the caller.
- */
 const TaskDonutChart = ({
   segments,
   total,

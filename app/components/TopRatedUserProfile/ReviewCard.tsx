@@ -24,10 +24,7 @@ const Stars = ({ rating, size }: { rating: number; size: number }) => (
   </View>
 );
 
-// Renders ONE card per reviewer. `group` = { reviewer, reviews[] } — the
-// reviewer's profile (avatar, name, rating) is shown once; all of their
-// reviews are listed beneath it in the existing sort order. A reviewer with
-// a single review renders exactly as before.
+
 export default function ReviewCard({
   group,
   translatedMap = {},

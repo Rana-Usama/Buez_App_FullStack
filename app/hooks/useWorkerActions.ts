@@ -87,10 +87,6 @@ export const useWorkerActions = ({
       const taskDocRef = doc(db, FIRESTORE_COLLECTIONS.TASK_REQUESTS, taskId);
 
       const updatedApplied = appliedWorkers.filter((w) => w.userId !== worker.userId);
-
-      // Guard: a helper who deleted their account must never be confirmable
-      // (covers stale applicants lists and old application notifications).
-      // Prune them from the task and abort.
       if (await isUserDeleted(worker.userId)) {
         try {
           await updateDoc(taskDocRef, {
@@ -115,20 +111,12 @@ export const useWorkerActions = ({
         confirmedBy: currentUserId,
       };
       const updatedConfirmed = [...confirmedWorkers, confirmationData];
-
-      // Single-helper requests (numberOfWorkers <= 1): confirming the chosen
-      // applicant also marks the task assigned via `acceptedBy` (so it leaves
-      // the home feed and downstream completion/review flows keep working),
-      // and we keep a 1:1 chat (no group chat).
       const isSingle = (taskData.numberOfWorkers || 1) <= 1;
 
       const updatePayload: any = {
         appliedWorkers: updatedApplied,
         appliedWorkerIds: arrayRemove(worker.userId),
         confirmedWorkers: updatedConfirmed,
-        // Queryable mirror of confirmedWorkers (the array itself can't be
-        // queried by userId) — lets account deletion reliably find every
-        // task a user is a confirmed helper on, single-helper or bulk.
         confirmedWorkerIds: arrayUnion(worker.userId),
       };
       if (isSingle) {
@@ -203,16 +191,10 @@ export const useWorkerActions = ({
 
       const updatedConfirmed = confirmedWorkers.filter((w) => w.userId !== worker.userId);
       const updatedApplied = [...appliedWorkers, worker];
-
-      // Single-helper: removing the confirmed helper un-assigns the task
-      // (clear acceptedBy so it returns to the feed); no group chat to update.
       const isSingle = (taskData.numberOfWorkers || 1) <= 1;
 
       const updatePayload: any = {
         appliedWorkers: updatedApplied,
-        // Worker moves back to "applied" — restore it in the queryable
-        // mirror too (was missing before, leaving this array stale after an
-        // un-confirm).
         appliedWorkerIds: arrayUnion(worker.userId),
         confirmedWorkers: updatedConfirmed,
         confirmedWorkerIds: arrayRemove(worker.userId),

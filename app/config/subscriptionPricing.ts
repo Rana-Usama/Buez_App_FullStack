@@ -1,58 +1,3 @@
-/**
- * Single source of truth for subscription display pricing.
- *
- * Used by SubscriptionV2, Subscription, UpgradePlan and CancelSubscription so
- * every screen shows identical numbers. Keep these values in sync with the
- * Stripe price objects (Buez-Server/stripe-config.js):
- *
- *  - Monthly base: $7.90 / €7.90 / CHF 7.90 per month.
- *  - Intro offer: a Stripe coupon takes 4.00 (billing currency) off the first
- *    3 monthly cycles → $3.90/month, then the base price ($7.90) automatically
- *    from cycle 4. INTRO_DISCOUNT mirrors that coupon for display only.
- *  - Yearly: $79 / €79 / CHF 79 per year.
- *
- * ── TWO YEARLY-SAVINGS BASELINES: THIS IS DELIBERATE ──────────────────────
- *
- * The yearly plan is advertised against two different monthly baselines,
- * because "what you'd pay instead" genuinely differs by audience. Do not
- * "fix" the inconsistency by pointing both screens at one helper — pick the
- * helper that matches who is looking at the screen.
- *
- *  getYearlySavings()        → baseline standardMonthly × 12 = $94.80
- *                              → "Save 17%", "You save $15.80 per year"
- *    Used by pre-purchase screens (SubscriptionV2, Subscription). The viewer
- *    has not consumed the intro offer yet; over any steady-state year the
- *    monthly plan costs them the full $94.80, so that is the honest
- *    comparison and the honest struck-through price.
- *
- *  getForwardYearMonthlyCost() → baseline scales with the promo cycles the
- *                                subscriber has LEFT (see table below)
- *    Used by UpgradePlan, which is only reachable by an existing monthly
- *    subscriber. Their real alternative to upgrading is the next 12 months on
- *    monthly, which still includes whatever promotional cycles remain — so
- *    the baseline (and therefore the saving) moves as the promo is consumed:
- *
- *        cycle | promo left | next 12 months | savings | badge
- *          1   |     3      |     $82.80     |  $3.80  |  5%
- *          2   |     2      |     $86.80     |  $7.80  |  9%
- *          3   |     1      |     $90.80     | $11.80  | 13%
- *          4+  |     0      |     $94.80     | $15.80  | 17%
- *
- *    Note the endpoint: once the promo is used up the baseline IS
- *    standardMonthly × 12, so a post-promo subscriber sees exactly the same
- *    17% / $15.80 / $94.80 that SubscriptionV2 shows. These are not two
- *    unrelated numbers — they are the two ends of one formula.
- *
- * Consequence to keep in mind: a user who signs up and later opens
- * UpgradePlan sees "Save 17%" become "Save 5%", then climb back to 17% as
- * their promo runs out. That is expected, not a bug. If product ever wants one
- * fixed number everywhere, that is a deliberate product decision about which
- * claim to make — not a refactor.
- *
- * getFirstYearMonthlyCost() is the cycle-1 case of the forward baseline, kept
- * as the fallback for when subscriptionStart is unknown.
- */
-
 export type PlanCurrency = "USD" | "EUR" | "CHF";
 
 export type PlanId = "monthly" | "yearly";
@@ -65,10 +10,6 @@ export const SUBSCRIPTION_PRICES: Record<
   yearly: { USD: 79, EUR: 79, CHF: 79 },
 };
 
-/**
- * Amount the intro coupon takes off each of the first INTRO_MONTHS cycles.
- * 7.90 - 4.00 = 3.90 → the promotional price new users are billed.
- */
 export const INTRO_DISCOUNT = 4.0;
 
 /** Number of discounted monthly billing cycles. */
@@ -90,25 +31,9 @@ export const getPlanAmount = (planId: PlanId, currency: string): number =>
 export const getIntroMonthlyAmount = (currency: string): number =>
   roundToCents(Math.max(getPlanAmount("monthly", currency) - INTRO_DISCOUNT, 0));
 
-/**
- * What a year would cost paying the regular monthly price every month
- * (no yearly discount applied) — i.e. the "original price" shown struck
- * through next to the yearly plan on the PRE-PURCHASE screens.
- *
- * Pairs with getYearlySavings(). See the "two yearly-savings baselines" note
- * at the top of this file before reusing it on a post-purchase screen.
- */
 export const getRegularYearlyEquivalent = (currency: string): number =>
   getPlanAmount("monthly", currency) * 12;
 
-/**
- * What the FIRST year on the monthly plan costs: INTRO_MONTHS cycles at the
- * promotional price, then the standard price for the remaining cycles.
- *
- * This is the cycle-1 case of getForwardYearMonthlyCost(), which is what
- * UpgradePlan actually uses. Kept as the fallback for when subscriptionStart
- * is unknown, and for anywhere that genuinely means "a new user's first year".
- */
 export const getFirstYearMonthlyCost = (currency: string): number => {
   const standard = getPlanAmount("monthly", currency);
   const intro = getIntroMonthlyAmount(currency);
@@ -117,15 +42,6 @@ export const getFirstYearMonthlyCost = (currency: string): number => {
   );
 };
 
-/**
- * Savings from choosing the yearly plan over paying the regular monthly price
- * for 12 months, as an absolute amount and a percentage.
- *
- * The PRE-PURCHASE baseline — used by SubscriptionV2 / Subscription and by
- * CancelSubscription's yearly savings badge. UpgradePlan deliberately uses
- * getFirstYearMonthlyCost() instead; see the "two yearly-savings baselines"
- * note at the top of this file.
- */
 export const getYearlySavings = (
   currency: string,
 ): { amount: number; percentage: number } => {
@@ -136,11 +52,6 @@ export const getYearlySavings = (
   return { amount, percentage };
 };
 
-/**
- * Normalises the several shapes a subscription date can arrive in: a
- * Firestore Timestamp ({ seconds }), an ISO string, an epoch number or an
- * already-parsed Date. Returns null when the value is missing/unparseable.
- */
 export const parseSubscriptionDate = (value: any): Date | null => {
   if (!value) return null;
   if (value instanceof Date) {
@@ -177,10 +88,6 @@ const addMonths = (date: Date, months: number): Date => {
   return result;
 };
 
-/**
- * When the promotional pricing stops applying — i.e. the start of the first
- * cycle billed at the standard price. Null when the start date is unknown.
- */
 export const getIntroPeriodEnd = (subscriptionStart: any): Date | null => {
   const start = parseSubscriptionDate(subscriptionStart);
   return start ? addMonths(start, INTRO_MONTHS) : null;
@@ -195,14 +102,6 @@ export const isWithinIntroPeriod = (
   return introEnd ? at.getTime() < introEnd.getTime() : false;
 };
 
-/**
- * How many promotional cycles the subscriber has NOT yet consumed, counted the
- * same way Stripe advances a billing anchor (month-end clamped via addMonths,
- * so a Jan 31 start bills Feb 28 as cycle 2).
- *
- * Returns null when subscriptionStart is unknown — callers should fall back to
- * the first-year figures rather than assuming a stage.
- */
 export const getRemainingIntroCycles = (
   subscriptionStart: any,
   at: Date = new Date(),
@@ -220,18 +119,6 @@ export const getRemainingIntroCycles = (
   return Math.max(INTRO_MONTHS - elapsed, 0);
 };
 
-/**
- * Cost of the NEXT 12 months on the monthly plan for this specific subscriber:
- * their remaining promotional cycles at the intro price, the rest at the
- * standard price. This is the honest "what you'd pay instead" figure for an
- * upgrade prompt, because it moves as the promo is consumed.
- *
- * Endpoints (see the note at the top of this file):
- *  - 3 promo cycles left (brand new)  → getFirstYearMonthlyCost()  = $82.80
- *  - 0 promo cycles left (post-promo) → getRegularYearlyEquivalent() = $94.80
- *
- * Falls back to getFirstYearMonthlyCost() when subscriptionStart is unknown.
- */
 export const getForwardYearMonthlyCost = (
   currency: string,
   subscriptionStart: any,
@@ -246,14 +133,6 @@ export const getForwardYearMonthlyCost = (
   return roundToCents(intro * introCycles + standard * (12 - introCycles));
 };
 
-/**
- * Savings from switching this subscriber to yearly, measured against their own
- * next 12 months on monthly (getForwardYearMonthlyCost). The POST-PURCHASE
- * counterpart to getYearlySavings() — see the note at the top of this file.
- *
- * `monthlyBaseline` is returned alongside so the caller can render it as the
- * struck-through "original" price without recomputing it.
- */
 export const getForwardYearlySavings = (
   currency: string,
   subscriptionStart: any,
@@ -303,19 +182,6 @@ export type MonthlyPricingInfo = {
   introEndsAt: Date | null;
 };
 
-/**
- * Resolves which subscription stage the user is in, so screens can show the
- * price actually being charged instead of always the standard one.
- *
- * Resolution order:
- *  1. `amountPaid` from the Stripe webhook — the most authoritative signal.
- *  2. `subscriptionStart` + INTRO_MONTHS — used when the webhook hasn't
- *     written an amount yet (older subscriptions, offline writes), which is
- *     why intro users no longer fall back to the standard price.
- *
- * Yearly plans are never on the monthly intro offer, so they short-circuit to
- * the standard monthly figures with isIntroPricing = false.
- */
 export const resolveMonthlyPricing = ({
   planType,
   subscriptionStart,

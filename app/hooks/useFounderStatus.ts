@@ -5,14 +5,6 @@ import {
   getFounderStatuses,
 } from "../services/FounderStatus.service";
 
-/**
- * Resolves founder status for a list of user ids so surfaces that only hold a
- * denormalized user snapshot (no `isFounder`) can still show the badge.
- *
- * Backed by a shared session cache, so passing the same ids from several
- * screens costs one read per unique user in total. Already-cached ids are
- * returned on the FIRST render (no flash of missing badge on re-visit).
- */
 export const useFounderStatuses = (
   userIds: (string | null | undefined)[],
 ): Record<string, FounderBadgeInfo> => {

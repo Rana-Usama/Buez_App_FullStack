@@ -11,10 +11,6 @@ import { formatBoostEnd } from "./boost";
 
 const BOOST_HOURS = 24;
 
-/**
- * True once the user has had a Post Boost credit while the screen is open.
- * Latched, so the tile stays (showing "Boosted") after the last credit is spent.
- */
 export const useShowBoostTile = () => {
   const credits = useBoostCredits();
   const [show, setShow] = useState(false);
@@ -24,11 +20,6 @@ export const useShowBoostTile = () => {
   return show;
 };
 
-/**
- * "Boost" action tile for the post-success screen (sits next to the Share
- * tile). Rendered by the screen only while the user has a Post Boost credit;
- * after boosting it stays visible and shows until when.
- */
 const BoostTile: React.FC<{ postId: string; style?: object }> = ({ postId, style }) => {
   const { t, i18n } = useTranslation();
   const [boosting, setBoosting] = useState(false);

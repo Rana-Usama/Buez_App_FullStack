@@ -50,18 +50,10 @@ function CancelSubscription({ navigation }: any) {
     userData?.planType || userData?.subscription?.planInterval || "monthly"; // Default to monthly if not specified
   const isYearlyPlan = currentPlan === "yearly";
   const isCancelled = !!userData?.isCancelled;
-  // Christmas Yearly is its own plan (planType "christmasYearly"), separate
-  // from the regular yearly plan.
   const isChristmasYearly = isChristmasYearlyPlan(userData);
 
   const locale = Localization.locale;
   const userCurrency = getCurrencyFromLocale(locale);
-
-  // Which subscription stage the user is actually in. resolveMonthlyPricing
-  // prefers the amount Stripe billed (subscription.amountPaid, written by the
-  // webhook) and falls back to subscriptionStart + INTRO_MONTHS, so a user
-  // inside the promotional window is never shown the standard price just
-  // because the webhook amount hasn't landed yet.
   const monthlyPricing = resolveMonthlyPricing({
     planType: currentPlan,
     subscriptionStart: userData?.subscriptionStart,
@@ -72,8 +64,6 @@ function CancelSubscription({ navigation }: any) {
 
   const isOnIntroPricing = !isYearlyPlan && monthlyPricing.isIntroPricing;
 
-  // Yearly keeps its own base price; monthly uses the resolved current amount
-  // (promotional $3.90 during the first 3 cycles, standard $7.90 after).
   const displayedAmount = isYearlyPlan
     ? getPlanAmount("yearly", userCurrency)
     : monthlyPricing.currentAmount;
@@ -139,9 +129,6 @@ function CancelSubscription({ navigation }: any) {
         try {
           await updateDoc(userRef, {
             isCancelled: true,
-            // Keep the stored expiration in sync with what Stripe
-            // actually returns for this cancellation, so the date shown
-            // on this screen always matches the latest backend data.
             ...(currentPeriodEnd
               ? { subscriptionEnd: currentPeriodEnd }
               : {}),
@@ -174,19 +161,11 @@ function CancelSubscription({ navigation }: any) {
     }
   };
 
-  // Yearly savings percentage — derived from the centralized pricing config
-  // (SUBSCRIPTION_PRICES via getYearlySavings), the same single source of
-  // truth SubscriptionV2 uses, so it's always correct for the user's
-  // currency and needs no hardcoded number here.
   const { percentage: savingsPercentage } = getYearlySavings(userCurrency);
   const savingsLabel = t("cancelSubscription.savingLabel", {
     percent: Math.round(savingsPercentage),
   });
 
-  // Renewal / expiration date, from the backend-provided subscriptionEnd
-  // (Stripe's currentPeriodEnd, kept in sync by the cancel flow and the
-  // subscription webhook). A still-renewing subscription shows when it
-  // next bills; a cancelled-but-not-yet-expired one shows when access ends.
   const subscriptionEndDate = parseSubscriptionDate(userData?.subscriptionEnd);
   const formattedSubscriptionEndDate = subscriptionEndDate
     ? subscriptionEndDate.toLocaleDateString(i18n.language, {
@@ -196,9 +175,6 @@ function CancelSubscription({ navigation }: any) {
       })
     : null;
 
-  // Cancelled subscriptions stay usable until the paid period runs out, so
-  // the banner states that plainly. With no synced end date yet, fall back to
-  // the generic "end of your current billing period" wording.
   const cancelledBannerMessage = formattedSubscriptionEndDate
     ? t("cancelSubscription.cancelledBannerMessage", {
         date: formattedSubscriptionEndDate,
@@ -247,8 +223,6 @@ function CancelSubscription({ navigation }: any) {
       >
         {userData?.planType && userData?.planType !== "free" ? (
           <>
-            {/* Cancelled: state it up front — premium stays on until the
-                already-paid period ends, and there is no further charge. */}
             {isCancelled && (
               <View
                 style={[
@@ -335,10 +309,6 @@ function CancelSubscription({ navigation }: any) {
                     >
                       {currentPlanDetails?.title}
                     </Text>
-
-                    {/* Promotional stage: label the big figure as the price the
-                    user is paying right now, so it reads unambiguously
-                    against the standard price shown underneath. */}
                     {isOnIntroPricing && (
                       <View
                         style={[
@@ -387,9 +357,6 @@ function CancelSubscription({ navigation }: any) {
                         })}
                       </Text>
                     )}
-
-                    {/* Renews on <date> while active, or expires on <date> once
-                    cancelled — both from the backend-synced subscriptionEnd. */}
                     {billingDateLabel && (
                       <Text
                         style={[styles.renewalNote, { color: theme.darkGrey }]}
@@ -458,9 +425,6 @@ function CancelSubscription({ navigation }: any) {
                       </>
                     )}
                   </View>
-
-                  {/* Cancellation Info — pre-cancellation guidance only; after
-                  cancelling, the banner above already says what happens. */}
                   {!isCancelled && (
                     <View
                       style={[
@@ -504,9 +468,6 @@ function CancelSubscription({ navigation }: any) {
                     <Image style={styles.starIconRight} source={Icons.stars} />
                   </View>
                 </View>
-
-                {/* Already cancelled and just riding out the paid period — no
-                further action to take, so there's nothing to confirm. */}
                 {!isCancelled && (
                   <View style={styles.buttonContainer}>
                     <MyAppButton

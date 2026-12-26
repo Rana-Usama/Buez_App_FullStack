@@ -15,11 +15,6 @@ import { navigate } from "../router/navigationRef";
 
 let applying = false;
 
-/**
- * Applies a stored referral code (from an invite link or the signup form) for
- * the signed-in user and shows the outcome. Returns true when a code was
- * applied. Safe to call often: it is a no-op without a stored code.
- */
 export const applyPendingReferralWithFeedback = async (
   fromLink = false,
 ): Promise<boolean> => {
@@ -60,12 +55,6 @@ export const applyPendingReferralWithFeedback = async (
   }
 };
 
-/**
- * Listens for invite links (buez://invite/CODE, https://<server>/invite/CODE).
- * The code is stored first; a signed-in user gets it applied right away,
- * anyone else on their first visit to Home after signing up (see
- * useReferralOnboarding). Mounted once in App.tsx.
- */
 export const useReferralInvites = () => {
   const handled = useRef<string | null>(null);
 

@@ -72,11 +72,6 @@ const Stack = createNativeStackNavigator();
 
 const StackNavigator = () => {
   const { theme } = useAppTheme();
-
-  // Navigator/screen container colours follow the app theme. Without this,
-  // React Navigation's light default sits behind every screen and shows
-  // through as a white strip under the translucent status bar (during
-  // transitions or before a screen paints) in dark mode.
   const navigationTheme = useMemo<NavigationTheme>(() => {
     const base = theme.mode === "dark" ? DarkTheme : DefaultTheme;
     return {
@@ -97,10 +92,6 @@ const StackNavigator = () => {
     return unsubscribe;
   }, []);
 
-  // Globally disable the Android hardware/gesture back button. Returning true
-  // swallows every hardware back press app-wide so it never pops the stack or
-  // exits the app. The iOS swipe-back gesture is disabled via screenOptions
-  // (gestureEnabled: false) below.
   useEffect(() => {
     const subscription = BackHandler.addEventListener(
       "hardwareBackPress",
@@ -128,18 +119,9 @@ const StackNavigator = () => {
         initialRouteName={"Decider"}
         screenOptions={{
           headerShown: false,
-          // Disable the iOS edge swipe-back gesture across all screens.
           gestureEnabled: false,
           animation: "slide_from_right",
-          // Screens draw under a translucent status bar (each renders its own
-          // <StatusBar translucent />). Tell native-stack the same so it does
-          // not reserve/offset status-bar space during transitions — that
-          // offset is what made the outgoing screen "drop down" before the
-          // next screen slid in.
           statusBarTranslucent: true,
-          // NOTE: `statusBarColor` was removed here — native-stack v7 reads
-          // `statusBarBackgroundColor` instead, so the old key was silently
-          // ignored at runtime. Dropping it changes nothing visually.
         }}
       >
         {/* Auth + Onboarding */}

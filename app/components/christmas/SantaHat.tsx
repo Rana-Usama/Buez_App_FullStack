@@ -4,17 +4,11 @@ import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { ChristmasColors } from "../../config/christmas";
 
 type Props = {
-  /** Outer size of the avatar the hat sits on (incl. ring/border). */
   avatarSize: number;
 };
 
 const RATIO = 96 / 120; // viewBox h / w
 
-/**
- * Santa hat that sits tilted on top of a round avatar. Render it inside the
- * avatar's (position: relative) wrapper, after the image. It overhangs the
- * avatar's top by ~0.4 × avatarSize, so give the wrapper that much room.
- */
 const SantaHat: React.FC<Props> = ({ avatarSize }) => {
   const width = avatarSize;
   return (

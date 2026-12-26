@@ -13,13 +13,6 @@ type Props = { size: number };
 
 const STAR = "M12 1l3.1 6.4 7 1-5.1 5 1.2 7L12 17.1 5.8 20.4l1.2-7-5.1-5 7-1z";
 
-/**
- * Animated open gift for the Christmas purchase-success screen:
- * entrance — box pops in, lid springs open, star bursts out;
- * loop — lid bobs, star floats, small stars twinkle, confetti drifts.
- * Native driver only; all interpolations are built once (see the
- * native-driver notes in ChristmasOnboarding). Still pose with Reduce Motion.
- */
 const AnimatedGift: React.FC<Props> = ({ size }) => {
   const enter = useRef(new Animated.Value(0)).current; // box + star pop
   const open = useRef(new Animated.Value(0)).current; // lid opening

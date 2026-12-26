@@ -17,9 +17,6 @@ import { useAppTheme } from "../../contexts/themeContext";
 interface NavProps {
   title: string;
   showBack?: boolean;
-  // Optional override for the back button — defaults to navigation.goBack().
-  // Use this when a screen needs Back to land on a specific route instead
-  // (e.g. always going Home) rather than just popping the stack.
   onBack?: () => void;
 }
 

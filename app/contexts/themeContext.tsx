@@ -24,16 +24,8 @@ export const ThemeContext = createContext<ThemeContextType>({
   toggleTheme: () => {},
 });
 
-/**
- * Pushes the in-app theme choice down to the native layer so OS-rendered UI
- * (keyboard, Alert dialogs, action sheets, date pickers, text selection menus,
- * WebView scrollbars) matches the JS theme. Without this the native chrome
- * stays light while the app renders dark.
- */
 const syncNativeAppearance = (mode: ThemeType["mode"]) => {
   Appearance.setColorScheme(mode === "dark" ? "dark" : "light");
-  // Native root view / window background — what shows behind screens while
-  // they mount or animate. Left at the default it stays white in dark mode.
   const rootBackground = mode === "dark" ? darkTheme.white : lightTheme.white;
   SystemUI.setBackgroundColorAsync(rootBackground).catch((error) => {
     console.warn("[theme] Failed to set root background colour", error);

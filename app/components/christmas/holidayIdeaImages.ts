@@ -4,11 +4,6 @@ import type { PostHolidayIdea } from "./ChristmasPostIdeasCard";
 
 const log = createLogger("HolidayIdeaImages");
 
-/**
- * Default photos for Post Request "Holiday ideas" when the user adds no photo.
- * URLs are stored on the post as-is (no upload), already sized like the
- * category defaults (w=800, q=60).
- */
 const unsplash = (id: string) =>
   `https://images.unsplash.com/photo-${id}?q=60&w=800&auto=format&fit=crop`;
 
@@ -54,11 +49,7 @@ const isReachable = async (url: string) => {
   }
 };
 
-/**
- * Random photo for the idea, checked with Image.prefetch so a dead link is
- * never saved on the post. Returns null when none loads; the caller then
- * falls back to the regular category image.
- */
+
 export const pickHolidayIdeaImage = async (
   key: PostHolidayIdea["key"],
 ): Promise<string | null> => {

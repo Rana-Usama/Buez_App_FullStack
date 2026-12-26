@@ -88,8 +88,6 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
 
   const cardGradient = getCardGradient();
 
-  // Theme-driven foreground palette so content stays legible on the
-  // light (light mode) vs muted-slate (dark mode) card surfaces.
   const c = darkMode
     ? {
         title: Colors.white,

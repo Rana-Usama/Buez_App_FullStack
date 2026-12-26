@@ -7,13 +7,8 @@ import {
   useSharedValue,
 } from "react-native-reanimated";
 
-/**
- * Provided (as `true`) by the drawer panel content so Lottie views inside it
- * know they live in the panel rather than in a screen behind the drawer.
- */
 export const DrawerPanelContext = createContext(false);
 
-// Drawer progress (0 = closed, 1 = open) within this margin counts as settled.
 const SETTLED_EPSILON = 0.001;
 
 const PHASE_NONE = -1;
@@ -21,17 +16,7 @@ const PHASE_CLOSED = 0;
 const PHASE_MOVING = 1;
 const PHASE_OPEN = 2;
 
-/**
- * Keeps looping Lottie animations from competing with the drawer slide.
- *
- * - Inside the drawer panel: plays only while the drawer is fully open
- *   (no rendering while it is off-screen or sliding).
- * - In a screen under the drawer: pauses while the drawer moves or is open.
- * - Outside any drawer: no-op, `autoPlay` behaves exactly as before.
- *
- * Driven by the drawer's UI-thread progress value, so it also covers swipe
- * gestures, and only crosses to JS when the phase actually changes.
- */
+
 export function useDrawerAwareLottie(
   lottieRef: RefObject<LottieView>,
   enabled: boolean,

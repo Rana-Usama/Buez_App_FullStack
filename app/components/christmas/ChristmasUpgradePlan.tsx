@@ -35,18 +35,10 @@ type Props = {
   onBack: () => void;
   loading: boolean;
   isDark: boolean;
-  /**
-   * Currency the subscriber is billed in (the upgrade keeps the
-   * subscription's currency). Falls back to the device-locale currency.
-   */
   billingCurrency?: string | null;
 };
 
-/**
- * Christmas layout for UpgradePlan (monthly → Christmas Yearly). Shown while
- * the campaign and the $59 deal run. Presentational: the Stripe flow stays in
- * the screen and is passed in as `onUpgrade`.
- */
+
 const ChristmasUpgradePlan: React.FC<Props> = ({
   monthlyPrice,
   onUpgrade,

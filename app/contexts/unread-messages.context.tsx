@@ -68,9 +68,6 @@ export const UnreadMessagesProvider: React.FC<{
     return unsubscribe;
   }, [userId]);
 
-  // ── Group Chat unread listener ────────────────────────────────────────────
-  // Listens to all groupChats where current user is a member via memberIds array.
-  // Reads unreadCounts.{userId} from each group doc and sums them up.
   useEffect(() => {
     if (!userId) {
       setGroupUnreadCount(0);

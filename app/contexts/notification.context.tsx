@@ -47,9 +47,6 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({
   const db = FIREBASE_DB;
 
   useEffect(() => {
-    // Holds the active Firestore listener so it can be torn down whenever the
-    // auth state changes (previously this was leaked, stacking a new listener
-    // on every token refresh / sign-in).
     let snapshotUnsub: (() => void) | null = null;
 
     const authUnsub = getAuth().onAuthStateChanged((user) => {

@@ -60,11 +60,6 @@ type Props = {
   onContinue: () => void;
 };
 
-/**
- * Christmas sold-out state for FounderIntro: Founder badge with a Christmas
- * tree behind it, and the Christmas pricing (yearly deal + monthly intro).
- * Presentational — the screen owns navigation and the intro flag.
- */
 const ChristmasFounderSoldOut: React.FC<Props> = ({ busy, onContinue }) => {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();

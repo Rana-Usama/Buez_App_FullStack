@@ -55,14 +55,9 @@ const FounderBanner: React.FC = () => {
     };
   }, [userData]);
 
-  // Not a founder → render nothing.
   if (!founder) return null;
-  // Founder plan converted into Christmas Yearly → they are a paying
-  // subscriber now; no "days left / expired" banner (badge stays elsewhere).
   if (founder.founderStatus === "converted") return null;
 
-  // Christmas: nudge founders toward the Christmas Yearly deal before their
-  // free days run out (or right after). Hidden for yearly subscribers.
   const plan =
     userData?.planType || userData?.subscription?.planInterval || "free";
   const showChristmasNudge =
