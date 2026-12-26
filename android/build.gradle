@@ -6,8 +6,8 @@ buildscript {
         minSdkVersion = Integer.parseInt(findProperty('android.minSdkVersion') ?: '24')
         compileSdkVersion = Integer.parseInt(findProperty('android.compileSdkVersion') ?: '36')
         targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '36')
-        kotlinVersion = findProperty('android.kotlinVersion') ?: '1.9.25'
-        ndkVersion = "26.1.10909125"
+        kotlinVersion = findProperty('android.kotlinVersion') ?: '2.0.21'
+        ndkVersion = "27.1.12297006"
     }
     repositories {
         google()
@@ -23,7 +23,26 @@ buildscript {
 
 apply plugin: "com.facebook.react.rootproject"
 
+// Google Play requires 16 KB page support. React Native 0.77 sets this flag for
+// :app only, so set it for every library that builds native code from source.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        subproject.android.defaultConfig.externalNativeBuild.cmake {
+            arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        }
+    }
+}
+
 allprojects {
+    // expo-image 2.0.x pins 3.0.2, whose prebuilt .so files are not 16 KB aligned.
+    configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == "com.github.penfeizhou.android.animation") {
+                details.useVersion("3.0.5")
+            }
+        }
+    }
+
     repositories {
         maven {
             // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
