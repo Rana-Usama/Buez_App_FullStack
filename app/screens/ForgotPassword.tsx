@@ -408,7 +408,7 @@ function ForgotPassword(props: any) {
         <Text
           style={[styles.subtitle, { color: isDark ? Colors.blue : Colors.desc }]}
         >
-          Enter your email and we'll send you a password reset link.
+          {t("forgetPassword.subtitle")}
         </Text>
 
         {/* Form card */}
@@ -453,7 +453,7 @@ function ForgotPassword(props: any) {
                     { color: isDark ? Colors.blue : Colors.desc },
                   ]}
                 >
-                  Email Address
+                  {t("forgetPassword.emailAddress")}
                 </Text>
 
                 <InputFieldNew
@@ -502,7 +502,7 @@ function ForgotPassword(props: any) {
                     style={styles.btn}
                   >
                     <Text style={styles.btnText} numberOfLines={1}>
-                      {loader ? "Sending…" : t("forgetPassword.txt2")}
+                      {loader ? t("forgetPassword.sending") : t("forgetPassword.txt2")}
                     </Text>
                    
                   </LinearGradient>
@@ -520,8 +520,8 @@ function ForgotPassword(props: any) {
                       { color: isDark ? Colors.blue : Colors.inputFieldPlaceholder },
                     ]}
                   >
-                    Remember your password?{" "}
-                    <Text style={[styles.backLink,{color: theme.mode === "dark" ? Colors.white : theme.primary }]}>Sign in</Text>
+                    {t("forgetPassword.remember")}{" "}
+                    <Text style={[styles.backLink,{color: theme.mode === "dark" ? Colors.white : theme.primary }]}>{t("forgetPassword.signIn")}</Text>
                   </Text>
                 </TouchableOpacity>
               </View>

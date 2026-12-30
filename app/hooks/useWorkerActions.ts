@@ -10,6 +10,7 @@ import {
 } from "../services/GroupChat.service";
 import { isUserDeleted } from "../services/User.service";
 import { sendPushToUser } from "../utils/pushNotify";
+import { getTaskTitle } from "../utils/taskLabels";
 import{ NOTIFICATION_TYPES, FIRESTORE_COLLECTIONS } from "../config/constants";
 
 interface UseWorkerActionsProps {
@@ -41,8 +42,10 @@ export const useWorkerActions = ({
     await sendPushToUser({
       userId: worker.userId,
       token: worker.token,
-      title: "🎉 Application Confirmed!",
-      body: `You have been confirmed for "${taskData?.taskType}" task`,
+      title: t("pushNotifications.applicationConfirmedTitle"),
+      body: t("pushNotifications.applicationConfirmedBody", {
+        task: getTaskTitle(taskData),
+      }),
       data: {
         type: NOTIFICATION_TYPES.CONFIRMATION,
         postId: taskId,
@@ -54,8 +57,10 @@ export const useWorkerActions = ({
     await sendPushToUser({
       userId: worker.userId,
       token: worker.token,
-      title: "Helper Status Updated",
-      body: `Your confirmation for task "${taskData?.taskType}" has been removed`,
+      title: t("pushNotifications.statusUpdatedTitle"),
+      body: t("pushNotifications.confirmationRemovedBody", {
+        task: getTaskTitle(taskData),
+      }),
       data: {
         type: NOTIFICATION_TYPES.REMOVAL,
         postId: taskId,

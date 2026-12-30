@@ -51,8 +51,8 @@ const AppleLoginButton = ({ navigation }: { navigation: any }) => {
     if (Platform.OS !== "ios") {
       Toast.show({
         type: "error",
-        text1: "Not supported",
-        text2: "Apple Sign-In is only available on iOS",
+        text1: t("auth.notSupported"),
+        text2: t("auth.appleIosOnly"),
       });
       return;
     }
@@ -60,8 +60,8 @@ const AppleLoginButton = ({ navigation }: { navigation: any }) => {
     if (!deviceId) {
       Toast.show({
         type: "info",
-        text1: "Device ID loading",
-        text2: "Please wait a moment before logging in.",
+        text1: t("auth.deviceLoadingTitle"),
+        text2: t("auth.deviceLoadingDesc"),
       });
       return;
     }
@@ -69,8 +69,8 @@ const AppleLoginButton = ({ navigation }: { navigation: any }) => {
     if (!appleAuth.isSupported) {
       Toast.show({
         type: "error",
-        text1: "Not supported",
-        text2: "Sign in with Apple requires iOS 13 or later.",
+        text1: t("auth.notSupported"),
+        text2: t("auth.appleIosVersion"),
       });
       return;
     }
@@ -234,13 +234,13 @@ const AppleLoginButton = ({ navigation }: { navigation: any }) => {
       let errorMessage = `${t("toast.login.four")}`;
 
       if (error.code === "auth/operation-not-allowed") {
-        errorMessage = "Apple Sign-In is not enabled in Firebase";
+        errorMessage = t("auth.appleDisabled");
       } else if (error.code === "auth/invalid-credential") {
-        errorMessage = "Invalid Apple credentials. Please try again.";
+        errorMessage = t("auth.appleInvalid");
       } else if (
         error.code === "auth/account-exists-with-different-credential"
       ) {
-        errorMessage = "Account already exists with different credentials";
+        errorMessage = t("auth.accountExists");
       }
 
       Toast.show({

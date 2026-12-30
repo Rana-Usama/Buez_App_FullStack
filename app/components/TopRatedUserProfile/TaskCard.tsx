@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import Colors from "../../config/Colors";
+import { getTaskTypeLabel } from "../../utils/taskLabels";
 
 export default function TaskCard({
   item,
@@ -57,7 +58,7 @@ export default function TaskCard({
       </View>
       <View style={styles.view2}>
         <Text numberOfLines={1} style={styles.text}>
-          {translatedTaskType ?? item.taskDetails.taskType}
+          {translatedTaskType ?? getTaskTypeLabel(item.taskDetails.taskType)}
         </Text>
       </View>
     </View>

@@ -12,6 +12,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useTranslation } from "react-i18next";
+import { getTaskTypeLabel } from "../../utils/taskLabels";
 import Toast from "react-native-toast-message";
 import Colors from "../../config/Colors";
 import { useAppTheme } from "../../contexts/themeContext";
@@ -97,7 +98,9 @@ const BoostPostPicker: React.FC<BoostPostPickerProps> = ({
   const renderItem = ({ item }: { item: ActivePost }) => {
     const boostedUntil = getBoostedUntilMs(item);
     const isBoosted = boostedUntil > Date.now();
-    const title = item.customTaskTitle || item.taskType || t("referral.boost.untitled");
+    const title = item.customTaskTitle ||
+      getTaskTypeLabel(item.taskType) ||
+      t("referral.boost.untitled");
     return (
       <View style={[styles.row, { borderColor: theme.border }]}>
         <View style={styles.rowText}>

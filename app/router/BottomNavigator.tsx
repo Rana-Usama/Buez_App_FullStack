@@ -415,7 +415,7 @@ const CustomDrawerContent = (props: any) => {
           <View style={styles.christmasHeaderBleed}>
             <ChristmasDrawerHeader
               width={DRAWER_WIDTH}
-              name={user?.userName || "Guest User"}
+              name={user?.userName || t("common.guestUser")}
               profileImage={user?.profileImage}
               planLabel={planLabel}
             />
@@ -463,7 +463,7 @@ const CustomDrawerContent = (props: any) => {
                   },
                 ]}
               >
-                {user?.userName || "Guest User"}
+                {user?.userName || t("common.guestUser")}
               </Text>
               <Text style={[styles.userEmail, { color: theme.heading }]}>
                 {user?.email || "guest@example.com"}

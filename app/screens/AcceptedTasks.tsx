@@ -33,6 +33,13 @@ import { useUser } from "../contexts/user.context";
 import { useLocation } from "../utils/useLocation";
 import { cachedTranslate } from "../utils/cachedTranslations";
 import {
+  getDurationLabel,
+  getTaskTitle,
+  toTaskType,
+  translateSubTasks,
+} from "../utils/taskLabels";
+import { getDateLocale } from "../utils/dateLocale";
+import {
   fetchActiveTasksFromFirebase,
   fetchAllConfirmedTasksAsWorker,
 } from "../services/Review.service";
@@ -53,16 +60,6 @@ import { Icons } from "../config/theme";
 import { getCachedData, setCachedData } from "../utils/screenDataCache";
 
 const { width: screenWidth } = Dimensions.get("window");
-
-const DURATION_LABELS: Record<string, string> = {
-  less_than_1: "< 1 hour",
-  "1_2_hours": "1-2 hours",
-  "2_4_hours": "2-4 hours",
-  "4_6_hours": "4-6 hours",
-  "6_8_hours": "6-8 hours",
-  full_day: "Full day",
-  multiple_days: "Multiple days",
-};
 
 export default function AcceptedTasks({ navigation }:any) {
   const { t } = useTranslation();
@@ -114,7 +111,9 @@ export default function AcceptedTasks({ navigation }:any) {
       const bulkConfirmedMapped = (confirmedWorkerTasks || []).map(
         (item: any) => ({
           ...item,
-          user: item.user || item.requester || { userName: "Unknown User" },
+          user: item.user || item.requester || {
+            userName: t("messages.unknownUser"),
+          },
           isWorkerConfirmed: true,
           workerStatus: "confirmed",
           isBulkRequest: true,
@@ -136,7 +135,8 @@ export default function AcceptedTasks({ navigation }:any) {
         activeOnly.map(async (item: any) => ({
           ...item,
           description: await cachedTranslate(item?.description || ""),
-          taskType: await cachedTranslate(item?.taskType || ""),
+          taskType: toTaskType(item?.taskType), // stored value, labelled in the UI
+          selectedSubTasks: await translateSubTasks(item?.selectedSubTasks),
           customTaskTitle: await cachedTranslate(item?.customTaskTitle || ""),
           otherCompensation: await cachedTranslate(
             item?.otherCompensation || "",
@@ -197,17 +197,10 @@ export default function AcceptedTasks({ navigation }:any) {
     }
   };
 
-  const getDurationLabel = (task: any) => {
-    if (task?.durationLabel) return task.durationLabel;
-    if (task?.estimatedDuration)
-      return DURATION_LABELS[task.estimatedDuration] || null;
-    return null;
-  };
-
   const formatScheduledDateTime = (task: any) => {
     if (!task?.scheduledDateTime) return null;
     const date = new Date(task.scheduledDateTime);
-    return date.toLocaleString("en-US", {
+    return date.toLocaleString(getDateLocale(), {
       weekday: "short",
       month: "short",
       day: "numeric",
@@ -363,9 +356,7 @@ export default function AcceptedTasks({ navigation }:any) {
             >
               <View style={styles.categoryBadge}>
                 <Text style={styles.categoryText} numberOfLines={1}>
-                  {cart?.taskType === "Other"
-                    ? cart.customTaskTitle
-                    : cart?.taskType}
+                  {getTaskTitle(cart)}
                 </Text>
               </View>
 
@@ -386,7 +377,7 @@ export default function AcceptedTasks({ navigation }:any) {
                 />
                 <Text style={styles.statusText}>
                   {isConfirmed
-                    ? t("offerDetail.confirmed") || "Confirmed"
+                    ? t("offerDetail.confirmed")
                     : t("myRequests.txt10")}
                 </Text>
               </View>
@@ -619,9 +610,7 @@ export default function AcceptedTasks({ navigation }:any) {
 
             <ShareButton
               jobId={cart.id}
-              jobTitle={
-                cart.taskType === "Other" ? cart.customTaskTitle : cart.taskType
-              }
+              jobTitle={getTaskTitle(cart)}
               jobDescription={cart.description}
               companyName="Buez"
               style={[

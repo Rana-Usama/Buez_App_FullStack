@@ -14,23 +14,21 @@ import * as SecureStore from "expo-secure-store";
 import Colors from "../config/Colors";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
-import { setCurrentLanguage } from "../utils/cachedTranslations";
 import CustomNav from "../components/common/CustomNav";
 
 type LanguageOption = {
-  label: string;
   native: string;
   code: string;
   flag: string;
 };
 
 const LANGUAGES: LanguageOption[] = [
-  { label: "Swiss German", native: "Schwiizerdütsch", code: "de-CH", flag: "🇨🇭" },
-  { label: "German", native: "Deutsch", code: "de-DE", flag: "🇩🇪" },
-  { label: "French", native: "Français", code: "fr", flag: "🇫🇷" },
-  { label: "Italian", native: "Italiano", code: "it", flag: "🇮🇹" },
-  { label: "Spanish", native: "Español", code: "es", flag: "🇪🇸" },
-  { label: "English", native: "English", code: "en", flag: "🇬🇧" },
+  { native: "Schwiizerdütsch", code: "de-CH", flag: "🇨🇭" },
+  { native: "Deutsch", code: "de-DE", flag: "🇩🇪" },
+  { native: "Français", code: "fr", flag: "🇫🇷" },
+  { native: "Italiano", code: "it", flag: "🇮🇹" },
+  { native: "Español", code: "es", flag: "🇪🇸" },
+  { native: "English", code: "en", flag: "🇬🇧" },
 ];
 
 function Language({ navigation }) {
@@ -46,7 +44,9 @@ function Language({ navigation }) {
         setSelectedCode(code);
         i18n.changeLanguage(code);
       } else {
-        const defaultCode = "en";
+        // Nothing saved yet: keep the language the app is already using
+        // (device language) instead of forcing English.
+        const defaultCode = i18n.language || "en";
         setSelectedCode(defaultCode);
         i18n.changeLanguage(defaultCode);
         await SecureStore.setItemAsync("appLanguage", defaultCode);
@@ -58,7 +58,6 @@ function Language({ navigation }) {
   const changeLanguage = async (code: string) => {
     setSelectedCode(code);
     i18n.changeLanguage(code);
-    setCurrentLanguage(code); // update cachedTranslate's current language
     await SecureStore.setItemAsync("appLanguage", code);
   };
 
@@ -127,7 +126,7 @@ function Language({ navigation }) {
                     ]}
                     numberOfLines={1}
                   >
-                    {lang.label}
+                    {t(`languages.${lang.code}`)}
                   </Text>
                   <Text
                     style={[styles.languageNative, { color: theme.detailsText }]}

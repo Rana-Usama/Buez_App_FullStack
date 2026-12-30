@@ -27,7 +27,25 @@
     "helpers": "aiutanti",
     "subTasks": "Sotto-attività",
     "scheduledDateTime": "Data e ora programmate",
-    "more": "in più"
+    "more": "in più",
+    "ok": "OK",
+    "goBack": "Indietro",
+    "menu": "Menu",
+    "clearSearch": "Cancella ricerca",
+    "loading": "Caricamento...",
+    "translating": "Traduzione in corso...",
+    "someone": "Qualcuno",
+    "guestUser": "Ospite",
+    "noInternet": "Nessuna connessione a Internet",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "justNow": "Proprio ora",
+    "minutesAgo_one": "{{count}} minuto fa",
+    "minutesAgo_other": "{{count}} minuti fa",
+    "hoursAgo_one": "{{count}} ora fa",
+    "hoursAgo_other": "{{count}} ore fa",
+    "daysAgo_one": "{{count}} giorno fa",
+    "daysAgo_other": "{{count}} giorni fa"
   },
   "validations": {
     "inValid": "Email non valida",
@@ -36,7 +54,8 @@
     "userReq": "Il nome utente è obbligatorio",
     "passwordLen": "La password deve essere di almeno 6 caratteri",
     "passwordMatch": "Le password devono corrispondere",
-    "samePassword": "La nuova password deve essere diversa dalla precedente"
+    "samePassword": "La nuova password deve essere diversa dalla precedente",
+    "somethingWentWrong": "Qualcosa è andato storto. Riprova."
   },
   "toast": {
     "login": {
@@ -62,11 +81,17 @@
       "one": "Pagamento annullato",
       "two": "Puoi riprovare in qualsiasi momento",
       "three": "Pagamento riuscito!",
-      "four": "Benvenuto in Premium!"
+      "four": "Benvenuto in Premium!",
+      "subscriptionActive": "L'abbonamento è attivo!",
+      "enjoyPremium": "Goditi ora tutte le funzionalità premium.",
+      "paymentFailed": "Pagamento non riuscito",
+      "tryAgain": "Riprova",
+      "error": "Qualcosa è andato storto"
     },
     "subscription": {
       "one": "Abbonamento riuscito!",
-      "two": "Piano mensile attivato con successo."
+      "two": "Piano mensile attivato con successo.",
+      "three": "Piano annuale attivato con successo."
     },
     "myRequests": {
       "one": "Stato della richiesta",
@@ -162,7 +187,12 @@
     "txt3": "Il link per reimpostare la password è stato inviato alla tua email",
     "txt4": " Controlla la cartella Spam se non vedi l'email di reset.",
     "txt5": "Ok",
-    "txt6": "Nessun account associato a questo indirizzo email."
+    "txt6": "Nessun account associato a questo indirizzo email.",
+    "subtitle": "Inserisci la tua email e ti invieremo un link per reimpostare la password.",
+    "emailAddress": "Indirizzo email",
+    "sending": "Invio…",
+    "remember": "Ricordi la password?",
+    "signIn": "Accedi"
   },
   "subscriptionV2": {
     "txt1": "Acquista il nostro premium per accedere a tutti i servizi",
@@ -281,7 +311,10 @@
     "youAreConfirmed": "Sei confermato",
     "cnf": "Conferma candidato",
     "slt": "posti occupati",
-    "lft": "rimanenti"
+    "lft": "rimanenti",
+    "avl": "Posti disponibili",
+    "share": "Condividi",
+    "notFound": "Questa attività non è più disponibile."
   },
   "myRequests": {
     "txt1": "Le mie richieste",
@@ -308,7 +341,9 @@
     "viewConfirmedHelpers": "Vedi aiutanti",
     "txt14": "Passate",
     "rateHelper": "Valuta l'aiutante",
-    "reviewed": "Valutato"
+    "reviewed": "Valutato",
+    "confirmedHelpers": "Aiutanti confermati",
+    "addReview": "Aggiungi recensione"
   },
   "postRequest": {
     "txt1": "Pubblica richiesta",
@@ -358,7 +393,10 @@
       "gifts": "Pacchetti regalo",
       "party": "Pulizia dopo la festa",
       "snow": "Spalare la neve"
-    }
+    },
+    "compensationDetails": "Dettagli compenso",
+    "fillAllFields": "Compila tutti i campi, inclusi data, ora e durata stimata",
+    "workersRangeError": "Il numero di aiutanti deve essere compreso tra 1 e {{max}}"
   },
   "messages": {
     "txt1": "Messaggi",
@@ -378,13 +416,14 @@
     "txt2": "Scrivi un messaggio",
     "txt3": " Elimina messaggio",
     "txt4": "Vuoi eliminare questo messaggio?",
-    "txt5": "Elimina"
+    "txt5": "Elimina",
+    "cannotReply": "Non puoi più rispondere a questa conversazione"
   },
   "settings": {
     "txt1": "Annulla abbonamento",
     "txt2": "Cambia password",
     "txt3": "Termini e Condizioni",
-    "txt4": "Privacy Policy",
+    "txt4": "Informativa sulla privacy",
     "txt5": "FAQ",
     "txt6": "Disconnetti",
     "txt7": "Elimina account",
@@ -415,7 +454,8 @@
       "helperCta": "Attività accettate"
     },
     "deleteFailed": "Eliminazione non riuscita",
-    "tryAgain": "Riprova."
+    "tryAgain": "Riprova.",
+    "logoutFailed": "Disconnessione non riuscita"
   },
   "cancelSubscription": {
     "cancelledBannerTitle": "Abbonamento annullato",
@@ -530,7 +570,10 @@
       "step2": "Scegli tu chi ti aiuta",
       "step2Bulk": "Confermi fino a {{count}} aiutanti",
       "step3": "Chatta e porta a termine"
-    }
+    },
+    "shareTitle": "Condividi la tua attività",
+    "shareDescription": "Condividila con amici e familiari per trovare aiutanti più in fretta!",
+    "shareButton": "Condividi ora"
   },
   "profile": {
     "txt1": "Profilo",
@@ -548,7 +591,23 @@
       "founderConvertTitle": "Trasforma il tuo piano Founder in Annuale di Natale",
       "founderConvertSub_one": "Solo {{count}} giorno Founder rimasto, poi piano annuale o mensile. Annuale di Natale: {{price}} il primo anno · fino al {{date}}",
       "founderConvertSub_other": "Solo {{count}} giorni Founder rimasti, poi piano annuale o mensile. Annuale di Natale: {{price}} il primo anno · fino al {{date}}"
-    }
+    },
+    "interests": {
+      "title": "Interessi",
+      "myInterests": "I miei interessi",
+      "editTitle": "Modifica interessi",
+      "edit": "Modifica",
+      "selected": "selezionati",
+      "custom": "INTERESSI PERSONALIZZATI",
+      "placeholder": "es. pulizia piscina...",
+      "save": "Salva interessi",
+      "minOne": "Seleziona almeno 1 interesse.",
+      "updated": "Interessi aggiornati! 🎉",
+      "addPrompt": "Aggiungi i tuoi interessi",
+      "addPromptSub": "Dicci quali servizi ami"
+    },
+    "tasksCompleted": "attività completate",
+    "addBio": "Aggiungi una bio professionale"
   },
   "editProfile": {
     "txt1": "Inserisci il tuo nome",
@@ -557,7 +616,11 @@
     "txt4": "Aggiorna profilo",
     "biography": "Biografia",
     "biographyPlaceholder": "Condividi le tue abilità, esperienza e passioni...",
-    "biographyHint": "Una breve biografia aiuta gli altri a capire la tua competenza e approccio"
+    "biographyHint": "Una breve biografia aiuta gli altri a capire la tua competenza e approccio",
+    "validationError": "Errore di convalida",
+    "nameRequired": "Inserisci il tuo nome",
+    "permissionTitle": "Autorizzazione richiesta",
+    "permissionMessage": "Ci serve l'accesso alle tue foto per cambiare l'immagine del profilo."
   },
   "reviews": {
     "txt1": "Le mie recensioni",
@@ -567,7 +630,8 @@
     "txt5": "Valutazione media",
     "txt6": "Basato su",
     "txt7": "recensione",
-    "txt8": "recensioni"
+    "txt8": "recensioni",
+    "noReviews": "Ancora nessuna recensione"
   },
   "bottomTab": {
     "txt1": "Le mie rich",
@@ -579,7 +643,12 @@
   "location": {
     "placholder": "Cerca una posizione",
     "by": "+ Aggiungi posizione",
-    "apply": "Applica posizione"
+    "apply": "Applica posizione",
+    "permissionTitle": "Autorizzazione alla posizione",
+    "permissionMessage": "Ci serve l'accesso alla posizione per mostrare dove ti trovi. Puoi comunque cercare o scegliere manualmente.",
+    "current": "Posizione attuale",
+    "selected": "Posizione selezionata",
+    "unknown": "Posizione sconosciuta"
   },
   "password": {
     "txt1": "Hai effettuato l'accesso con Google. Per cambiare password, gestisci il tuo Account Google.",
@@ -591,7 +660,22 @@
     "txt1": "Caricamento notifiche...",
     "txt2": "Quando ricevi notifiche, appariranno qui",
     "txt3": "Valutazione:",
-    "txt4": "Notifiche"
+    "txt4": "Notifiche",
+    "none": "Ancora nessuna notifica.",
+    "pullToRefresh": "Trascina per aggiornare",
+    "accepted": "ha accettato la tua attività!",
+    "leftReview": "ha lasciato una recensione sulla tua attività!",
+    "sent": "ti ha inviato una notifica",
+    "taskCompleted": "ha segnato come completata l'attività che hai accettato!",
+    "bulkTaskCompleted": "ha segnato come completata l'attività di gruppo!",
+    "bulkTaskCompletedMessage": "Tutti gli aiutanti confermati sono stati avvisati",
+    "cancelledSpot": "ha annullato il suo posto confermato per la tua attività",
+    "applied": "{{name}} si è candidato alla tua richiesta \"{{task}}\"",
+    "confirmedFor": "Sei stato confermato per l'attività \"{{task}}\"",
+    "view": "Vedi",
+    "viewTask": "Vedi attività",
+    "viewPost": "Vedi annuncio",
+    "viewApplicant": "Vedi candidato"
   },
   "completed": {
     "txt1": "RECENSITO",
@@ -600,7 +684,12 @@
     "txt4": "Aiuti completati",
     "txt5": " Recensito",
     "txt6": "Recensione in sospeso",
-    "txt7": "Caricamento aiuti completati..."
+    "txt7": "Caricamento aiuti completati...",
+    "noTasks": "Ancora nessun aiuto completato",
+    "reviewPending": "Recensione in sospeso",
+    "reviewAdded": "Recensione aggiunta",
+    "noReviewed": "Ancora nessuna attività recensita",
+    "noPending": "Nessuna attività in attesa di recensione"
   },
   "pushNotifications": {
     "txt1": "ha accettato la tua richiesta di attività.",
@@ -609,7 +698,21 @@
     "txt4": "La tua attività accettata",
     "txt5": "è stata segnata come completata da",
     "txt6": "Follow-up attività!",
-    "txt7": "Questo è un promemoria sulla tua recente pubblicazione di attività. Controlla i progressi e aggiorna lo stato se completata."
+    "txt7": "Questo è un promemoria sulla tua recente pubblicazione di attività. Controlla i progressi e aggiorna lo stato se completata.",
+    "bulkTaskCompleted": {
+      "title": "Attività completata!",
+      "body": "L'attività \"{{taskName}}\" è stata segnata come completata da {{requesterName}}",
+      "message": "L'attività \"{{taskName}}\" è stata segnata come completata"
+    },
+    "applicationConfirmedTitle": "🎉 Candidatura confermata!",
+    "applicationConfirmedBody": "Sei stato confermato per l'attività \"{{task}}\"",
+    "statusUpdatedTitle": "Stato aiutante aggiornato",
+    "confirmationRemovedBody": "La tua conferma per l'attività \"{{task}}\" è stata rimossa",
+    "newApplicationTitle": "Nuova candidatura",
+    "newApplicationBody": "{{name}} si è candidato alla tua richiesta \"{{task}}\"",
+    "spotCancelledTitle": "Posto annullato",
+    "spotCancelledBody": "{{name}} ha annullato il suo posto confermato per \"{{task}}\"",
+    "leftReview": "{{name}} ti ha lasciato una recensione!"
   },
   "modal": {
     "txt1": "Attività accettata con successo!",
@@ -709,7 +812,7 @@
       }
     },
     "section7": {
-      "title": "Founder Program",
+      "title": "Programma Founder",
       "questions": {
         "q1": "Come funziona il Founder Program?",
         "a1": "I primi 100 utenti idonei ottengono accesso completo a tutte le funzionalità BUEZ per 60 giorni, completamente gratis. Nessuna carta di credito richiesta in anticipo.",
@@ -766,7 +869,7 @@
     "txt27": "Profilo",
     "txt28": "ELITE BUEZER",
     "txt29": "TASK BUEZER",
-    "txt30": "NEW BUEZER",
+    "txt30": "NUOVO BUEZER",
     "txt31": "Successo attività",
     "txt32": "attività con",
     "txt33": "di successo attività",
@@ -786,7 +889,10 @@
     "txt47": "basato su",
     "txt48": "Vicino a",
     "txt49": "Aggiungi recensione",
-    "txt50": "Recensito"
+    "txt50": "Recensito",
+    "memberSince": "Membro dal",
+    "kmAway": "a {{distance}} km",
+    "bioFallback": "{{count}} attività completate con grande efficienza."
   },
   "upgradePlan": {
     "upgradeYourPlan": "Aggiorna il tuo piano",
@@ -818,7 +924,11 @@
       "benefit1": "Un solo pagamento, niente pensieri ogni mese",
       "benefit2": "Le stesse funzioni premium",
       "footer": "L'offerta termina il {{date}} · Il prezzo di Natale vale solo per il primo anno"
-    }
+    },
+    "comparisonLabel": "CONFRONTO PIANI",
+    "plansLabel": "PIANI",
+    "active": "Attivo",
+    "customerError": "Impossibile creare il cliente. Riprova."
   },
   "taskApplicants": {
     "title": "Candidati per l'attività",
@@ -898,7 +1008,11 @@
     "deletedUser": {
       "title": "Candidato non disponibile",
       "message": "Questo candidato ha eliminato il proprio account e non può più essere confermato."
-    }
+    },
+    "cannotConfirmApplicant": "Impossibile confermare il candidato",
+    "confirmApplicantFailed": "Conferma del candidato non riuscita. Riprova.",
+    "applicantConfirmed": "Candidato confermato",
+    "applicantConfirmedCount": "{{name}} confermato! ({{confirmed}}/{{total}} posti occupati)"
   },
   "interestSelection": {
     "personalizeExperience": "Personalizza la tua esperienza",
@@ -910,13 +1024,16 @@
     "addCustomInterestSubtitle": "Non trovi quello che ti serve? Aggiungilo qui.",
     "customInterestPlaceholder": "es. Pulizia piscina, Yoga...",
     "alreadyAdded": "Già aggiunto!",
-    "alreadyAddedDesc": "\"{interest}\" è già nella tua lista.",
+    "alreadyAddedDesc": "\"{{interest}}\" è già nella tua lista.",
     "pickAFewMore": "Seleziona ancora qualche interesse!",
     "minSelectionDesc": "Seleziona almeno {{min}} interessi per continuare.",
     "saving": "Salvataggio...",
     "continueCTA": "Continua su Buez",
     "selectMoreCTA": "Seleziona interessi",
-    "skipForNow": "Salta per ora"
+    "skipForNow": "Salta per ora",
+    "oops": "Ops!",
+    "failedToSave": "Salvataggio non riuscito. Riprova.",
+    "categories": "CATEGORIE"
   },
   "emailVerification": {
     "title": "Verifica la tua email",
@@ -1149,12 +1266,12 @@
     "boost": {
       "label": "In evidenza",
       "credits": "{{count}} Boost",
-      "credits_plural": "{{count}} Boost",
+      "credits_other": "{{count}} Boost",
       "creditsBody": "Ogni boost mette un post attivo in cima agli annunci vicini per {{hours}} ore.",
       "use": "Usa",
       "pickTitle": "Metti in evidenza un post",
       "pickBody": "Hai {{count}} boost. Scegli un post attivo.",
-      "pickBody_plural": "Hai {{count}} boost. Scegli un post attivo.",
+      "pickBody_other": "Hai {{count}} boost. Scegli un post attivo.",
       "noPosts": "Non hai ancora post attivi.",
       "boost": "Boost",
       "extend": "Prolunga",
@@ -1218,9 +1335,186 @@
     "boostThisPost": {
       "title": "Metti in evidenza questo post",
       "body": "Hai {{count}} Boost gratuito. Mostra questo post in cima agli annunci vicini per {{hours}} ore.",
-      "body_plural": "Hai {{count}} Boost gratuiti. Mostra questo post in cima agli annunci vicini per {{hours}} ore.",
+      "body_other": "Hai {{count}} Boost gratuiti. Mostra questo post in cima agli annunci vicini per {{hours}} ore.",
       "button": "Usa ora",
       "doneTitle": "Post in evidenza"
     }
+  },
+  "taskCatalog": {
+    "types": {
+      "cleaning": "Pulizia",
+      "moving": "Trasloco",
+      "gardening": "Giardinaggio",
+      "gaming": "Gaming",
+      "plumbing": "Idraulica",
+      "electrical": "Elettricità",
+      "carpentry": "Falegnameria",
+      "painting": "Tinteggiatura",
+      "delivery": "Consegna",
+      "tutoring": "Ripetizioni",
+      "eventSetup": "Allestimento eventi",
+      "photography": "Fotografia",
+      "petCare": "Cura degli animali",
+      "other": "Altro"
+    },
+    "subTasks": {
+      "clean_1": "Pulizia profonda",
+      "clean_2": "Spolvero",
+      "clean_3": "Aspirapolvere",
+      "clean_4": "Lavaggio pavimenti",
+      "clean_5": "Pulizia vetri",
+      "clean_6": "Pulizia tappeti",
+      "clean_7": "Pulizia bagno",
+      "clean_8": "Pulizia cucina",
+      "move_1": "Imballaggio",
+      "move_2": "Carico",
+      "move_3": "Scarico",
+      "move_4": "Montaggio mobili",
+      "move_5": "Smontaggio mobili",
+      "move_6": "Sollevamento carichi pesanti",
+      "move_7": "Trasporto",
+      "move_8": "Trasporto pianoforte",
+      "garden_1": "Messa a dimora piante",
+      "garden_2": "Diserbo",
+      "garden_3": "Taglio del prato",
+      "garden_4": "Rifilatura",
+      "garden_5": "Potatura",
+      "garden_6": "Taglio siepi",
+      "garden_7": "Soffiatura foglie",
+      "garden_8": "Piantumazione alberi",
+      "garden_9": "Pacciamatura",
+      "garden_10": "Concimazione",
+      "game_1": "Test di giochi",
+      "game_2": "Configurazione streaming",
+      "game_3": "Torneo",
+      "game_4": "Allestimento LAN party",
+      "plumb_1": "Riparazione perdite",
+      "plumb_2": "Installazione tubi",
+      "plumb_3": "Spurgo scarichi",
+      "plumb_4": "Installazione sanitari",
+      "plumb_5": "Scaldabagno",
+      "plumb_6": "Riparazione WC",
+      "elec_1": "Installazione luci",
+      "elec_2": "Riparazione prese",
+      "elec_3": "Ventilatore da soffitto",
+      "elec_4": "Sostituzione interruttori",
+      "elec_5": "Interruttore automatico",
+      "carp_1": "Riparazione mobili",
+      "carp_2": "Installazione armadi",
+      "carp_3": "Montaggio scaffali",
+      "carp_4": "Riparazione terrazza in legno",
+      "paint_1": "Tinteggiatura pareti",
+      "paint_2": "Tinteggiatura soffitto",
+      "paint_3": "Verniciatura profili",
+      "paint_4": "Verniciatura armadi",
+      "paint_5": "Ritocchi",
+      "del_1": "Consegna pacchi",
+      "del_2": "Consegna cibo",
+      "del_3": "Consegna spesa",
+      "del_4": "Consegna mobili",
+      "tutor_1": "Matematica",
+      "tutor_2": "Scienze",
+      "tutor_3": "Inglese",
+      "tutor_4": "Lingue",
+      "tutor_5": "Preparazione esami",
+      "event_1": "Allestimento tavoli",
+      "event_2": "Allestimento sedie",
+      "event_3": "Decorazione",
+      "event_4": "Illuminazione",
+      "event_5": "Impianto audio",
+      "event_6": "Riordino",
+      "photo_1": "Fotografia di eventi",
+      "photo_2": "Ritratto",
+      "photo_3": "Prodotto",
+      "photo_4": "Fotoritocco",
+      "pet_1": "Passeggiata cani",
+      "pet_2": "Pet sitting",
+      "pet_3": "Toelettatura",
+      "pet_4": "Alimentazione"
+    },
+    "durations": {
+      "less_than_1": "Meno di 1 ora",
+      "1_2_hours": "1-2 ore",
+      "2_4_hours": "2-4 ore",
+      "4_6_hours": "4-6 ore",
+      "6_8_hours": "6-8 ore",
+      "full_day": "Giornata intera (8+ ore)",
+      "multiple_days": "Più giorni",
+      "not_specified": "Durata non specificata"
+    }
+  },
+  "languages": {
+    "de-CH": "Svizzero tedesco",
+    "de-DE": "Tedesco",
+    "fr": "Francese",
+    "it": "Italiano",
+    "es": "Spagnolo",
+    "en": "Inglese",
+    "chooseTitle": "Scegli la tua lingua",
+    "chooseSubtitle": "Seleziona la lingua che vuoi usare nell'app.",
+    "chooseNote": "Puoi cambiarla in qualsiasi momento nelle impostazioni.",
+    "continue": "Continua"
+  },
+  "reviewForm": {
+    "howExperience": "Com'è andata la tua esperienza?",
+    "tapToRate": "Tocca per valutare",
+    "writeReview": "Scrivi la tua recensione",
+    "shareThoughts": "Condividi la tua opinione...",
+    "characters": "caratteri",
+    "taskCompleted": "Attività completata",
+    "taskCompletedBy": "La tua attività è stata completata da",
+    "completedOn": "Completata il",
+    "addingReview": "Aggiunta recensione",
+    "pleaseWrite": "Scrivi una recensione.",
+    "success": "Fatto",
+    "submitted": "Recensione inviata!",
+    "submitFailed": "Impossibile inviare la recensione.",
+    "alreadyReviewedTitle": "Già recensito",
+    "alreadyReviewedOwner": "Hai già recensito il proprietario di questa attività.",
+    "loginRequired": "Devi aver effettuato l'accesso per inviare una recensione.",
+    "invalidUser": "Impossibile inviare la recensione: utente non valido.",
+    "noReviewText": "Nessun testo",
+    "bulkHelper": "Aiutante dell'attività di gruppo"
+  },
+  "confirmedHelpers": {
+    "loading": "Caricamento degli aiutanti confermati...",
+    "count_one": "{{count}} aiutante confermato",
+    "count_other": "{{count}} aiutanti confermati",
+    "note": "Puoi recensire gli aiutanti e scrivere loro direttamente",
+    "notFound": "Nessun aiutante trovato",
+    "emptyTitle": "Nessun aiutante confermato",
+    "emptyText": "Questa attività non ha aiutanti confermati",
+    "someReviewed": "Alcuni aiutanti recensiti",
+    "taskReviewed": "Attività recensita"
+  },
+  "group": {
+    "chat": "Chat di gruppo",
+    "loading": "Caricamento info gruppo...",
+    "opening": "Apertura chat...",
+    "broadcast": "Trasmissione",
+    "members": "{{count}} membri",
+    "you": "tu",
+    "helperRole": "Aiutante"
+  },
+  "share": {
+    "message": "Dai un'occhiata a questa attività su Buez: {{title}}",
+    "dialogTitle": "Condividi attività",
+    "subject": "Attività: {{title}}",
+    "newTask": "Nuova attività"
+  },
+  "auth": {
+    "emailNotVerifiedTitle": "Email non verificata",
+    "emailNotVerifiedDesc": "Verifica la tua email prima di accedere.",
+    "accountCreatedTitle": "Account creato!",
+    "accountCreatedDesc": "Controlla la tua email per verificare l'account.",
+    "deviceLoadingTitle": "Caricamento ID dispositivo",
+    "deviceLoadingDesc": "Attendi un momento prima di accedere.",
+    "userDataFailed": "Impossibile recuperare i dati utente",
+    "notSupported": "Non supportato",
+    "appleIosOnly": "L'accesso con Apple è disponibile solo su iOS",
+    "appleIosVersion": "Accedi con Apple richiede iOS 13 o versioni successive.",
+    "appleDisabled": "L'accesso con Apple non è al momento disponibile",
+    "appleInvalid": "Credenziali Apple non valide. Riprova.",
+    "accountExists": "Esiste già un account con credenziali diverse"
   }
 }

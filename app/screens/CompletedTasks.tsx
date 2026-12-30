@@ -24,6 +24,7 @@ import { fetchCompletedTasksFromFirebase } from "../services/Review.service";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel } from "../utils/taskLabels";
 import { getCachedData, setCachedData } from "../utils/screenDataCache";
 import CustomNav from "../components/common/CustomNav";
 import { Ionicons, Feather } from "@expo/vector-icons";
@@ -40,24 +41,6 @@ import { getAuth } from "firebase/auth";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import FounderBadgeById from "../components/common/FounderBadgeById";
 import { getAvatarColors } from "../config/avatarColors";
-
-type Translations = {
-  completedTasks: string;
-  category: string;
-  completedOn: string;
-  review: string;
-  reviewed: string;
-  noTasks: string;
-  translating: string;
-  helpers: string;
-  confirmedHelpers: string;
-  youWereConfirmed: string;
-  bulkTask: string;
-  viewHelpers: string;
-  alreadyReviewed: string;
-  reviewAdded: string;
-  cnf: string;
-};
 
 // ─── Animated Task Card Wrapper ───────────────────────────────────────────────
 const AnimatedCard = ({
@@ -221,8 +204,7 @@ const statCellStyles = StyleSheet.create({
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function CompletedTasks({ navigation }: any) {
-  const [tr, setTr] = useState<Partial<Translations>>({});
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isChristmas = useRef(isChristmasCampaignActive()).current;
   const currentUserId = getAuth().currentUser?.uid;
   const CACHE_KEY = `completedTasks_${currentUserId || "anon"}`;
@@ -231,9 +213,8 @@ export default function CompletedTasks({ navigation }: any) {
   const [tasks, setTasks] = useState<any[]>(
     () => getCachedData<any[]>(CACHE_KEY) ?? [],
   );
-  const [cache, setCache] = useState<
-    Record<string, { desc: string; category: string }>
-  >({});
+  // `${language}-${task id}` → translated description
+  const [cache, setCache] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState<boolean>(
     () => getCachedData<any[]>(CACHE_KEY) === undefined,
   );
@@ -271,41 +252,6 @@ export default function CompletedTasks({ navigation }: any) {
     [isDark],
   );
 
-  // ─── Translations ─────────────────────────────────────────────────────────
-  useEffect(() => {
-    (async () => {
-      const base: Translations = {
-        // "Help" (not "Tasks") throughout — this screen only ever lists tasks
-        // the user completed FOR OTHERS, as distinct from the "Completed"
-        // filter on My Requests (tasks they created themselves).
-        completedTasks: "Completed Help",
-        category: "Category",
-        completedOn: "Completed on",
-        review: "Add Review",
-        reviewed: "Reviewed",
-        noTasks: "No completed help yet",
-        translating: "Translating...",
-        helpers: "Helpers",
-        confirmedHelpers: "Confirmed Helpers",
-        youWereConfirmed: "You were confirmed as a helper",
-        bulkTask: "Bulk Task",
-        viewHelpers: "View Helpers",
-        alreadyReviewed: "Review Pending",
-        reviewAdded: "Review Added",
-        cnf: "You were a confirmed helper in this bulk task",
-      };
-      const vals = await Promise.all(
-        Object.values(base).map((txt) => cachedTranslate(txt))
-      );
-      const mapped = Object.keys(base).reduce((obj, k, i) => {
-        obj[k as keyof Translations] =
-          vals[i] || base[k as keyof Translations];
-        return obj;
-      }, {} as Translations);
-      setTr(mapped);
-    })();
-  }, []);
-
   // ─── Fetch Reviews ────────────────────────────────────────────────────────
   const fetchUserReviews = async (): Promise<Set<string>> => {
     if (!currentUserId) return new Set<string>();
@@ -337,17 +283,11 @@ export default function CompletedTasks({ navigation }: any) {
       const newCache = { ...cache };
       await Promise.all(
         records.map(async (task: any) => {
-          if (newCache[task.id]) return;
-          const originalDesc = task.taskDetails?.description || "";
-          const originalCat = task.taskDetails?.taskType || "";
-          const [descTr, catTr] = await Promise.all([
-            originalDesc ? cachedTranslate(originalDesc) : "",
-            originalCat ? cachedTranslate(originalCat) : "",
-          ]);
-          newCache[task.id] = {
-            desc: descTr || originalDesc,
-            category: catTr || originalCat,
-          };
+          const cacheKey = `${i18n.language}-${task.id}`;
+          if (newCache[cacheKey] !== undefined) return;
+          newCache[cacheKey] = await cachedTranslate(
+            task.taskDetails?.description || "",
+          );
         })
       );
       setCache(newCache);
@@ -410,11 +350,9 @@ export default function CompletedTasks({ navigation }: any) {
     const owner = details.user || {};
     const doneOn =
       item.completedAt || item.acceptedAt || new Date().toISOString();
-    const cached = cache[item.id] as
-      | { desc?: string; category?: string }
-      | undefined;
-    const desc = cached?.desc ?? tr.translating;
-    const catName = cached?.category ?? tr.translating;
+    const desc =
+      cache[`${i18n.language}-${item.id}`] ?? t("common.translating");
+    const catName = getTaskTypeLabel(details.taskType);
     const isBulkTask = details.numberOfWorkers > 1 || details.isBulkRequest;
     const taskId = item.taskId || item.id;
     const hasReviewed = hasUserReviewedTask(taskId, item);
@@ -472,7 +410,7 @@ export default function CompletedTasks({ navigation }: any) {
                 style={[styles.userName, { color: theme.mode === "dark" ? Colors.white : Colors.darkGrey2 }]}
                 numberOfLines={1}
               >
-                {owner.userName || "User"}
+                {owner.userName || t("profileRank.txt16")}
               </Text>
               <Pill
                 label={catName as any}
@@ -512,8 +450,8 @@ export default function CompletedTasks({ navigation }: any) {
                 ]}
               >
                 {hasReviewed
-                  ? tr.reviewAdded || "Done"
-                  : tr.alreadyReviewed || "Pending"}
+                  ? t("completed.reviewAdded")
+                  : t("completed.reviewPending")}
               </Text>
             </View>
           </View>
@@ -572,7 +510,7 @@ export default function CompletedTasks({ navigation }: any) {
               color={token.body}
             />
             <Text style={[styles.dateLabel, { color: token.body }]}>
-              {tr.completedOn || "Completed on"}
+              {t("reviewForm.completedOn")}
             </Text>
             <Text style={[styles.dateValue, { color: token.heading }]}>
               {getFormatedDate(doneOn)}
@@ -617,14 +555,14 @@ export default function CompletedTasks({ navigation }: any) {
             >
               <Feather name="edit-3" size={RFPercentage(1.8)} color={Colors.white} />
               <Text style={styles.reviewCTAText}>
-                {tr.review || "Add Review"}
+                {t("myRequests.addReview")}
               </Text>
             </TouchableOpacity>
           )}
         </View>
       </AnimatedCard>
     );
-  }, [cache, hasUserReviewedTask, isDark, navigation, t, theme, token, tr]);
+  }, [cache, hasUserReviewedTask, isDark, navigation, t, i18n.language, theme, token]);
 
   // ─── Root Render ──────────────────────────────────────────────────────────
   return (
@@ -699,7 +637,7 @@ export default function CompletedTasks({ navigation }: any) {
             title={
               isChristmas
                 ? t("emptyStates.xmas.completed.title")
-                : tr.noTasks || "No completed help yet"
+                : t("completed.noTasks")
             }
             subtitle={
               isChristmas ? t("emptyStates.xmas.completed.subtitle") : undefined
@@ -710,12 +648,8 @@ export default function CompletedTasks({ navigation }: any) {
           <NotFound
             title={
               activeFilter === "reviewed"
-                ? tr.reviewAdded
-                  ? `No ${tr.reviewAdded} tasks`
-                  : "No reviewed tasks yet"
-                : tr.alreadyReviewed
-                  ? `No tasks ${tr.alreadyReviewed}`
-                  : "No tasks pending review"
+                ? t("completed.noReviewed")
+                : t("completed.noPending")
             }
             christmas={isChristmas}
           />

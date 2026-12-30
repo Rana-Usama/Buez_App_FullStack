@@ -8,6 +8,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "../utils/useLocation";
 import { selectLocation } from "../redux/Actions";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import {
+  getTaskTypeLabel,
+  toTaskType,
+  translateSubTasks,
+} from "../utils/taskLabels";
 import { getRequestList } from "../services/Post.service";
 import { getBoostedUntilMs } from "../components/referral/boost";
 import { updateUserLocation } from "../services/User.service";
@@ -21,7 +26,7 @@ const fingerprintTopRatedUsers = (users: TopRatedUser[]) =>
   users.map((u: any) => `${u.userId}:${u.rating ?? ""}`).join(",");
 
 export const useHomeScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { userData: user } = useUser();
   const { theme } = useAppTheme();
   const dispatch = useDispatch();
@@ -83,32 +88,23 @@ export const useHomeScreen = () => {
   }, []);
 
   const translateTask = useCallback(async (task: Task): Promise<Task> => {
-    // Translate each sub-task name
-    const translatedSubTasks = await Promise.all(
-      (task.selectedSubTasks || []).map(async (subTask) => ({
-        ...subTask,
-        name: await cachedTranslate(subTask.name),
-      })),
-    );
-
-    // Translate duration label
-    const translatedDurationLabel = task.durationLabel
-      ? await cachedTranslate(task.durationLabel)
-      : task.durationLabel;
+    // taskType / durationLabel stay as stored: filters, OfferDetail and saves
+    // rely on the English values. TaskCard labels them at render time.
+    const translatedSubTasks = await translateSubTasks(task.selectedSubTasks);
 
     return {
       ...task,
       description: await cachedTranslate(task.description || ""),
       otherCompensation: await cachedTranslate(task.otherCompensation || ""),
-      taskType: await cachedTranslate(task.taskType || ""),
+      taskType: toTaskType(task.taskType),
       selectedSubTasks: translatedSubTasks,
-      durationLabel: translatedDurationLabel,
     };
   }, []);
 
-  // Initialize filters
+  // Initialize filters. Labels follow the app language; the active category is
+  // kept by value so switching language doesn't lose the selection.
   useEffect(() => {
-    const initializeFilters = async () => {
+    const initializeFilters = () => {
       const originalFilters = [
         {
           value: "All",
@@ -206,12 +202,13 @@ export const useHomeScreen = () => {
       ];
 
       // Translate labels
-      const translatedFilters = await Promise.all(
-        originalFilters.map(async (filter) => ({
-          ...filter,
-          label: await cachedTranslate(filter.label),
-        })),
-      );
+      const translatedFilters = originalFilters.map((filter) => ({
+        ...filter,
+        label:
+          filter.value === "All"
+            ? t("home.txt4")
+            : getTaskTypeLabel(filter.value),
+      }));
 
       // Create filter map
       const map: Record<string, string> = {};
@@ -221,11 +218,16 @@ export const useHomeScreen = () => {
 
       setFilterOptions(translatedFilters);
       setFilterMap(map);
-      setActiveFilter(translatedFilters[0].label);
+      setActiveFilter((prev) => {
+        const index = originalFilters.findIndex(
+          (filter) => filter.value === filterMap[prev],
+        );
+        return translatedFilters[Math.max(index, 0)].label;
+      });
     };
 
     initializeFilters();
-  }, []);
+  }, [i18n.language]);
 
   // Load tasks based on location and filters
   useEffect(() => {
@@ -291,9 +293,12 @@ export const useHomeScreen = () => {
 
           // Update state only if tasks changed
           setAllTasks((prevTasks) => {
-            // Boost changes count as a change too (same ids, new ranking).
+            // Boost changes count as a change too (same ids, new ranking), and
+            // so does the language (same ids, other translations).
             const listKey = (tasks: Task[]) =>
-              tasks.map((t) => `${t.id}:${getBoostedUntilMs(t)}`).join(",");
+              tasks
+                .map((t) => `${t.id}:${getBoostedUntilMs(t)}:${t.description}`)
+                .join(",");
             const prevIds = listKey(prevTasks);
             const newIds = listKey(translatedTasks);
 
@@ -325,7 +330,14 @@ export const useHomeScreen = () => {
         unsubscribeRef.current();
       }
     };
-  }, [activeFilter, searchQuery, selectedLocation, filterMap, currentLocation]);
+  }, [
+    activeFilter,
+    searchQuery,
+    selectedLocation,
+    filterMap,
+    currentLocation,
+    i18n.language,
+  ]);
 
   const loadTopRatedUsers = useCallback(async () => {
     try {
@@ -380,7 +392,9 @@ export const useHomeScreen = () => {
       const matchesUserName = (task.user?.userName || "")
         .toLowerCase()
         .includes(query);
-      const matchesTaskType = (task.taskType || "")
+      const matchesTaskType = `${task.taskType || ""} ${getTaskTypeLabel(
+        task.taskType,
+      )}`
         .toLowerCase()
         .includes(query);
       const matchesCustomTitle =

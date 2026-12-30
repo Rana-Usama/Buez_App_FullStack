@@ -13,6 +13,8 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import Colors from "../../config/Colors";
 import { useNavigation } from "@react-navigation/native";
 import AvatarInitials from "../common/DefaultAvatars";
+import { useTranslation } from "react-i18next";
+import { getDateLocale } from "../../utils/dateLocale";
 
 type Member = {
   userId: string;
@@ -35,6 +37,7 @@ const MemberRow = ({ member, index, currentUserId, onChat, theme }: Props) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(14)).current;
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
 
   useEffect(() => {
     Animated.parallel([
@@ -121,7 +124,7 @@ const MemberRow = ({ member, index, currentUserId, onChat, theme }: Props) => {
                   }}
                 >
                   {" "}
-                  - you
+                  - {t("group.you")}
                 </Text>
               )}
             </Text>
@@ -138,7 +141,7 @@ const MemberRow = ({ member, index, currentUserId, onChat, theme }: Props) => {
                   size={RFPercentage(1.3)}
                   color={Colors.white}
                 />
-                <Text style={styles.ownerBadgeText}>Owner</Text>
+                <Text style={styles.ownerBadgeText}>{t("taskApplicants.owner")}</Text>
               </LinearGradient>
             ) : (
               <View
@@ -170,7 +173,7 @@ const MemberRow = ({ member, index, currentUserId, onChat, theme }: Props) => {
                     },
                   ]}
                 >
-                  Helper
+                  {t("group.helperRole")}
                 </Text>
               </View>
             )}
@@ -178,8 +181,8 @@ const MemberRow = ({ member, index, currentUserId, onChat, theme }: Props) => {
 
           {member.joinedAt && (
             <Text style={[styles.memberJoinedAt, { color: theme.darkGrey }]}>
-              Joined{" "}
-              {new Date(member.joinedAt).toLocaleDateString(undefined, {
+              {t("taskApplicants.joined")}{" "}
+              {new Date(member.joinedAt).toLocaleDateString(getDateLocale(), {
                 month: "short",
                 day: "numeric",
                 year: "numeric",

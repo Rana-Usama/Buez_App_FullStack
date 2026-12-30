@@ -11,6 +11,7 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import Feather from "react-native-vector-icons/Feather";
 
 import Colors from "../../config/Colors";
+import { useTranslation } from "react-i18next";
 import { Icons } from "../../config/theme";
 
 interface InputFieldProps extends TextInputProps {
@@ -87,6 +88,7 @@ const InputField: React.FC<InputFieldProps> = ({
   cardIcon = false,
   ...otherProps
 }) => {
+  const { t } = useTranslation();
   const [eyeIcon, setEyeIcon] = useState(false);
 
   return (
@@ -169,7 +171,7 @@ const InputField: React.FC<InputFieldProps> = ({
               hitSlop={10}
               activeOpacity={0.7}
               accessibilityRole="button"
-              accessibilityLabel="Clear search"
+              accessibilityLabel={t("common.clearSearch")}
             >
               <Ionicons
                 color={Colors.lightGrey}
@@ -185,7 +187,7 @@ const InputField: React.FC<InputFieldProps> = ({
               hitSlop={10}
               activeOpacity={0.7}
               accessibilityRole="button"
-              accessibilityLabel="Search"
+              accessibilityLabel={t("home.txt2")}
             >
               <Ionicons
                 color={Colors.lightGrey}

@@ -65,8 +65,8 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
     if (!deviceId) {
       Toast.show({
         type: "info",
-        text1: "Device ID loading",
-        text2: "Please wait a moment before logging in.",
+        text1: t("auth.deviceLoadingTitle"),
+        text2: t("auth.deviceLoadingDesc"),
       });
       return;
     }
@@ -149,8 +149,8 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       if (!existingUser) {
         Toast.show({
           type: "error",
-          text1: "Error",
-          text2: "Failed to retrieve user data",
+          text1: t("common.error"),
+          text2: t("auth.userDataFailed"),
         });
         return;
       }

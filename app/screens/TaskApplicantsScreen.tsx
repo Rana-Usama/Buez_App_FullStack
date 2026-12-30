@@ -15,6 +15,7 @@ import Colors from "../config/Colors";
 import CustomNav from "../components/common/CustomNav";
 import { useUser } from "../contexts/user.context";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel } from "../utils/taskLabels";
 
 // ── COMPONENTS ──
 import ConfirmationModal from "../components/TaskApplicants/ConfirmationModal";
@@ -40,7 +41,7 @@ const TaskApplicantsScreen: React.FC<TaskApplicantsScreenProps> = ({
   route,
 }) => {
   const { theme } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { taskId } = route.params;
   const currentUser = useUser();
 
@@ -91,7 +92,7 @@ const TaskApplicantsScreen: React.FC<TaskApplicantsScreenProps> = ({
 
       const [translatedTaskType, translatedCustomTitle, translatedDescription] =
         await Promise.all([
-          cachedTranslate(taskData.taskType || ""),
+          getTaskTypeLabel(taskData.taskType),
           cachedTranslate(taskData.customTaskTitle || ""),
           cachedTranslate(taskData.description || ""),
         ]);
@@ -104,7 +105,12 @@ const TaskApplicantsScreen: React.FC<TaskApplicantsScreenProps> = ({
     };
 
     translateTaskHeader();
-  }, [taskData?.taskType, taskData?.customTaskTitle, taskData?.description]);
+  }, [
+    taskData?.taskType,
+    taskData?.customTaskTitle,
+    taskData?.description,
+    i18n.language,
+  ]);
 
   // ── MODAL FUNCTIONS ──
   const showModal = useCallback(

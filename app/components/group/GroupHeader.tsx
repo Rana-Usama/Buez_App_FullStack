@@ -3,6 +3,7 @@ import { View, TouchableOpacity, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import Colors from "../../config/Colors";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   navigation: any;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const GroupHeader = memo(({ navigation, groupTitle, memberCount, theme, onOpenDetails }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={[styles.header, styles.view]}>
       <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.goBack()}>
@@ -35,7 +37,7 @@ const GroupHeader = memo(({ navigation, groupTitle, memberCount, theme, onOpenDe
           {groupTitle}
         </Text>
         <Text style={[styles.headerSubtitle, { color: theme.darkGrey }]}>
-          {memberCount} members
+          {t("group.members", { count: memberCount })}
         </Text>
       </View>
     </View>

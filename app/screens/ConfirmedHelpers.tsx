@@ -14,6 +14,7 @@ import { Image } from "expo-image";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import Colors from "../config/Colors";
 import { useTranslation } from "react-i18next";
+import { getStatusLabel, getTaskTitle } from "../utils/taskLabels";
 import { useAppTheme } from "../contexts/themeContext";
 import { Icons } from "../config/theme";
 import {
@@ -148,7 +149,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
               hasReviewed,
               canReview,
               userId: worker.userId || userData?.userId,
-              userName: worker.userName || userData?.userName || "Unknown User",
+              userName: worker.userName || userData?.userName || t("messages.unknownUser"),
               email: worker.email || userData?.email || "",
               profileImage:
                 worker.profileImage || userData?.profileImage || null,
@@ -177,7 +178,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
             canReview,
             userId: task.acceptedBy.userId,
             userName:
-              task.acceptedBy.userName || userData?.userName || "Unknown User",
+              task.acceptedBy.userName || userData?.userName || t("messages.unknownUser"),
             email: task.acceptedBy.email || userData?.email || "",
             profileImage:
               task.acceptedBy.profileImage || userData?.profileImage || null,
@@ -286,7 +287,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
 
           <View style={styles.helperDetails}>
             <Text style={[styles.helperName, { color: theme.heading }]}>
-              {item.userName || "Unknown User"}
+              {item.userName || t("messages.unknownUser")}
             </Text>
             <Text
               style={[styles.helperEmail, { color: theme.darkGrey }]}
@@ -335,7 +336,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
                 color={Colors.white}
               />
               <Text style={styles.reviewButtonText}>
-                {t("myRequests.addReview") || "Add Review"}
+                {t("myRequests.addReview")}
               </Text>
             </TouchableOpacity>
           ) : item.hasReviewed ? (
@@ -421,14 +422,14 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
             style={[styles.taskTitle, { color: theme.heading }]}
             numberOfLines={1}
           >
-            {task.taskType || task.title || "Task"}
+            {getTaskTitle(task) || task.title || t("common.task")}
           </Text>
 
           <Text
             style={[styles.taskDescription, { color: theme.darkGrey }]}
             numberOfLines={2}
           >
-            {task.description?.substring(0, 100) || "No description"}
+            {task.description?.substring(0, 100) || t("common.noDescription")}
             {task.description?.length > 100 ? "..." : ""}
           </Text>
 
@@ -436,7 +437,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
             <View style={styles.taskStatusPill}>
               <View style={styles.taskStatusDot} />
               <Text style={styles.taskStatus} numberOfLines={1}>
-                {task.status}
+                {getStatusLabel(task.status)}
               </Text>
             </View>
 
@@ -449,8 +450,8 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
                 />
                 <Text style={styles.taskReviewedText} numberOfLines={1}>
                   {task.isBulkRequest
-                    ? "Some helpers reviewed"
-                    : "Task reviewed"}
+                    ? t("confirmedHelpers.someReviewed")
+                    : t("confirmedHelpers.taskReviewed")}
                 </Text>
               </View>
             )}
@@ -462,7 +463,7 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={Colors.primary} />
           <Text style={[styles.loadingText, { color: theme.darkGrey }]}>
-            Loading confirmed helpers...
+            {t("confirmedHelpers.loading")}
           </Text>
         </View>
       ) : confirmedHelpers.length > 0 ? (
@@ -486,18 +487,17 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
           ListHeaderComponent={
             <View style={styles.headerContainer}>
               <Text style={[styles.helpersCount, { color: theme.heading }]}>
-                {confirmedHelpers.length} Confirmed{" "}
-                {confirmedHelpers.length === 1 ? "helper" : "helpers"}
+                {t("confirmedHelpers.count", { count: confirmedHelpers.length })}
               </Text>
               <Text style={[styles.headerNote, { color: theme.darkGrey }]}>
-                You can review helpers and message them directly
+                {t("confirmedHelpers.note")}
               </Text>
             </View>
           }
           ListEmptyComponent={
             <View style={styles.emptyList}>
               <Text style={[styles.emptyText, { color: theme.darkGrey }]}>
-                No helpers found
+                {t("confirmedHelpers.notFound")}
               </Text>
             </View>
           }
@@ -510,10 +510,10 @@ function ConfirmedHelpers({ route, navigation }: { route: any; navigation: any }
             color={theme.darkGrey + "50"}
           />
           <Text style={[styles.emptyText, { color: theme.heading }]}>
-            No confirmed helpers
+            {t("confirmedHelpers.emptyTitle")}
           </Text>
           <Text style={[styles.emptySubtext, { color: theme.darkGrey }]}>
-            This task has no confirmed helpers
+            {t("confirmedHelpers.emptyText")}
           </Text>
         </View>
       )}

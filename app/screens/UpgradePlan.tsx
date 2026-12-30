@@ -157,7 +157,7 @@ function UpgradePlan(props) {
       }
       return { setupIntentClientSecret, customerId };
     } catch (error) {
-      Alert.alert("Error", "Could not create customer. Please try again.");
+      Alert.alert(t("common.error"), t("upgradePlan.customerError"));
       return null;
     }
   };
@@ -552,7 +552,7 @@ function UpgradePlan(props) {
                     { color: isDark ? Colors.success2 : Colors.primary },
                   ]}
                 >
-                  Active
+                  {t("upgradePlan.active")}
                 </Text>
               </View>
             )}
@@ -721,7 +721,7 @@ function UpgradePlan(props) {
                 { color: isDark ? Colors.blue4 : Colors.inputFieldPlaceholder },
               ]}
             >
-              PLAN COMPARISON
+              {t("upgradePlan.comparisonLabel")}
             </Text>
           </View>
 
@@ -852,7 +852,7 @@ function UpgradePlan(props) {
                 { color: isDark ? Colors.blue4 : Colors.inputFieldPlaceholder },
               ]}
             >
-              PLANS
+              {t("upgradePlan.plansLabel")}
             </Text>
           </View>
         </View>

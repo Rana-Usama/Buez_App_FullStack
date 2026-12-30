@@ -27,7 +27,25 @@
     "helpers": "helpers",
     "subTasks": "Sub-tasks",
     "scheduledDateTime": "Scheduled Date & Time",
-    "more": "more"
+    "more": "more",
+    "ok": "OK",
+    "goBack": "Go back",
+    "menu": "Menu",
+    "clearSearch": "Clear search",
+    "loading": "Loading...",
+    "translating": "Translating...",
+    "someone": "Someone",
+    "guestUser": "Guest User",
+    "noInternet": "No Internet Connection",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
   },
   "validations": {
     "inValid": "Invalid email",
@@ -36,7 +54,8 @@
     "userReq": "Username is required",
     "passwordLen": "Password must be at least 6 characters long",
     "passwordMatch": "Passwords must match",
-    "samePassword": "New password must be different from your old password"
+    "samePassword": "New password must be different from your old password",
+    "somethingWentWrong": "Something went wrong. Please try again."
   },
   "toast": {
     "login": {
@@ -168,7 +187,12 @@
     "txt3": "Reset Password link is sent to your email",
     "txt4": " Please check your Spam folder if you don’t see the reset email.",
     "txt5": "Ok",
-    "txt6": "No account is associated with this email address."
+    "txt6": "No account is associated with this email address.",
+    "subtitle": "Enter your email and we'll send you a password reset link.",
+    "emailAddress": "Email Address",
+    "sending": "Sending…",
+    "remember": "Remember your password?",
+    "signIn": "Sign in"
   },
   "subscriptionV2": {
     "txt1": "Buy our premium to access full services",
@@ -289,7 +313,8 @@
     "slt": "slots filled",
     "lft": "left",
     "avl": "Available Slots",
-    "share": "Share"
+    "share": "Share",
+    "notFound": "This task is no longer available."
   },
   "myRequests": {
     "txt1": "My Requests",
@@ -368,7 +393,10 @@
       "gifts": "Gift wrapping",
       "party": "Party cleanup",
       "snow": "Snow clearing"
-    }
+    },
+    "compensationDetails": "Compensation Details",
+    "fillAllFields": "Please fill all fields including date, time, and estimated duration",
+    "workersRangeError": "Number of workers must be between 1 and {{max}}"
   },
   "messages": {
     "txt1": "Messages",
@@ -388,7 +416,8 @@
     "txt2": "Type a message",
     "txt3": "Delete Message",
     "txt4": "Do you want to delete this message?",
-    "txt5": "Delete"
+    "txt5": "Delete",
+    "cannotReply": "You can no longer reply to this conversation"
   },
   "settings": {
     "txt1": "Cancel Subscription",
@@ -425,7 +454,8 @@
       "helperCta": "Accepted Tasks"
     },
     "deleteFailed": "Delete Failed",
-    "tryAgain": "Please try again."
+    "tryAgain": "Please try again.",
+    "logoutFailed": "Logout failed"
   },
   "cancelSubscription": {
     "cancelledBannerTitle": "Subscription Cancelled",
@@ -561,7 +591,23 @@
       "founderConvertTitle": "Turn your Founder plan into Christmas Yearly",
       "founderConvertSub_one": "Only {{count}} Founder day left, then Yearly or Monthly. Christmas Yearly: {{price}} first year · until {{date}}",
       "founderConvertSub_other": "Only {{count}} Founder days left, then Yearly or Monthly. Christmas Yearly: {{price}} first year · until {{date}}"
-    }
+    },
+    "interests": {
+      "title": "Interests",
+      "myInterests": "My Interests",
+      "editTitle": "Edit Interests",
+      "edit": "Edit",
+      "selected": "selected",
+      "custom": "CUSTOM INTERESTS",
+      "placeholder": "e.g. Pool Cleaning...",
+      "save": "Save Interests",
+      "minOne": "Select at least 1 interest.",
+      "updated": "Interests Updated! 🎉",
+      "addPrompt": "Add your interests",
+      "addPromptSub": "Tell us what services you love"
+    },
+    "tasksCompleted": "tasks completed",
+    "addBio": "Add professional bio"
   },
   "editProfile": {
     "txt1": "Enter your name",
@@ -569,8 +615,12 @@
     "txt3": "Edit Info",
     "txt4": "Update Profile",
     "biography": "Biography",
-    "biographyPlaceholder": "Share your skills, experience, and what you're passionate about...",
-    "biographyHint": "A short biography helps others understand your expertise and approach"
+    "biographyPlaceholder": "Tell others about yourself, your skills, and experience...",
+    "biographyHint": "Share your professional background, skills, and what makes you a great performer",
+    "validationError": "Validation Error",
+    "nameRequired": "Please enter your name",
+    "permissionTitle": "Permission Required",
+    "permissionMessage": "Sorry, we need camera roll permissions to change your profile picture."
   },
   "reviews": {
     "txt1": "My Reviews",
@@ -580,7 +630,8 @@
     "txt5": "Average Rating",
     "txt6": "Based on",
     "txt7": "review",
-    "txt8": "reviews"
+    "txt8": "reviews",
+    "noReviews": "No reviews yet"
   },
   "bottomTab": {
     "txt1": "My Req",
@@ -592,7 +643,12 @@
   "location": {
     "placholder": "Search for a location",
     "by": "+ Add Location",
-    "apply": "Apply Location"
+    "apply": "Apply Location",
+    "permissionTitle": "Location Permission",
+    "permissionMessage": "We need location access to show your current position. You can still search or pick manually.",
+    "current": "Current Location",
+    "selected": "Selected Location",
+    "unknown": "Unknown Location"
   },
   "password": {
     "txt1": "You signed in with Google. To change your password, please manage your Google Account.",
@@ -604,7 +660,22 @@
     "txt1": "Loading notifications...",
     "txt2": "When you get notifications, they'll appear here",
     "txt3": "Rating:",
-    "txt4": "Notifications"
+    "txt4": "Notifications",
+    "none": "No notifications yet.",
+    "pullToRefresh": "Pull to refresh",
+    "accepted": "accepted your task!",
+    "leftReview": "left a review on your task!",
+    "sent": "sent you a notification",
+    "taskCompleted": "marked your accepted task as completed!",
+    "bulkTaskCompleted": "marked the bulk task as completed!",
+    "bulkTaskCompletedMessage": "All confirmed helpers have been notified",
+    "cancelledSpot": "cancelled their confirmed spot on your task",
+    "applied": "{{name}} has applied to your {{task}} task request",
+    "confirmedFor": "You have been confirmed for {{task}} Task",
+    "view": "View",
+    "viewTask": "View Task",
+    "viewPost": "View Post",
+    "viewApplicant": "View Applicant"
   },
   "completed": {
     "txt1": "REVIEWED",
@@ -613,7 +684,12 @@
     "txt4": "Completed Help",
     "txt5": " Reviewed",
     "txt6": "Pending Review",
-    "txt7": "Loading your completed help..."
+    "txt7": "Loading your completed help...",
+    "noTasks": "No completed help yet",
+    "reviewPending": "Review Pending",
+    "reviewAdded": "Review Added",
+    "noReviewed": "No reviewed tasks yet",
+    "noPending": "No tasks pending review"
   },
   "pushNotifications": {
     "txt1": "Accepted your task request.",
@@ -627,7 +703,16 @@
       "title": "Task Completed!",
       "body": "The task \"{{taskName}}\" has been marked as completed by {{requesterName}}",
       "message": "The task \"{{taskName}}\" has been marked as completed"
-    }
+    },
+    "applicationConfirmedTitle": "🎉 Application Confirmed!",
+    "applicationConfirmedBody": "You have been confirmed for \"{{task}}\" task",
+    "statusUpdatedTitle": "Helper Status Updated",
+    "confirmationRemovedBody": "Your confirmation for task \"{{task}}\" has been removed",
+    "newApplicationTitle": "New Application",
+    "newApplicationBody": "{{name}} has applied to your \"{{task}}\" request",
+    "spotCancelledTitle": "Spot Cancelled",
+    "spotCancelledBody": "{{name}} has cancelled their confirmed spot for \"{{task}}\"",
+    "leftReview": "{{name}} left you a review!"
   },
   "modal": {
     "txt1": "Task Accepted Successfully!",
@@ -804,7 +889,10 @@
     "txt47": "based on",
     "txt48": "Near",
     "txt49": "Add Review",
-    "txt50": "Reviewed"
+    "txt50": "Reviewed",
+    "memberSince": "Member Since",
+    "kmAway": "{{distance}} km away",
+    "bioFallback": "Completed {{count}} tasks with high efficiency."
   },
   "upgradePlan": {
     "upgradeYourPlan": "Upgrade Your Plan",
@@ -836,7 +924,11 @@
       "benefit1": "One payment, no monthly hassle",
       "benefit2": "Same premium features",
       "footer": "Deal ends {{date}} · Christmas price applies to the first year only"
-    }
+    },
+    "comparisonLabel": "PLAN COMPARISON",
+    "plansLabel": "PLANS",
+    "active": "Active",
+    "customerError": "Could not create customer. Please try again."
   },
   "taskApplicants": {
     "title": "Task Applicants",
@@ -916,7 +1008,11 @@
     "deletedUser": {
       "title": "Applicant Unavailable",
       "message": "This applicant has deleted their account and can no longer be confirmed."
-    }
+    },
+    "cannotConfirmApplicant": "Cannot confirm applicant",
+    "confirmApplicantFailed": "Failed to confirm applicant. Please try again.",
+    "applicantConfirmed": "Applicant Confirmed",
+    "applicantConfirmedCount": "{{name}} confirmed! ({{confirmed}}/{{total}} slots filled)"
   },
   "interestSelection": {
     "personalizeExperience": "Personalize Your Experience",
@@ -928,13 +1024,16 @@
     "addCustomInterestSubtitle": "Don't see what you need? Add it here.",
     "customInterestPlaceholder": "e.g. Pool Cleaning, Yoga...",
     "alreadyAdded": "Already added!",
-    "alreadyAddedDesc": "\"{interest}\" is already in your list.",
+    "alreadyAddedDesc": "\"{{interest}}\" is already in your list.",
     "pickAFewMore": "Pick a few more!",
     "minSelectionDesc": "Select at least {{min}} interests to continue.",
     "saving": "Saving...",
     "continueCTA": "Continue to Buez",
     "selectMoreCTA": "Select Interests",
-    "skipForNow": "Skip for now"
+    "skipForNow": "Skip for now",
+    "oops": "Oops!",
+    "failedToSave": "Failed to save. Please try again.",
+    "categories": "CATEGORIES"
   },
   "emailVerification": {
     "title": "Verify Your Email",
@@ -1167,12 +1266,12 @@
     "boost": {
       "label": "Boosted",
       "credits": "{{count}} Post Boost",
-      "credits_plural": "{{count}} Post Boosts",
+      "credits_other": "{{count}} Post Boosts",
       "creditsBody": "Each boost puts one active post at the top of nearby listings for {{hours}} hours.",
       "use": "Use",
       "pickTitle": "Boost a post",
       "pickBody": "You have {{count}} boost. Choose an active post.",
-      "pickBody_plural": "You have {{count}} boosts. Choose an active post.",
+      "pickBody_other": "You have {{count}} boosts. Choose an active post.",
       "noPosts": "You don't have any active posts yet.",
       "boost": "Boost",
       "extend": "Extend",
@@ -1236,9 +1335,186 @@
     "boostThisPost": {
       "title": "Boost this post",
       "body": "You have {{count}} free Post Boost. Show this post at the top of nearby listings for {{hours}} hours.",
-      "body_plural": "You have {{count}} free Post Boosts. Show this post at the top of nearby listings for {{hours}} hours.",
+      "body_other": "You have {{count}} free Post Boosts. Show this post at the top of nearby listings for {{hours}} hours.",
       "button": "Boost now",
       "doneTitle": "Post boosted"
     }
+  },
+  "taskCatalog": {
+    "types": {
+      "cleaning": "Cleaning",
+      "moving": "Moving",
+      "gardening": "Gardening",
+      "gaming": "Gaming",
+      "plumbing": "Plumbing",
+      "electrical": "Electrical",
+      "carpentry": "Carpentry",
+      "painting": "Painting",
+      "delivery": "Delivery",
+      "tutoring": "Tutoring",
+      "eventSetup": "Event Setup",
+      "photography": "Photography",
+      "petCare": "Pet Care",
+      "other": "Other"
+    },
+    "subTasks": {
+      "clean_1": "Deep Clean",
+      "clean_2": "Dusting",
+      "clean_3": "Vacuuming",
+      "clean_4": "Mopping",
+      "clean_5": "Window Cleaning",
+      "clean_6": "Carpet Cleaning",
+      "clean_7": "Bathroom Cleaning",
+      "clean_8": "Kitchen Cleaning",
+      "move_1": "Packing",
+      "move_2": "Loading",
+      "move_3": "Unloading",
+      "move_4": "Furniture Assembly",
+      "move_5": "Furniture Disassembly",
+      "move_6": "Heavy Lifting",
+      "move_7": "Transport",
+      "move_8": "Piano Moving",
+      "garden_1": "Planting",
+      "garden_2": "Weeding",
+      "garden_3": "Lawn Mowing",
+      "garden_4": "Trimming",
+      "garden_5": "Pruning",
+      "garden_6": "Hedge Trimming",
+      "garden_7": "Leaf Blowing",
+      "garden_8": "Tree Planting",
+      "garden_9": "Mulching",
+      "garden_10": "Fertilizing",
+      "game_1": "Game Testing",
+      "game_2": "Streaming Setup",
+      "game_3": "Tournament",
+      "game_4": "LAN Party Setup",
+      "plumb_1": "Leak Repair",
+      "plumb_2": "Pipe Installation",
+      "plumb_3": "Drain Cleaning",
+      "plumb_4": "Fixture Installation",
+      "plumb_5": "Water Heater",
+      "plumb_6": "Toilet Repair",
+      "elec_1": "Light Installation",
+      "elec_2": "Outlet Repair",
+      "elec_3": "Ceiling Fan",
+      "elec_4": "Switch Replacement",
+      "elec_5": "Circuit Breaker",
+      "carp_1": "Furniture Repair",
+      "carp_2": "Cabinet Installation",
+      "carp_3": "Shelving",
+      "carp_4": "Deck Repair",
+      "paint_1": "Wall Painting",
+      "paint_2": "Ceiling Painting",
+      "paint_3": "Trim Painting",
+      "paint_4": "Cabinet Painting",
+      "paint_5": "Touch-ups",
+      "del_1": "Package Delivery",
+      "del_2": "Food Delivery",
+      "del_3": "Grocery Delivery",
+      "del_4": "Furniture Delivery",
+      "tutor_1": "Math",
+      "tutor_2": "Science",
+      "tutor_3": "English",
+      "tutor_4": "Languages",
+      "tutor_5": "Test Prep",
+      "event_1": "Table Setup",
+      "event_2": "Chair Setup",
+      "event_3": "Decoration",
+      "event_4": "Lighting",
+      "event_5": "Sound System",
+      "event_6": "Cleanup",
+      "photo_1": "Event Photography",
+      "photo_2": "Portrait",
+      "photo_3": "Product",
+      "photo_4": "Editing",
+      "pet_1": "Dog Walking",
+      "pet_2": "Pet Sitting",
+      "pet_3": "Grooming",
+      "pet_4": "Feeding"
+    },
+    "durations": {
+      "less_than_1": "Less than 1 hour",
+      "1_2_hours": "1-2 hours",
+      "2_4_hours": "2-4 hours",
+      "4_6_hours": "4-6 hours",
+      "6_8_hours": "6-8 hours",
+      "full_day": "Full day (8+ hours)",
+      "multiple_days": "Multiple days",
+      "not_specified": "Duration not specified"
+    }
+  },
+  "languages": {
+    "de-CH": "Swiss German",
+    "de-DE": "German",
+    "fr": "French",
+    "it": "Italian",
+    "es": "Spanish",
+    "en": "English",
+    "chooseTitle": "Choose Your Language",
+    "chooseSubtitle": "Select the language you'd like to use in the app.",
+    "chooseNote": "You can change this anytime in Settings.",
+    "continue": "Continue"
+  },
+  "reviewForm": {
+    "howExperience": "How Was Your Experience?",
+    "tapToRate": "Tap to rate",
+    "writeReview": "Write your review",
+    "shareThoughts": "Share your thoughts...",
+    "characters": "characters",
+    "taskCompleted": "Task Completed",
+    "taskCompletedBy": "Your Task Completed By",
+    "completedOn": "Completed on",
+    "addingReview": "Adding Review",
+    "pleaseWrite": "Please write a review.",
+    "success": "Success",
+    "submitted": "Review submitted!",
+    "submitFailed": "Could not submit review.",
+    "alreadyReviewedTitle": "Already Reviewed",
+    "alreadyReviewedOwner": "You have already reviewed this task owner.",
+    "loginRequired": "You must be logged in to submit a review.",
+    "invalidUser": "Cannot submit review: Invalid user.",
+    "noReviewText": "No review text",
+    "bulkHelper": "Bulk Task Helper"
+  },
+  "confirmedHelpers": {
+    "loading": "Loading confirmed helpers...",
+    "count_one": "{{count}} Confirmed helper",
+    "count_other": "{{count}} Confirmed helpers",
+    "note": "You can review helpers and message them directly",
+    "notFound": "No helpers found",
+    "emptyTitle": "No confirmed helpers",
+    "emptyText": "This task has no confirmed helpers",
+    "someReviewed": "Some helpers reviewed",
+    "taskReviewed": "Task reviewed"
+  },
+  "group": {
+    "chat": "Group Chat",
+    "loading": "Loading group info...",
+    "opening": "Opening chat...",
+    "broadcast": "Broadcast",
+    "members": "{{count}} members",
+    "you": "you",
+    "helperRole": "Helper"
+  },
+  "share": {
+    "message": "Check out this job on Buez: {{title}}",
+    "dialogTitle": "Share Job",
+    "subject": "Job: {{title}}",
+    "newTask": "New Task"
+  },
+  "auth": {
+    "emailNotVerifiedTitle": "Email Not Verified",
+    "emailNotVerifiedDesc": "Please verify your email before logging in.",
+    "accountCreatedTitle": "Account Created!",
+    "accountCreatedDesc": "Please check your email to verify your account.",
+    "deviceLoadingTitle": "Device ID loading",
+    "deviceLoadingDesc": "Please wait a moment before logging in.",
+    "userDataFailed": "Failed to retrieve user data",
+    "notSupported": "Not supported",
+    "appleIosOnly": "Apple Sign-In is only available on iOS",
+    "appleIosVersion": "Sign in with Apple requires iOS 13 or later.",
+    "appleDisabled": "Apple Sign-In is not enabled in Firebase",
+    "appleInvalid": "Invalid Apple credentials. Please try again.",
+    "accountExists": "Account already exists with different credentials"
   }
 }

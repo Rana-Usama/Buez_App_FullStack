@@ -87,7 +87,8 @@ export default function InterestsSection({
   translatedInterests,
   userInterests,
   theme,
-}: any) {
+  t,
+  }: any) {
   if (!translatedInterests) return null;
   const total =
     (userInterests?.selectedCategories?.length || 0) +
@@ -139,7 +140,7 @@ export default function InterestsSection({
             color: theme.heading,
           }}
         >
-          Interests
+          {t("profile.interests.title")}
         </Text>
        
       </View>

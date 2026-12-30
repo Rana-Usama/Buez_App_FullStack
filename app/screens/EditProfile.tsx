@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   View,
   Text,
@@ -25,7 +25,6 @@ import { Icons } from "../config/theme";
 import Toast from "react-native-toast-message";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
-import { cachedTranslate } from "../utils/cachedTranslations";
 import CustomNav from "../components/common/CustomNav";
 import Colors from "../config/Colors";
 import AvatarInitials from "../components/common/DefaultAvatars";
@@ -52,16 +51,6 @@ function EditProfile({ navigation }: { navigation: any }) {
     imageUri: null,
   });
 
-  const [translatedTexts, setTranslatedTexts] = useState({
-    biographyTitle: "",
-    biographyPlaceholder: "",
-    biographyHint: "",
-    validationError: "",
-    pleaseEnterName: "",
-    cameraPermissionTitle: "",
-    cameraPermissionMessage: "",
-  });
-
   const [inputField, setInputField] = useState<InputFieldType[]>([
     {
       placeholder: `${t("editProfile.txt1")}`,
@@ -73,63 +62,6 @@ function EditProfile({ navigation }: { navigation: any }) {
 
   const [biography, setBiography] = useState("");
   const [isTranslating, setIsTranslating] = useState(false);
-
-  // Translate static texts
-  useEffect(() => {
-    const translateTexts = async () => {
-      try {
-        const [
-          biographyTitle,
-          biographyPlaceholder,
-          biographyHint,
-          validationError,
-          pleaseEnterName,
-          cameraPermissionTitle,
-          cameraPermissionMessage,
-        ] = await Promise.all([
-          cachedTranslate("Biography"),
-          cachedTranslate(
-            "Tell others about yourself, your skills, and experience...",
-          ),
-          cachedTranslate(
-            "Share your professional background, skills, and what makes you a great performer",
-          ),
-          cachedTranslate("Validation Error"),
-          cachedTranslate("Please enter your name"),
-          cachedTranslate("Permission Required"),
-          cachedTranslate(
-            "Sorry, we need camera roll permissions to change your profile picture.",
-          ),
-        ]);
-
-        setTranslatedTexts({
-          biographyTitle,
-          biographyPlaceholder,
-          biographyHint,
-          validationError,
-          pleaseEnterName,
-          cameraPermissionTitle,
-          cameraPermissionMessage,
-        });
-      } catch (error) {
-        console.log("Error translating texts:", error);
-        setTranslatedTexts({
-          biographyTitle: "Biography",
-          biographyPlaceholder:
-            "Tell others about yourself, your skills, and experience...",
-          biographyHint:
-            "Share your professional background, skills, and what makes you a great performer",
-          validationError: "Validation Error",
-          pleaseEnterName: "Please enter your name",
-          cameraPermissionTitle: "Permission Required",
-          cameraPermissionMessage:
-            "Sorry, we need camera roll permissions to change your profile picture.",
-        });
-      }
-    };
-
-    translateTexts();
-  }, []);
 
   const handleChange = (text: string, i: number) => {
     let tempFields = [...inputField];
@@ -146,9 +78,8 @@ function EditProfile({ navigation }: { navigation: any }) {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
       Alert.alert(
-        translatedTexts.cameraPermissionTitle || "Permission Required",
-        translatedTexts.cameraPermissionMessage ||
-          "Sorry, we need camera roll permissions to change your profile picture.",
+        t("editProfile.permissionTitle"),
+        t("editProfile.permissionMessage"),
       );
       return;
     }
@@ -203,8 +134,8 @@ function EditProfile({ navigation }: { navigation: any }) {
     if (!userName) {
       Toast.show({
         type: "error",
-        text1: translatedTexts.validationError || "Validation Error",
-        text2: translatedTexts.pleaseEnterName || "Please enter your name",
+        text1: t("editProfile.validationError"),
+        text2: t("editProfile.nameRequired"),
       });
       return;
     }
@@ -372,7 +303,7 @@ function EditProfile({ navigation }: { navigation: any }) {
             <View style={styles.fieldSection}>
               <View style={styles.biographyHeader}>
                 <Text style={[styles.fieldLabel, { color: theme.heading }]}>
-                  {translatedTexts?.biographyTitle || "Biography"}
+                  {t("editProfile.biography")}
                 </Text>
                 <Text style={[styles.charCount, { color: theme.darkGrey }]}>
                   {biography?.length}/300
@@ -396,15 +327,12 @@ function EditProfile({ navigation }: { navigation: any }) {
                         { color: theme.darkGrey },
                       ]}
                     >
-                      Translating...
+                      {t("common.translating")}
                     </Text>
                   </View>
                 ) : (
                   <TextInput
-                    placeholder={
-                      translatedTexts.biographyPlaceholder ||
-                      "Tell others about yourself, your skills, and experience..."
-                    }
+                    placeholder={t("editProfile.biographyPlaceholder")}
                     placeholderTextColor={theme.inputFieldPlaceholder}
                     value={biography}
                     multiline
@@ -418,8 +346,7 @@ function EditProfile({ navigation }: { navigation: any }) {
               </View>
 
               <Text style={[styles.biographyHint, { color: theme.darkGrey }]}>
-                {translatedTexts.biographyHint ||
-                  "Share your professional background, skills, and what makes you a great performer"}
+                {t("editProfile.biographyHint")}
               </Text>
             </View>
           </View>

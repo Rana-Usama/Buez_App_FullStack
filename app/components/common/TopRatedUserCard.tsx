@@ -229,7 +229,7 @@ const TopRatedUserCard: React.FC<TopRatedUserCardProps> = ({
               numberOfLines={1}
               ellipsizeMode="tail"
             >
-              {user.name || "User"}
+              {user.name || t("profileRank.txt16")}
             </Text>
             <Text
               style={[styles.userHandle, { color: c.handle }]}

@@ -28,6 +28,8 @@ import { REQUEST_STATUS } from "../utils/gloabals";
 import { removeMemberFromGroupChat } from "./GroupChat.service";
 import { WithId } from "../types/firestore.types";
 import { sendPushToUser } from "../utils/pushNotify";
+import { getTaskTitle, getTaskTypeLabel } from "../utils/taskLabels";
+import i18n from "../translation/i18n";
 import { trackEvent } from "../observability/events";
 
 const db = FIREBASE_DB;
@@ -261,7 +263,8 @@ export const getRequestList = (
             (task) =>
               (task?.description || "").toLowerCase().includes(qLower) ||
               (task?.user?.userName || "").toLowerCase().includes(qLower) ||
-              (task?.taskType || "").toLowerCase().includes(qLower),
+              (task?.taskType || "").toLowerCase().includes(qLower) ||
+              getTaskTypeLabel(task?.taskType).toLowerCase().includes(qLower),
           );
         }
 
@@ -582,8 +585,11 @@ export const sendTaskCancellationNotification = async ({
     await sendPushToUser({
       userId: owner?.userId,
       token: owner?.token,
-      title: "Spot Cancelled",
-      body: message,
+      title: i18n.t("pushNotifications.spotCancelledTitle"),
+      body: i18n.t("pushNotifications.spotCancelledBody", {
+        name: canceller?.userName || i18n.t("common.someone"),
+        task: getTaskTitle(task) || i18n.t("common.task"),
+      }),
     });
   } catch (error) {
     console.log("sendTaskCancellationNotification push error:", error);

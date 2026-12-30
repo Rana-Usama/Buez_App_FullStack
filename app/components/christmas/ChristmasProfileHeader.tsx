@@ -13,6 +13,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import Feather from "@expo/vector-icons/Feather";
 import Svg, { Path, Polygon } from "react-native-svg";
 import { ChristmasColors } from "../../config/christmas";
+import { useTranslation } from "react-i18next";
 import AvatarInitials from "../common/DefaultAvatars";
 import SnowfallOverlay from "./SnowfallOverlay";
 import SantaHat from "./SantaHat";
@@ -59,6 +60,7 @@ const ChristmasProfileHeader: React.FC<Props> = ({
   onBack,
   onEdit,
 }) => {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width, height: screenHeight } = useWindowDimensions();
   const bandHeight = insets.top + RFPercentage(22);
@@ -111,7 +113,7 @@ const ChristmasProfileHeader: React.FC<Props> = ({
             onPress={onBack}
             activeOpacity={0.7}
             accessibilityRole="button"
-            accessibilityLabel="Back"
+            accessibilityLabel={t("postRequest.back")}
             style={styles.iconButton}
           >
             <Ionicons
@@ -127,7 +129,7 @@ const ChristmasProfileHeader: React.FC<Props> = ({
             onPress={onEdit}
             activeOpacity={0.7}
             accessibilityRole="button"
-            accessibilityLabel="Edit profile"
+            accessibilityLabel={t("profile.txt2")}
             style={styles.iconButton}
           >
             <Feather name="edit-2" size={RFPercentage(2.1)} color="white" />

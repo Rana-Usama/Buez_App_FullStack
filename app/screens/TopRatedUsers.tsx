@@ -82,7 +82,7 @@ const TopRatedUsers = ({ navigation }: any) => {
 
         const mappedUsers = apiUsers.map((user, index) => ({
           id: user.userId || `user-${index}`,
-          userName: user.name || "Unknown User",
+          userName: user.name || t("messages.unknownUser"),
           profileImage: user.profileImage || null,
           memberSince: user.memberSince,
           activeTasks: user.activeCount || 0,
@@ -329,7 +329,7 @@ const TopRatedUsers = ({ navigation }: any) => {
                   { color: isDark ? Colors.darkGrey : Colors.primary },
                 ]}
               >
-                {user.distance} km away
+                {t("profileRank.kmAway", { distance: user.distance })}
               </Text>
             </View>
           )}

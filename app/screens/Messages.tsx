@@ -43,6 +43,8 @@ import { useExitAppOnBack } from "../utils/appBack";
 import { useAppTheme } from "../contexts/themeContext";
 import { formatChatTimestamp } from "../services/Shared.service";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTitle } from "../utils/taskLabels";
+import i18n from "../translation/i18n";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import FounderBadgeById from "../components/common/FounderBadgeById";
@@ -123,14 +125,12 @@ const mapGroupChatDoc = async (d: any, currentUserId: string): Promise<any> => {
     id: d.id,
     type: "group",
     groupTitle:
-      data.taskType === "Other"
-        ? data.customTaskTitle || "Group Chat"
-        : data.taskType || "Group Chat",
+      getTaskTitle(data as any) || i18n.t("group.chat"),
     members: data.members || [],
     lastMessage: rawText
       ? {
           text: isSentByCurrentUser
-            ? `You: ${rawText}`
+            ? `${i18n.t("common.you")}: ${rawText}`
             : senderName
               ? `${senderName}: ${rawText}`
               : rawText,
@@ -410,6 +410,16 @@ function Messages({ navigation }: any) {
       setLoadingMore(false);
     }
   }, [lastVisible, loadingMore, userId, mergeChats]);
+
+  // The filter is stored by its label and previews are translated once, so both
+  // need a refresh when the app language changes while this tab stays mounted.
+  const languageRef = useRef(i18n.language);
+  useEffect(() => {
+    if (languageRef.current === i18n.language) return;
+    languageRef.current = i18n.language;
+    setActiveFilter(t("messages.txt2"));
+    fetchInitialChats();
+  }, [i18n.language, fetchInitialChats]);
 
   const refreshChats = useCallback(async () => {
     setIsRefreshing(true);

@@ -16,6 +16,7 @@ import {
   useNavigation,
 } from "@react-navigation/native";
 import { ChristmasColors } from "../../config/christmas";
+import { useTranslation } from "react-i18next";
 import { useNotifications } from "../../contexts/notification.context";
 import SnowfallOverlay from "./SnowfallOverlay";
 import ChristmasLights, { getLightsStrandHeight } from "./ChristmasLights";
@@ -32,6 +33,7 @@ const ChristmasHomeHeader: React.FC<Props> = ({
   subtitle,
   children,
 }) => {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width, height: screenHeight } = useWindowDimensions();
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
@@ -57,7 +59,7 @@ const ChristmasHomeHeader: React.FC<Props> = ({
           onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
           activeOpacity={0.7}
           accessibilityRole="button"
-          accessibilityLabel="Menu"
+          accessibilityLabel={t("common.menu")}
           style={styles.iconButton}
         >
           <Ionicons name="menu" size={RFPercentage(2.8)} color="white" />
@@ -76,7 +78,7 @@ const ChristmasHomeHeader: React.FC<Props> = ({
           onPress={() => navigation.navigate("Notifications")}
           activeOpacity={0.7}
           accessibilityRole="button"
-          accessibilityLabel="Notifications"
+          accessibilityLabel={t("notifications.txt4")}
           style={styles.iconButton}
         >
           <Ionicons

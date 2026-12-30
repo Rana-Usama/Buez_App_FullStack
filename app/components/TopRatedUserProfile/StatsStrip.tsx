@@ -95,7 +95,7 @@ export default function StatsStrip({ stats, theme, t }: Props) {
         }}
       />
       <StatItem
-        label="Member Since"
+        label={t("profileRank.memberSince")}
         value={stats?.memberSince?.split(" ")[2] || "2024"}
         icon="calendar-outline"
         color="#e67e22"

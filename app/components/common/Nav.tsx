@@ -23,6 +23,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 // config
 import Colors from "../../config/Colors";
+import { useTranslation } from "react-i18next";
 import { Icons } from "../../config/theme";
 import { useNotifications } from "../../contexts/notification.context";
 import { useAppTheme } from "../../contexts/themeContext";
@@ -77,9 +78,10 @@ const Nav: React.FC<NavProps> = ({
   rightAction,
   leftAction,
   subtitle,
-  searchPlaceholder = "Search...",
+  searchPlaceholder,
   autoFocusSearch = false,
 }) => {
+  const { t } = useTranslation();
   const { unreadCount } = useNotifications();
   const { theme } = useAppTheme();
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
@@ -260,7 +262,7 @@ const Nav: React.FC<NavProps> = ({
           />
           <TextInput
             style={styles.searchInput}
-            placeholder={searchPlaceholder}
+            placeholder={searchPlaceholder ?? t("home.txt2")}
             placeholderTextColor={Colors.heroStatsLabel}
             value={searchQuery}
             onChangeText={handleSearchChange}

@@ -15,6 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Feather from "@expo/vector-icons/Feather";
 import Colors from "../config/Colors";
 import { useTranslation } from "react-i18next";
+import { getTaskTypeLabel } from "../utils/taskLabels";
 import { useAppTheme } from "../contexts/themeContext";
 import { useShareJob } from "../job-sharing/useShareJob";
 import BoostTile, { useShowBoostTile } from "../components/referral/BoostTile";
@@ -54,7 +55,7 @@ function SuccessScreen({ navigation }) {
     if (!taskData?.id || isSharing) return;
     shareJob({
       jobId: taskData.id,
-      jobTitle: taskData.taskType || "New Task",
+      jobTitle: getTaskTypeLabel(taskData.taskType) || t("share.newTask"),
       jobDescription: taskData.description || "",
       companyName: "Buez",
     });

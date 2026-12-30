@@ -49,6 +49,14 @@ import { createNewChat } from "../services/Chat.service";
 import { useUser } from "../contexts/user.context";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import {
+  getDurationLabel as getTaskDurationLabel,
+  getTaskTitle,
+  getTaskTypeLabel,
+  isOtherTaskType,
+  translateSubTasks,
+} from "../utils/taskLabels";
+import { getDateLocale } from "../utils/dateLocale";
 import { sendPushToUser } from "../utils/pushNotify";
 import {
   formatCurrency,
@@ -191,7 +199,7 @@ const customButtonStyles = StyleSheet.create({
 });
 
 function OfferDetail({ navigation, route }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useAppTheme();
   const currentUser = useUser();
   const currentUserId = getAuth().currentUser?.uid;
@@ -328,7 +336,7 @@ function OfferDetail({ navigation, route }) {
   const formatScheduledDateTime = () => {
     if (postRequest?.scheduledDateTime) {
       const date = new Date(postRequest.scheduledDateTime);
-      return date.toLocaleString("en-US", {
+      return date.toLocaleString(getDateLocale(), {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -339,7 +347,7 @@ function OfferDetail({ navigation, route }) {
       const date = new Date(postRequest.selectedDate);
       const time = new Date(postRequest.selectedTime);
       date.setHours(time.getHours(), time.getMinutes());
-      return date.toLocaleString("en-US", {
+      return date.toLocaleString(getDateLocale(), {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -362,29 +370,6 @@ function OfferDetail({ navigation, route }) {
     checkGroupChat();
   }, [confirmedWorkers, postRequest?.id]);
 
-  // Get duration label
-  const getDurationLabel = () => {
-    if (postRequest?.durationLabel) {
-      return postRequest.durationLabel;
-    }
-    if (postRequest?.estimatedDuration) {
-      const durationOptions = [
-        { value: "less_than_1", label: "< 1 hour" },
-        { value: "1_2_hours", label: "1-2 hours" },
-        { value: "2_4_hours", label: "2-4 hours" },
-        { value: "4_6_hours", label: "4-6 hours" },
-        { value: "6_8_hours", label: "6-8 hours" },
-        { value: "full_day", label: "Full day" },
-        { value: "multiple_days", label: "Multiple days" },
-      ];
-      const duration = durationOptions.find(
-        (d) => d.value === postRequest.estimatedDuration,
-      );
-      return duration?.label || "Duration not specified";
-    }
-    return null;
-  };
-
   // 1. Add state
   const [translatedSubTasks, setTranslatedSubTasks] = useState([]);
 
@@ -397,7 +382,7 @@ function OfferDetail({ navigation, route }) {
       }
     };
     if (postRequest) doTranslate();
-  }, [postRequest?.selectedSubTasks]);
+  }, [postRequest?.selectedSubTasks, i18n.language]);
 
   // 3. Replace selectedSubTasks usage
   const selectedSubTasks =
@@ -412,7 +397,7 @@ function OfferDetail({ navigation, route }) {
   const hasMoreSubTasks = selectedSubTasks.length > 5;
 
   const scheduledDateTime = formatScheduledDateTime();
-  const durationLabel = getDurationLabel();
+  const durationLabel = getTaskDurationLabel(postRequest);
 
   // Animations
   useEffect(() => {
@@ -470,23 +455,18 @@ function OfferDetail({ navigation, route }) {
   const getSlotStatusText = () => {
     const remaining = getRemainingSlots();
     if (remaining <= 0) {
-      return t("offerDetail.full") || "All slots filled";
+      return t("offerDetail.full");
     }
-    return (
-      t("offerDetail.slotsAvailable", { count: remaining }) ||
-      `${remaining} slots available`
-    );
+    return t("offerDetail.slotsAvailable", { count: remaining });
   };
 
   // Get requester status text
   const getRequesterStatusText = () => {
     const confirmedCount = confirmedWorkers.length;
-    return (
-      t("offerDetail.confirmedStatus", {
-        confirmed: confirmedCount,
-        total: numberOfWorkers,
-      }) || `${confirmedCount} of ${numberOfWorkers} helpers confirmed`
-    );
+    return t("offerDetail.confirmedStatus", {
+      confirmed: confirmedCount,
+      total: numberOfWorkers,
+    });
   };
 
   // Check if chat is enabled for bulk requests
@@ -592,10 +572,11 @@ function OfferDetail({ navigation, route }) {
   // Translation function with cache
   const translateWithCache = async (text) => {
     if (!text) return "";
-    if (translationCache[text]) return translationCache[text];
+    const cacheKey = `${i18n.language}-${text}`;
+    if (translationCache[cacheKey]) return translationCache[cacheKey];
     try {
       const translated = await cachedTranslate(text);
-      translationCache[text] = translated;
+      translationCache[cacheKey] = translated;
       return translated;
     } catch (err) {
       console.log("Translation failed:", err);
@@ -612,7 +593,7 @@ function OfferDetail({ navigation, route }) {
         translatedCompensation,
         translatedCustomTitle,
       ] = await Promise.all([
-        translateWithCache(postRequest.taskType || ""),
+        getTaskTypeLabel(postRequest.taskType),
         translateWithCache(postRequest.description || ""),
         translateWithCache(postRequest.otherCompensation || ""),
         translateWithCache(postRequest.customTaskTitle || ""),
@@ -627,19 +608,7 @@ function OfferDetail({ navigation, route }) {
     if (postRequest) {
       translateOfferData();
     }
-  }, [postRequest]);
-
-  // Translate sub-tasks if needed
-  const translateSubTasks = async (subTasks) => {
-    if (!subTasks || subTasks.length === 0) return [];
-    const translated = await Promise.all(
-      subTasks.map(async (subTask) => ({
-        ...subTask,
-        name: await translateWithCache(subTask.name || ""),
-      })),
-    );
-    return translated;
-  };
+  }, [postRequest, i18n.language]);
 
   // Translate reviews and calculate average rating
   useEffect(() => {
@@ -671,7 +640,7 @@ function OfferDetail({ navigation, route }) {
       }
     };
     translateReviews();
-  }, [postRequest?.reviews]);
+  }, [postRequest?.reviews, i18n.language]);
 
   // Chat handler
   // 1:1 chat with task owner (non-bulk or non-confirmed workers)
@@ -946,10 +915,8 @@ function OfferDetail({ navigation, route }) {
 
       Toast.show({
         type: "success",
-        text1: t("offerDetail.applicationSent") || "Application Sent",
-        text2:
-          t("offerDetail.waitForConfirmation") ||
-          "Waiting for confirmation from requester",
+        text1: t("offerDetail.applicationSent"),
+        text2: t("offerDetail.waitForConfirmation"),
       });
     } catch (error) {
       console.log("Error applying:", error);
@@ -957,8 +924,8 @@ function OfferDetail({ navigation, route }) {
 
       Toast.show({
         type: "error",
-        text1: "Error",
-        text2: error.message || "Failed to submit application",
+        text1: t("common.error"),
+        text2: t("validations.somethingWentWrong"),
       });
     } finally {
       setLoading(false);
@@ -1088,14 +1055,11 @@ function OfferDetail({ navigation, route }) {
       await sendPushToUser({
         userId: postRequest?.userId,
         token: postRequest?.user?.token,
-        title: "New Application",
-        body: `${
-          currentUser?.userData?.userName || "Someone"
-        } has applied to your "${
-          postRequest?.taskType === "Other"
-            ? postRequest?.customTaskTitle
-            : postRequest?.taskType
-        }" request`,
+        title: t("pushNotifications.newApplicationTitle"),
+        body: t("pushNotifications.newApplicationBody", {
+          name: currentUser?.userData?.userName || t("common.someone"),
+          task: getTaskTitle(postRequest),
+        }),
       });
     } catch (error) {
       console.log("Notification error:", error);
@@ -1121,7 +1085,7 @@ function OfferDetail({ navigation, route }) {
             marginTop: RFPercentage(0.8),
           }}
         >
-          {t("taskApplicants.loading") || "Loading..."}
+          {t("taskApplicants.loading")}
         </Text>
       </View>
     );
@@ -1138,11 +1102,11 @@ function OfferDetail({ navigation, route }) {
         }}
       >
         <Text style={{ color: theme.darkGrey }}>
-          {t("offerDetail.notFound") || "This task is no longer available."}
+          {t("offerDetail.notFound")}
         </Text>
         <TouchableOpacity onPress={goBackToOrigin} style={customButtonStyles.touchableOpacity}>
           <Text style={{ color: theme.primary }}>
-            {t("common.goBack") || "Go back"}
+            {t("common.goBack")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -1179,7 +1143,7 @@ function OfferDetail({ navigation, route }) {
       : translatedOffer?.otherCompensation || postRequest?.otherCompensation;
 
   const heroTitle =
-    postRequest?.taskType === "Other"
+    isOtherTaskType(postRequest?.taskType)
       ? translatedOffer?.customTaskTitle || translatedOffer?.taskType
       : translatedOffer?.taskType;
 
@@ -1282,10 +1246,7 @@ function OfferDetail({ navigation, route }) {
             <View style={styles.categoryPill}>
               {getCategoryIcon(postRequest?.category)}
               <Text style={styles.categoryText}>
-                {postRequest?.taskType === "Other"
-                  ? translatedOffer?.customTaskTitle ||
-                    translatedOffer?.taskType
-                  : translatedOffer?.taskType}
+                {heroTitle}
               </Text>
             </View>
           </View>
@@ -1822,7 +1783,7 @@ function OfferDetail({ navigation, route }) {
                 {currentUserId === postRequest?.userId ? (
                   <CustomAppButton
                     title={
-                      t("offerDetail.viewApplications") || "View Applications"
+                      t("offerDetail.viewApplications")
                     }
                     onPress={() =>
                       navigation.navigate("TaskApplicantsScreen", {
@@ -1850,7 +1811,7 @@ function OfferDetail({ navigation, route }) {
                   </View>
                 ) : canApply() ? (
                   <CustomAppButton
-                    title={t("offerDetail.imAvailable") || "I'm available"}
+                    title={t("offerDetail.imAvailable")}
                     onPress={handleApply}
                     loading={loading}
                     icon="add-circle"
@@ -1868,8 +1829,8 @@ function OfferDetail({ navigation, route }) {
                       numberOfLines={1}
                     >
                       {getRemainingSlots() <= 0
-                        ? t("offerDetail.full") || "All slots filled"
-                        : t("offerDetail.cannotApply") || "Cannot apply"}
+                        ? t("offerDetail.full")
+                        : t("offerDetail.cannotApply")}
                     </Text>
                   </View>
                 )}
@@ -1919,7 +1880,7 @@ function OfferDetail({ navigation, route }) {
                 {isPostOwner ? (
                   <CustomAppButton
                     title={
-                      t("offerDetail.viewApplications") || "View Applications"
+                      t("offerDetail.viewApplications")
                     }
                     onPress={() =>
                       navigation.navigate("TaskApplicantsScreen", {
@@ -1946,7 +1907,7 @@ function OfferDetail({ navigation, route }) {
                   </View>
                 ) : canApply() ? (
                   <CustomAppButton
-                    title={t("offerDetail.imAvailable") || "I'm available"}
+                    title={t("offerDetail.imAvailable")}
                     onPress={handleApply}
                     loading={loading}
                     icon="add-circle"
@@ -1963,7 +1924,7 @@ function OfferDetail({ navigation, route }) {
                       style={[styles.disabledText, customButtonStyles.text4]}
                       numberOfLines={1}
                     >
-                      {t("offerDetail.cannotApply") || "Cannot apply"}
+                      {t("offerDetail.cannotApply")}
                     </Text>
                   </View>
                 )}

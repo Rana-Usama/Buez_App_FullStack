@@ -17,7 +17,6 @@ import {
 import * as SecureStore from "expo-secure-store";
 import i18n from "./i18n";
 import Colors from "../config/Colors";
-import { setCurrentLanguage } from "../utils/cachedTranslations";
 import { Ionicons } from "@expo/vector-icons";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -25,22 +24,24 @@ const LANGUAGE_SELECTED_KEY = "languageOnboardingDone";
 const APP_LANGUAGE_KEY = "appLanguage";
 
 const LANGUAGES = [
-  { label: "Swiss German", code: "de-CH", flag: "🇨🇭", nativeLabel: "Schweizerdeutsch" },
-  { label: "German",       code: "de-DE", flag: "🇩🇪", nativeLabel: "Deutsch" },
-  { label: "French",       code: "fr",    flag: "🇫🇷", nativeLabel: "Français" },
-  { label: "Italian",      code: "it",    flag: "🇮🇹", nativeLabel: "Italiano" },
-  { label: "Spanish",      code: "es",    flag: "🇪🇸", nativeLabel: "Español" },
-  { label: "English",      code: "en",    flag: "🇬🇧", nativeLabel: "English" },
+  { code: "de-CH", flag: "🇨🇭", nativeLabel: "Schweizerdeutsch" },
+  { code: "de-DE", flag: "🇩🇪", nativeLabel: "Deutsch" },
+  { code: "fr",    flag: "🇫🇷", nativeLabel: "Français" },
+  { code: "it",    flag: "🇮🇹", nativeLabel: "Italiano" },
+  { code: "es",    flag: "🇪🇸", nativeLabel: "Español" },
+  { code: "en",    flag: "🇬🇧", nativeLabel: "English" },
 ];
 
 // ─── Language Row Item ────────────────────────────────────────────────────────
 const LanguageItem = memo(
   ({
     item,
+    label,
     isSelected,
     onSelect,
   }: {
     item: (typeof LANGUAGES)[0];
+    label: string;
     isSelected: boolean;
     onSelect: (code: string) => void;
   }) => (
@@ -57,8 +58,8 @@ const LanguageItem = memo(
             isSelected && styles.languageLabelSelected,
           ]}
         >
-          {item.label}
-        </Text>
+          {label}
+          </Text>
         <Text style={styles.nativeLabel}>{item.nativeLabel}</Text>
       </View>
       <View
@@ -90,7 +91,6 @@ const LanguageOnboardingModal = ({
   const handleConfirm = useCallback(async () => {
     try {
       i18n.changeLanguage(selected);
-      setCurrentLanguage(selected);
       await SecureStore.setItemAsync(APP_LANGUAGE_KEY, selected);
       await SecureStore.setItemAsync(LANGUAGE_SELECTED_KEY, "true");
     } catch (e) {
@@ -103,6 +103,7 @@ const LanguageOnboardingModal = ({
     ({ item }: { item: (typeof LANGUAGES)[0] }) => (
       <LanguageItem
         item={item}
+        label={i18n.getFixedT(selected)(`languages.${item.code}`)}
         isSelected={selected === item.code}
         onSelect={handleSelect}
       />
@@ -160,6 +161,8 @@ const LanguageSheet = ({
   onConfirm: () => void;
 }) => {
   const insets = useSafeAreaInsets();
+  // Nothing is applied until Continue, so preview the highlighted language.
+  const t = i18n.getFixedT(selected);
 
   // Sit the CTA above the gesture bar / nav bar. targetSdk 35 (Android 15)
   // forces edge-to-edge, so the sheet now draws underneath the system nav
@@ -182,10 +185,10 @@ const LanguageSheet = ({
             <View style={styles.iconWrap}>
               <Ionicons name="language" size={RFPercentage(3)} color={Colors.primary} />
             </View>
-            <Text style={styles.title}>Choose Your Language</Text>
+            <Text style={styles.title}>{t("languages.chooseTitle")}</Text>
             <Text style={styles.subtitle}>
-              Select the language you'd like to use in the app.{"\n"}
-              You can change this anytime in Settings.
+              {t("languages.chooseSubtitle")}{"\n"}
+              {t("languages.chooseNote")}
             </Text>
           </View>
 
@@ -209,7 +212,7 @@ const LanguageSheet = ({
             style={styles.confirmButton}
             onPress={onConfirm}
           >
-            <Text style={styles.confirmText}>Continue</Text>
+            <Text style={styles.confirmText}>{t("languages.continue")}</Text>
             <Ionicons
               name="arrow-forward"
               size={RFPercentage(2.2)}

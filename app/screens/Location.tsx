@@ -63,7 +63,7 @@ export default function Location({ navigation, route }) {
           );
           console.log("📍 Reverse Geocoding Response:", response.data);
           const results = response.data.results;
-          const address = results[0]?.formatted_address || "Current Location";
+          const address = results[0]?.formatted_address || t("location.current");
           const addressComponents = results[0]?.address_components;
 
           const addressInfo = extractAddressInfo(addressComponents);
@@ -87,7 +87,7 @@ export default function Location({ navigation, route }) {
           setMarker(loc);
           setSelectedLocation({
             ...loc,
-            name: "Current Location",
+            name: t("location.current"),
             countryCode: null,
             country: null,
             city: null,
@@ -96,8 +96,8 @@ export default function Location({ navigation, route }) {
         }
       } else {
         Alert.alert(
-          "Location Permission",
-          "We need location access to show your current position. You can still search or pick manually."
+          t("location.permissionTitle"),
+          t("location.permissionMessage")
         );
       }
     };
@@ -119,7 +119,7 @@ export default function Location({ navigation, route }) {
         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${coordinate.latitude},${coordinate.longitude}&key=${key}`
       );
       const results = response.data.results;
-      const address = results[0]?.formatted_address || "Selected Location";
+      const address = results[0]?.formatted_address || t("location.selected");
       const addressComponents = results[0]?.address_components;
       const addressInfo = extractAddressInfo(addressComponents);
       const locationData = {
@@ -137,7 +137,7 @@ export default function Location({ navigation, route }) {
       setSelectedLocation({
         latitude: coordinate.latitude,
         longitude: coordinate.longitude,
-        name: "Unknown Location",
+        name: t("location.unknown"),
         countryCode: null,
         country: null,
         city: null,
@@ -297,7 +297,7 @@ export default function Location({ navigation, route }) {
         {marker && (
           <Marker
             coordinate={marker}
-            title={selectedLocation?.name || "Selected Location"}
+            title={selectedLocation?.name || t("location.selected")}
           />
         )}
       </MapView>

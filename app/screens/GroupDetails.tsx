@@ -23,6 +23,7 @@ import Colors from "../config/Colors";
 import { Icons } from "../config/theme";
 import { useTranslation } from "react-i18next";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel, isOtherTaskType } from "../utils/taskLabels";
 import MemberRow from "../components/group/MemberRow";
 
 interface Member {
@@ -52,7 +53,7 @@ interface GroupData {
 const GroupDetails = ({ navigation, route }: any) => {
   const { theme } = useAppTheme();
   const { groupChatId, currentUserId, currentUserName } = route.params;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [groupData, setGroupData] = useState<GroupData | null>(null);
   const [loading, setLoading] = useState(true);
   const [chattingWith, setChattingWith] = useState<string | null>(null);
@@ -105,17 +106,14 @@ const GroupDetails = ({ navigation, route }: any) => {
     if (!groupData) return;
 
     // Translate group title
-    const rawTitle =
-      groupData.taskType === "Other"
-        ? groupData.customTaskTitle || ""
-        : groupData.taskType || "";
-
-    if (rawTitle) {
-      cachedTranslate(rawTitle).then((translated) =>
-        setTranslatedTitle(translated || t("taskApplicants.group")),
+    if (!isOtherTaskType(groupData.taskType)) {
+      setTranslatedTitle(
+        getTaskTypeLabel(groupData.taskType) || t("taskApplicants.group"),
       );
     } else {
-      setTranslatedTitle(t("taskApplicants.group"));
+      cachedTranslate(groupData.customTaskTitle || "").then((translated) =>
+        setTranslatedTitle(translated || t("taskApplicants.group")),
+      );
     }
 
     // Translate description
@@ -135,7 +133,7 @@ const GroupDetails = ({ navigation, route }: any) => {
     } else {
       setTranslatedLastMessage("");
     }
-  }, [groupData]);
+  }, [groupData, i18n.language]);
 
   console.log("Group data updated:", translatedLastMessage);
 
@@ -195,7 +193,7 @@ const GroupDetails = ({ navigation, route }: any) => {
       <View style={[styles.loadingContainer, { backgroundColor: theme.white }]}>
         <ActivityIndicator size="large" color={theme.mode === "dark" ? Colors.darkGrey : Colors.primary} />
         <Text style={[styles.loadingText, { color: theme.mode === "dark" ? Colors.darkGrey : Colors.primary }]}>
-          Loading group info...
+          {t("group.loading")}
         </Text>
       </View>
     );
@@ -277,7 +275,7 @@ const GroupDetails = ({ navigation, route }: any) => {
               </View>
             </View>
             <Text style={styles.heroTitle} numberOfLines={1}>
-              Broadcast : {translatedTitle || t("taskApplicants.group")}
+              {t("group.broadcast")} : {translatedTitle || t("taskApplicants.group")}
             </Text>
 
             {description && (
@@ -513,7 +511,7 @@ const GroupDetails = ({ navigation, route }: any) => {
           >
             <ActivityIndicator size="small" color={Colors.primary} />
             <Text style={[styles.chatLoadingText, { color: theme.heading }]}>
-              Opening chat...
+              {t("group.opening")}
             </Text>
           </View>
         </View>

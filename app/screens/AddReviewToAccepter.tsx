@@ -27,29 +27,18 @@ import {
   doc,
   where,
 } from "firebase/firestore";
-import moment from "moment";
 import MyAppButton from "../components/common/MyAppButton";
 import Colors from "../config/Colors";
 import { Icons } from "../config/theme";
 import { FIREBASE_DB } from "../../firebaseConfig";
 import { useUser } from "../contexts/user.context";
-import * as SecureStore from "expo-secure-store";
-import * as Localization from "expo-localization";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { formatShortDate } from "../utils/dateLocale";
 import { useTranslation } from "react-i18next";
 import CustomNav from "../components/common/CustomNav";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import { getAvatarColors } from "../config/avatarColors";
-
-const getTargetLanguage = async () => {
-  try {
-    const stored = await SecureStore.getItemAsync("appLanguage");
-    return stored || Localization.locale.split("-")[0] || "en";
-  } catch {
-    return "en";
-  }
-};
 
 type Translations = {
   addReview: string;
@@ -110,23 +99,41 @@ function AddReviewToAccepter() {
   const { params } = useRoute();
   const { userData } = useUser();
   const { theme } = useAppTheme();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const typedParams = params as ParamsType;
   const task = typedParams.task || {};
   const recipientUser = task?.acceptedBy ?? {
     userId: "",
-    userName: "User",
+    userName: t("profileRank.txt16"),
     profileImage: null,
     token: null,
     email: null,
   };
   const taskId = task?.taskId || "";
   const originalDesc = task?.description ?? "";
-  const completedOn = moment(
-    task?.createdAt?.toDate?.() ?? task?.createdAt ?? new Date(),
-  ).format("MMM D, YYYY");
-  const { t } = useTranslation();
-  const [lang, setLang] = useState("en");
-  const [tr, setTr] = useState<Partial<Translations>>({});
+  const completedOn = formatShortDate(
+    new Date(task?.createdAt?.toDate?.() ?? task?.createdAt ?? Date.now()),
+  );
+  // Labels follow the app language (locale files)
+  const tr: Translations = {
+    addReview: t("myRequests.addReview"),
+    howExperience: t("reviewForm.howExperience"),
+    shareThoughts: t("reviewForm.shareThoughts"),
+    completedOn: t("reviewForm.completedOn"),
+    translating: t("common.translating"),
+    pleaseWrite: t("reviewForm.pleaseWrite"),
+    addingReview: t("reviewForm.addingReview"),
+    success: t("reviewForm.success"),
+    reviewSubmitted: t("reviewForm.submitted"),
+    error: t("common.error"),
+    couldNotSubmit: t("reviewForm.submitFailed"),
+    taskCompleted: t("reviewForm.taskCompletedBy"),
+    writeReview: t("reviewForm.writeReview"),
+    characters: t("reviewForm.characters"),
+    tap: t("reviewForm.tapToRate"),
+    bulk: t("reviewForm.bulkHelper"),
+  };
   const [taskDesc, setTaskDesc] = useState(originalDesc);
   const [rating, setRating] = useState([false, false, false, false, false]);
   const [reviewText, setReviewText] = useState("");
@@ -207,7 +214,7 @@ function AddReviewToAccepter() {
     try {
       const translatedReview = reviewText
         ? await cachedTranslate(reviewText)
-        : await cachedTranslate("No review text");
+        : t("reviewForm.noReviewText");
 
       const previewText =
         translatedReview.length > 50
@@ -223,7 +230,7 @@ function AddReviewToAccepter() {
           },
           body: JSON.stringify({
             fcmToken: recipientUser?.token,
-            title: `${userData?.userName} left you a review!`,
+            title: t("pushNotifications.leftReview", { name: userData?.userName }),
             body: `${previewText}`,
             data: {
               type: "review_added",
@@ -253,41 +260,6 @@ function AddReviewToAccepter() {
     }
   };
 
-  // Translations-----
-  useEffect(() => {
-    (async () => {
-      const l = await getTargetLanguage();
-      setLang(l);
-      const phrases = {
-        addReview: "Add Review",
-        howExperience: "How Was Your Experience?",
-        shareThoughts: "Share your thoughts...",
-        completedOn: "Completed on",
-        translating: "Translating...",
-        pleaseWrite: "Please write a review.",
-        addingReview: "Adding Review",
-        success: "Success",
-        reviewSubmitted: "Review submitted!",
-        error: "Error",
-        couldNotSubmit: "Could not submit review.",
-        taskCompleted: "Your Task Completed By",
-        writeReview: "Write your review",
-        characters: "characters",
-        tap: "Tap to rate",
-        bulk: "Bulk Task Helper",
-      };
-      const vals = await Promise.all(
-        Object.values(phrases).map((txt) => cachedTranslate(txt)),
-      );
-      const map = Object.keys(phrases).reduce((acc, k, i) => {
-        acc[k as keyof Translations] =
-          vals[i] || phrases[k as keyof Translations];
-        return acc;
-      }, {} as Translations);
-      setTr(map);
-    })();
-  }, []);
-
   useEffect(() => {
     if (!originalDesc) return;
     (async () => {
@@ -316,8 +288,8 @@ function AddReviewToAccepter() {
     if (reviewText.trim() === "") {
       Toast.show({
         type: "info",
-        text1: tr.addingReview || "Adding Review",
-        text2: tr.pleaseWrite || "Please write a review.",
+        text1: tr.addingReview,
+        text2: tr.pleaseWrite,
       });
       return;
     }
@@ -330,8 +302,8 @@ function AddReviewToAccepter() {
       if (!currentUserId) {
         Toast.show({
           type: "error",
-          text1: "Error",
-          text2: "You must be logged in to submit a review.",
+          text1: tr.error,
+          text2: t("reviewForm.loginRequired"),
         });
         setSubmitting(false);
         return;
@@ -347,8 +319,8 @@ function AddReviewToAccepter() {
       if (!reviewedUserId) {
         Toast.show({
           type: "error",
-          text1: "Error",
-          text2: "Cannot submit review: Invalid user.",
+          text1: tr.error,
+          text2: t("reviewForm.invalidUser"),
         });
         setSubmitting(false);
         return;
@@ -458,8 +430,8 @@ function AddReviewToAccepter() {
 
       Toast.show({
         type: "success",
-        text1: tr.success || "Success",
-        text2: `${tr.reviewSubmitted || "Review submitted successfully!"}`,
+        text1: tr.success,
+        text2: tr.reviewSubmitted,
       });
 
       // Navigate back after a delay
@@ -470,8 +442,8 @@ function AddReviewToAccepter() {
       console.log("Review submission error:", e);
       Toast.show({
         type: "error",
-        text1: tr.error || "Error",
-        text2: e.message || tr.couldNotSubmit || "Could not submit review.",
+        text1: tr.error,
+        text2: tr.couldNotSubmit,
       });
     } finally {
       setSubmitting(false);
@@ -500,7 +472,7 @@ function AddReviewToAccepter() {
         backgroundColor={"transparent"}
         translucent
       />
-      <CustomNav title={tr.addReview || "Add Review"} showBack />
+      <CustomNav title={tr.addReview} showBack />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollViewContent}
@@ -584,10 +556,10 @@ function AddReviewToAccepter() {
                   { color: isDark ? Colors.white : Colors.primary },
                 ]}
               >
-                {tr.taskCompleted || "Task Completed"} {recipientUser.userName}
+                {tr.taskCompleted} {recipientUser.userName}
               </Text>
               <Text style={[styles.taskDescription, { color: theme.heading }]}>
-                {taskDesc || tr.translating || "Translating..."}
+                {taskDesc || tr.translating}
               </Text>
               <View
                 style={[
@@ -628,7 +600,7 @@ function AddReviewToAccepter() {
             ]}
           >
             <Text style={[styles.ratingTitle, { color: theme.heading }]}>
-              {tr.howExperience || "How Was Your Experience?"}
+              {tr.howExperience}
             </Text>
             <View style={styles.starsContainer}>
               {rating.map((selected, index) => (
@@ -678,7 +650,7 @@ function AddReviewToAccepter() {
             ]}
           >
             <Text style={[styles.reviewTitle, { color: theme.heading }]}>
-              {tr.writeReview || "Write your review"}
+              {tr.writeReview}
             </Text>
             <View
               style={[
@@ -692,7 +664,7 @@ function AddReviewToAccepter() {
               <TextInput
                 value={reviewText}
                 onChangeText={(txt) => txt.length <= 150 && setReviewText(txt)}
-                placeholder={tr.shareThoughts || "Share your thoughts..."}
+                placeholder={tr.shareThoughts}
                 placeholderTextColor={theme.inputFieldPlaceholder}
                 multiline
                 maxLength={150}
@@ -710,12 +682,12 @@ function AddReviewToAccepter() {
                     },
                   ]}
                 >
-                  {reviewText.length}/150 {tr.characters || "characters"}
+                  {reviewText.length}/150 {tr.characters}
                 </Text>
               </View>
             </View>
             <MyAppButton
-              title={tr.addReview || "Add Review"}
+              title={tr.addReview}
               disabled={submitting || reviewText.trim().length === 0}
               loading={submitting}
               onPress={submitReview}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Share, Platform } from 'react-native';
+import { Share } from 'react-native';
+import i18n from '../translation/i18n';
 
 const API_URL = 'https://buez-server-khaki.vercel.app'; 
 
@@ -41,11 +42,9 @@ export const useShareJob = () => {
       console.log("result.............",result)
 
       // Share via native share dialog
-      const shareMessage = Platform.select({
-        ios: `Check out this job on Buez: ${data.jobTitle}\n\n${result.shareUrl}`,
-        android: `Check out this job on Buez: ${data.jobTitle}\n\n${result.shareUrl}`,
-        default: `Check out this job: ${data.jobTitle}\n${result.shareUrl}`,
-      });
+      const shareMessage = `${i18n.t('share.message', {
+        title: data.jobTitle,
+      })}\n\n${result.shareUrl}`;
 
       const shareResult = await Share.share(
         {
@@ -54,8 +53,8 @@ export const useShareJob = () => {
           title: data.jobTitle,
         },
         {
-          dialogTitle: 'Share Job',
-          subject: `Job: ${data.jobTitle}`, // Email subject
+          dialogTitle: i18n.t('share.dialogTitle'),
+          subject: i18n.t('share.subject', { title: data.jobTitle }), // Email subject
         }
       );
 

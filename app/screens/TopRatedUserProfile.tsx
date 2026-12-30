@@ -49,6 +49,7 @@ import { FIREBASE_DB } from "../../firebaseConfig";
 import { createOrUpdateGroupChat } from "../services/GroupChat.service";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTitle, getTaskTypeLabel } from "../utils/taskLabels";
 import ProfileHeader from "../components/TopRatedUserProfile/ProfileHeader";
 import { isChristmasCampaignActive } from "../config/christmas";
 import SnowfallOverlay from "../components/christmas/SnowfallOverlay";
@@ -59,7 +60,7 @@ import ReviewCard from "../components/TopRatedUserProfile/ReviewCard";
 
 const TopRatedUserProfile = ({ navigation, route }: any) => {
   const { theme } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, applier, postRequest } = route.params || {};
   const { location: currentLocation } = useLocation();
   const currentUser = useUser();
@@ -246,12 +247,9 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
 
         if (data?.interests) {
           const translateInterests = async () => {
-            const translatedSelected = await Promise.all(
-              (data.interests.selectedCategories || []).map(async (cat) => ({
-                key: cat,
-                label: await cachedTranslate(cat),
-              })),
-            );
+            const translatedSelected = (
+              data.interests.selectedCategories || []
+            ).map((cat) => ({ key: cat, label: getTaskTypeLabel(cat) }));
 
             const translatedCustom = await Promise.all(
               (data.interests.customInterests || []).map(async (cat) => ({
@@ -292,12 +290,12 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
         try {
           map[id] = {
             description: desc ? await cachedTranslate(desc) : "",
-            taskType: type ? await cachedTranslate(type) : "",
+            taskType: getTaskTypeLabel(type),
           };
         } catch {
           map[id] = {
             description: desc || "",
-            taskType: type || "",
+            taskType: getTaskTypeLabel(type),
           };
         }
       }
@@ -306,7 +304,7 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
     };
 
     run();
-  }, [tasks?.completed]);
+  }, [tasks?.completed, i18n.language]);
 
   useEffect(() => {
     if (!reviewsList?.length) return;
@@ -329,15 +327,15 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
     };
 
     translateReviews();
-  }, [reviewsList]);
+  }, [reviewsList, i18n.language]);
 
   // Confirm applicant with slot limit check
   const handleConfirmApplicant = async () => {
     if (!applier || !postRequest?.id || !user?.userId || !canConfirm) {
       Toast.show({
         type: "error",
-        text1: "Error",
-        text2: "Cannot confirm applicant",
+        text1: t("common.error"),
+        text2: t("taskApplicants.cannotConfirmApplicant"),
       });
       return;
     }
@@ -345,9 +343,9 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
     // Check if slots are full
     if (slotInfo.isFull) {
       Alert.alert(
-        "All Slots Filled",
-        `You have already confirmed all ${slotInfo.total} helpers needed for this task.`,
-        [{ text: "OK", style: "default" }],
+        t("taskApplicants.allSlotsFilled"),
+        t("taskApplicants.limitReached.message", { count: slotInfo.total }),
+        [{ text: t("common.ok"), style: "default" }],
       );
       return;
     }
@@ -367,9 +365,9 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
 
         if (confirmedCount >= requiredWorkers) {
           Alert.alert(
-            "All Slots Filled",
-            `You have already confirmed all ${requiredWorkers} helpers needed for this task.`,
-            [{ text: "OK", style: "default" }],
+            t("taskApplicants.allSlotsFilled"),
+            t("taskApplicants.limitReached.message", { count: requiredWorkers }),
+            [{ text: t("common.ok"), style: "default" }],
           );
           return;
         }
@@ -382,8 +380,10 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
           setIsConfirmed(true);
           Toast.show({
             type: "info",
-            text1: "Already Confirmed",
-            text2: "This applicant is already confirmed",
+            text1: t("taskApplicants.alreadyConfirmed.title"),
+            text2: t("taskApplicants.alreadyConfirmed.message", {
+              name: user.userName,
+            }),
           });
           return;
         }
@@ -395,8 +395,10 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
     if (isConfirmed) {
       Toast.show({
         type: "info",
-        text1: "Already Confirmed",
-        text2: "This applicant is already confirmed",
+        text1: t("taskApplicants.alreadyConfirmed.title"),
+        text2: t("taskApplicants.alreadyConfirmed.message", {
+          name: user.userName,
+        }),
       });
       return;
     }
@@ -452,8 +454,11 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
       if (confirmedCount >= requiredWorkers) {
         Toast.show({
           type: "error",
-          text1: "All Slots Filled",
-          text2: `Cannot confirm more than ${requiredWorkers} helpers`,
+          text1: t("taskApplicants.allSlotsFilled"),
+          text2: t("taskApplicants.cannotConfirm.message", {
+            required: requiredWorkers,
+            confirmed: confirmedCount,
+          }),
         });
         setConfirming(false);
         return;
@@ -522,15 +527,19 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
       setIsConfirmed(true);
       Toast.show({
         type: "success",
-        text1: "Applicant Confirmed",
-        text2: `${user.userName} confirmed! (${updatedConfirmed.length}/${requiredWorkers} slots filled)`,
+        text1: t("taskApplicants.applicantConfirmed"),
+        text2: t("taskApplicants.applicantConfirmedCount", {
+          name: user.userName,
+          confirmed: updatedConfirmed.length,
+          total: requiredWorkers,
+        }),
       });
     } catch (error) {
       console.error("Error confirming applicant:", error);
       Toast.show({
         type: "error",
-        text1: "Error",
-        text2: "Failed to confirm applicant. Please try again.",
+        text1: t("common.error"),
+        text2: t("taskApplicants.confirmApplicantFailed"),
       });
     } finally {
       setConfirming(false);
@@ -542,8 +551,10 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
     await sendPushToUser({
       userId: worker.userId,
       token: worker.token,
-      title: "🎉 Application Confirmed!",
-      body: `You have been confirmed for "${postRequest?.taskType}" task`,
+      title: t("pushNotifications.applicationConfirmedTitle"),
+      body: t("pushNotifications.applicationConfirmedBody", {
+        task: getTaskTitle(postRequest),
+      }),
       data: {
         type: "bulk_request_confirmation",
         postId: postRequest.id,
@@ -703,6 +714,7 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
 
         {/* INTERESTS */}
         <InterestsSection
+          t={t}
           translatedInterests={translatedInterests}
           userInterests={userInterests}
           theme={theme}
@@ -798,7 +810,7 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
                           },
                         ]}
                       >
-                        +{tasks.completed.length - INITIAL_COUNT} more
+                        +{tasks.completed.length - INITIAL_COUNT} {t("common.more")}
                       </Text>
                     </TouchableOpacity>
                   )}
@@ -853,7 +865,7 @@ const TopRatedUserProfile = ({ navigation, route }: any) => {
                       },
                     ]}
                   >
-                    +{groupedReviews.length - INITIAL_COUNT} more
+                    +{groupedReviews.length - INITIAL_COUNT} {t("common.more")}
                   </Text>
                 </TouchableOpacity>
               )}

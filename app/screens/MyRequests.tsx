@@ -40,6 +40,13 @@ import { useAppTheme } from "../contexts/themeContext";
 import ConfirmationModal from "../components/common/ConfirmationModal";
 import Feather from "@expo/vector-icons/Feather";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import {
+  getDurationLabel,
+  getSubTaskLabel,
+  getTaskTitle,
+  toTaskType,
+} from "../utils/taskLabels";
+import { getDateLocale } from "../utils/dateLocale";
 import { sendPushToUser } from "../utils/pushNotify";
 import { createNewChat } from "../services/Chat.service";
 const { width: screenWidth } = Dimensions.get("window");
@@ -230,7 +237,7 @@ function MyRequests({ navigation }) {
   const formatScheduledDateTime = (task) => {
     if (task?.scheduledDateTime) {
       const date = new Date(task.scheduledDateTime);
-      return date.toLocaleString("en-US", {
+      return date.toLocaleString(getDateLocale(), {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -248,29 +255,6 @@ function MyRequests({ navigation }) {
     if (!scheduled) return false;
     const ts = new Date(scheduled).getTime();
     return !isNaN(ts) && ts < Date.now();
-  };
-
-  // Get duration label
-  const getDurationLabel = (task) => {
-    if (task?.durationLabel) {
-      return task.durationLabel;
-    }
-    if (task?.estimatedDuration) {
-      const durationOptions = [
-        { value: "less_than_1", label: "< 1 hour" },
-        { value: "1_2_hours", label: "1-2 hours" },
-        { value: "2_4_hours", label: "2-4 hours" },
-        { value: "4_6_hours", label: "4-6 hours" },
-        { value: "6_8_hours", label: "6-8 hours" },
-        { value: "full_day", label: "Full day" },
-        { value: "multiple_days", label: "Multiple days" },
-      ];
-      const duration = durationOptions.find(
-        (d) => d.value === task.estimatedDuration,
-      );
-      return duration?.label || "Duration not specified";
-    }
-    return null;
   };
 
   // Helper function to check if user is confirmed in bulk request
@@ -320,7 +304,9 @@ function MyRequests({ navigation }) {
 
         const bulkConfirmedMapped = confirmedWorkerTasks.map((item) => ({
           ...item,
-          user: item.user || item.requester || { userName: "Unknown User" },
+          user: item.user || item.requester || {
+            userName: t("messages.unknownUser"),
+          },
           isWorkerConfirmed: true,
           workerStatus: "confirmed",
           isBulkRequest: true,
@@ -356,7 +342,9 @@ function MyRequests({ navigation }) {
           ...item,
           title: await cachedTranslate(item?.title || ""),
           description: await cachedTranslate(item?.description || ""),
-          taskType: await cachedTranslate(item?.taskType || ""),
+          // Stored value, not a label: this object is also what gets edited,
+          // reposted and written to notifications.
+          taskType: toTaskType(item?.taskType),
           customTaskTitle: await cachedTranslate(item?.customTaskTitle || ""),
           otherCompensation: await cachedTranslate(
             item?.otherCompensation || "",
@@ -484,7 +472,9 @@ function MyRequests({ navigation }) {
           ...item,
           title: await cachedTranslate(item?.title || ""),
           description: await cachedTranslate(item?.description || ""),
-          taskType: await cachedTranslate(item?.taskType || ""),
+          // Stored value, not a label: this object is also what gets edited,
+          // reposted and written to notifications.
+          taskType: toTaskType(item?.taskType),
           customTaskTitle: await cachedTranslate(item?.customTaskTitle || ""),
           otherCompensation: await cachedTranslate(
             item?.otherCompensation || "",
@@ -529,19 +519,11 @@ function MyRequests({ navigation }) {
             sendPushToUser({
               userId: worker.userId,
               token: worker.token,
-              title:
-                t("pushNotifications.bulkTaskCompleted.title") ||
-                "Task Completed!",
-              body:
-                t("pushNotifications.bulkTaskCompleted.body", {
-                  taskName: task.taskType,
-                  requesterName: task.user?.userName || "The requester",
-                }) ||
-                `The task "${
-                  task.taskType
-                }" has been marked as completed by ${
-                  task.user?.userName || "the requester"
-                }`,
+              title: t("pushNotifications.bulkTaskCompleted.title"),
+              body: t("pushNotifications.bulkTaskCompleted.body", {
+                taskName: getTaskTitle(task),
+                requesterName: task.user?.userName || t("common.someone"),
+              }),
               data: {
                 type: "bulk_task_completion",
                 taskId: task.id,
@@ -576,14 +558,10 @@ function MyRequests({ navigation }) {
                 description: task.description,
               },
               type: "bulk_task_completion",
-              title:
-                t("pushNotifications.bulkTaskCompleted.title") ||
-                "Task Completed",
-              message:
-                t("pushNotifications.bulkTaskCompleted.message", {
-                  taskName: task.taskType,
-                }) ||
-                `The task "${task.taskType}" has been marked as completed`,
+              title: t("pushNotifications.bulkTaskCompleted.title"),
+              message: t("pushNotifications.bulkTaskCompleted.message", {
+                taskName: getTaskTitle(task),
+              }),
               timestamp: new Date().toISOString(),
               isRead: false,
             }),
@@ -698,7 +676,7 @@ function MyRequests({ navigation }) {
       event.stopPropagation();
     }
     navigation.navigate("PostRequest", {
-      title: "Edit Request",
+      title: t("postRequest.txt2"),
       postRequest: cart,
     });
   };
@@ -766,7 +744,7 @@ function MyRequests({ navigation }) {
         userId: task.acceptedBy?.userId,
         token: task.acceptedBy?.token,
         title: t("pushNotifications.txt3"),
-        body: `${t("pushNotifications.txt4")} "${task.taskType}" ${t(
+        body: `${t("pushNotifications.txt4")} "${getTaskTitle(task)}" ${t(
           "pushNotifications.txt5",
         )} ${task.user?.userName}`,
       });
@@ -999,9 +977,7 @@ function MyRequests({ navigation }) {
                   >
                     <View style={styles.categoryBadge}>
                       <Text style={styles.categoryText} numberOfLines={1}>
-                        {cart?.taskType === "Other"
-                          ? cart.customTaskTitle
-                          : cart?.taskType}
+                        {getTaskTitle(cart)}
                       </Text>
                     </View>
 
@@ -1057,8 +1033,8 @@ function MyRequests({ navigation }) {
                             ]}
                           >
                             {isConfirmedWorker
-                              ? t("offerDetail.confirmed") || "Confirmed"
-                              : t("offerDetail.applied") || "Applied"}
+                              ? t("offerDetail.confirmed")
+                              : t("offerDetail.applied")}
                           </Text>
                         </View>
                       )}
@@ -1294,7 +1270,7 @@ function MyRequests({ navigation }) {
                               ]}
                               numberOfLines={1}
                             >
-                              {subTask.name}
+                              {getSubTaskLabel(subTask)}
                             </Text>
                           </View>
                         ))}
@@ -1336,8 +1312,7 @@ function MyRequests({ navigation }) {
                       <Text
                         style={[styles.confirmedText, styles.text4]}
                       >
-                        {t("offerDetail.youAreConfirmed") ||
-                          "You are confirmed"}
+                        {t("offerDetail.youAreConfirmed")}
                       </Text>
                     </View>
                   )}
@@ -1478,7 +1453,7 @@ function MyRequests({ navigation }) {
                         ]}
                         numberOfLines={1}
                       >
-                        {t("myRequests.viewConfirmedHelpers") || "View Helpers"}
+                        {t("myRequests.viewConfirmedHelpers")}
                       </Text>
                     </TouchableOpacity>
                   )}
@@ -1536,8 +1511,7 @@ function MyRequests({ navigation }) {
                         ]}
                       >
                         {isConfirmedWorker
-                          ? t("offerDetail.youAreConfirmed") ||
-                            "You are confirmed"
+                          ? t("offerDetail.youAreConfirmed")
                           : `${t("myRequests.txt11")} ${
                               cart?.acceptedBy?.userName || t("common.you")
                             }`}
@@ -1584,11 +1558,7 @@ function MyRequests({ navigation }) {
                             </TouchableOpacity>
                             <ShareButton
                               jobId={cart.id}
-                              jobTitle={
-                                cart.taskType === "Other"
-                                  ? cart.customTaskTitle
-                                  : cart.taskType
-                              }
+                              jobTitle={getTaskTitle(cart)}
                               jobDescription={cart.description}
                               companyName="Buez"
                               style={[
@@ -1654,11 +1624,7 @@ function MyRequests({ navigation }) {
 
                             <ShareButton
                               jobId={cart.id}
-                              jobTitle={
-                                cart.taskType === "Other"
-                                  ? cart.customTaskTitle
-                                  : cart.taskType
-                              }
+                              jobTitle={getTaskTitle(cart)}
                               jobDescription={cart.description}
                               companyName="Buez"
                               style={[
@@ -1752,11 +1718,7 @@ function MyRequests({ navigation }) {
                     </TouchableOpacity>
                     <ShareButton
                       jobId={cart.id}
-                      jobTitle={
-                        cart.taskType === "Other"
-                          ? cart.customTaskTitle
-                          : cart.taskType
-                      }
+                      jobTitle={getTaskTitle(cart)}
                       jobDescription={cart.description}
                       companyName="Buez"
                       style={[

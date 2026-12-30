@@ -27,7 +27,25 @@
     "helpers": "Helfer",
     "subTasks": "Teilaufgaben",
     "scheduledDateTime": "Geplantes Datum & Uhrzeit",
-    "more": "mehr"
+    "more": "mehr",
+    "ok": "OK",
+    "goBack": "Zrugg",
+    "menu": "Menü",
+    "clearSearch": "Suechi lösche",
+    "loading": "Am Lade...",
+    "translating": "Am Übersetze...",
+    "someone": "Öpper",
+    "guestUser": "Gascht",
+    "noInternet": "Kei Internetverbindig",
+    "today": "Hüt",
+    "yesterday": "Geschter",
+    "justNow": "Grad ebe",
+    "minutesAgo_one": "vor {{count}} Minute",
+    "minutesAgo_other": "vor {{count}} Minute",
+    "hoursAgo_one": "vor {{count}} Stund",
+    "hoursAgo_other": "vor {{count}} Stunde",
+    "daysAgo_one": "vor {{count}} Tag",
+    "daysAgo_other": "vor {{count}} Täg"
   },
   "validations": {
     "inValid": "Ungültigi E-Mail",
@@ -36,7 +54,8 @@
     "userReq": "Benutzername isch erforderlich",
     "passwordLen": "Passwort muess mindeschtens 6 Zeiche ha",
     "passwordMatch": "Passwörter müesse überiistimme",
-    "samePassword": "Das neue Passwort muss sich vom alten unterscheiden"
+    "samePassword": "Das neue Passwort muss sich vom alten unterscheiden",
+    "somethingWentWrong": "Öppis isch schief gloffe. Bitte versuechs nomol."
   },
   "toast": {
     "login": {
@@ -62,11 +81,17 @@
       "one": "Zahlig abbroche",
       "two": "Du chasch jederziit nomol probiere",
       "three": "Zahlig erfolgriich!",
-      "four": "Willkomme bi Premium!"
+      "four": "Willkomme bi Premium!",
+      "subscriptionActive": "Abo isch aktiv!",
+      "enjoyPremium": "Gnüss jetzt alli Premium-Funktione.",
+      "paymentFailed": "Zahlig gscheiteret",
+      "tryAgain": "Bitte versuechs nomol",
+      "error": "Öppis isch schief gloffe"
     },
     "subscription": {
       "one": "Abonnemänt erfolgriich!",
-      "two": "Monätliche Plan erfolgriich aktiviert."
+      "two": "Monätliche Plan erfolgriich aktiviert.",
+      "three": "Jährliche Plan erfolgriich aktiviert."
     },
     "myRequests": {
       "one": "Aafrog Status",
@@ -162,7 +187,12 @@
     "txt3": "Passwort zruggsetze Link isch a dini E-Mail gschickt worde",
     "txt4": " Bitte überprüef dini Spam-Ordner, wennd de Reset-E-Mail nid gsehsch.",
     "txt5": "Ok",
-    "txt6": "Es git kei Account mit dere E-Mail Adräss."
+    "txt6": "Es git kei Account mit dere E-Mail Adräss.",
+    "subtitle": "Gib dini E-Mail ii und mir schicke dir en Link zum Passwort zruggsetze.",
+    "emailAddress": "E-Mail-Adrässe",
+    "sending": "Am Schicke…",
+    "remember": "Passwort wieder iigfalle?",
+    "signIn": "Aamelde"
   },
   "subscriptionV2": {
     "txt1": "Kauf üses Premium für Zugriff uf all Dienstleistige",
@@ -281,7 +311,10 @@
     "youAreConfirmed": "Du bisch bestätigt",
     "cnf": "Bewerber bestätige",
     "slt": "Plätz besetzt",
-    "lft": "übrig"
+    "lft": "übrig",
+    "avl": "Verfüegbari Plätz",
+    "share": "Teile",
+    "notFound": "Die Ufgab isch nüm verfüegbar."
   },
   "myRequests": {
     "txt1": "Mini Afroge",
@@ -308,7 +341,9 @@
     "viewConfirmedHelpers": "Helfer azeige",
     "txt14": "Vergangen",
     "rateHelper": "Hälfer bewerte",
-    "reviewed": "Bewertet"
+    "reviewed": "Bewertet",
+    "confirmedHelpers": "Bestätigti Helfer",
+    "addReview": "Bewertig hinzuefüege"
   },
   "postRequest": {
     "txt1": "Aafrog veröffentliche",
@@ -358,7 +393,10 @@
       "gifts": "Gschänk iipacke",
       "party": "Ufrume nach de Party",
       "snow": "Schnee rume"
-    }
+    },
+    "compensationDetails": "Vergütigsdetail",
+    "fillAllFields": "Bitte füll alli Fälder us, au Datum, Ziit und gschätzti Duur",
+    "workersRangeError": "D Aazahl Helfer muess zwüsche 1 und {{max}} sii"
   },
   "messages": {
     "txt1": "Nachrichte",
@@ -378,7 +416,8 @@
     "txt2": "Schrib e Nachricht",
     "txt3": " Nachricht löschen",
     "txt4": "Wotsch die Nachricht löschen?",
-    "txt5": "Lösche"
+    "txt5": "Lösche",
+    "cannotReply": "Du chasch uf die Underhaltig nüm antworte"
   },
   "settings": {
     "txt1": "Abonnemänt kündige",
@@ -415,7 +454,8 @@
       "helperCta": "Angenommene Aufgaben"
     },
     "deleteFailed": "Löschen fehlgeschlagen",
-    "tryAgain": "Bitte versuchen Sie es erneut."
+    "tryAgain": "Bitte versuchen Sie es erneut.",
+    "logoutFailed": "Abmälde gscheiteret"
   },
   "cancelSubscription": {
     "cancelledBannerTitle": "Abonnemänt kündigt",
@@ -530,7 +570,10 @@
       "step2": "Du wählst aus, wer hilft",
       "step2Bulk": "Du bestätigst bis zu {{count}} Helfer",
       "step3": "Chatten und erledigen"
-    }
+    },
+    "shareTitle": "Teil dini Ufgab",
+    "shareDescription": "Teil sie mit Familie und Fründe, zum schnäller Helfer z finde!",
+    "shareButton": "Jetzt teile"
   },
   "profile": {
     "txt1": "Profil",
@@ -548,7 +591,23 @@
       "founderConvertTitle": "Mach din Founder-Plan zum Wiehnachts-Jahresabo",
       "founderConvertSub_one": "Nur no {{count}} Founder-Tag, nachher Jahres- oder Monetsabo. Wiehnachts-Jahresabo: {{price}} im erschte Jahr · bis {{date}}",
       "founderConvertSub_other": "Nur no {{count}} Founder-Täg, nachher Jahres- oder Monetsabo. Wiehnachts-Jahresabo: {{price}} im erschte Jahr · bis {{date}}"
-    }
+    },
+    "interests": {
+      "title": "Interesse",
+      "myInterests": "Mini Interesse",
+      "editTitle": "Interesse bearbeite",
+      "edit": "Bearbeite",
+      "selected": "usgwählt",
+      "custom": "EIGETI INTERESSE",
+      "placeholder": "z.B. Poolreinigung...",
+      "save": "Interesse spichere",
+      "minOne": "Wähl mindeschtens 1 Interesse.",
+      "updated": "Interesse aktualisiert! 🎉",
+      "addPrompt": "Füeg dini Interesse hinzue",
+      "addPromptSub": "Säg eus, weli Dienst du gärn hesch"
+    },
+    "tasksCompleted": "Ufgabe abgschlosse",
+    "addBio": "Bruefliche Biografii hinzuefüege"
   },
   "editProfile": {
     "txt1": "Gib din Name ii",
@@ -557,7 +616,11 @@
     "txt4": "Profil aktualisiere",
     "biography": "Biografii",
     "biographyPlaceholder": "Teil dini Fähigkeite, Erfahrig und was di begeisteret...",
-    "biographyHint": "E churzi Biografii hilft andere, dini Expertis und Aasatz z'verstoh"
+    "biographyHint": "E churzi Biografii hilft andere, dini Expertis und Aasatz z'verstoh",
+    "validationError": "Iigabfehler",
+    "nameRequired": "Bitte gib din Name ii",
+    "permissionTitle": "Berächtigung nötig",
+    "permissionMessage": "Mir bruuche Zuegriff uf dini Fotis, zum dis Profilbild z ändere."
   },
   "reviews": {
     "txt1": "Mini Rezensionä",
@@ -567,7 +630,8 @@
     "txt5": "Durchschnittsbewertig",
     "txt6": "Basierend uf",
     "txt7": "Rezension",
-    "txt8": "Rezensionä"
+    "txt8": "Rezensionä",
+    "noReviews": "No kei Bewertige"
   },
   "bottomTab": {
     "txt1": "Mini Afr",
@@ -579,11 +643,16 @@
   "location": {
     "placholder": "Nach eme Standort sueche",
     "by": "+ Standort hinzfüege",
-    "apply": "Standort awände"
+    "apply": "Standort awände",
+    "permissionTitle": "Standortberächtigung",
+    "permissionMessage": "Mir bruuche Zuegriff uf din Standort, zum dini aktuelli Position aazeige. Du chasch wiiterhin sueche oder vo Hand uswähle.",
+    "current": "Aktuelle Standort",
+    "selected": "Usgwählte Standort",
+    "unknown": "Unbekannte Standort"
   },
   "password": {
     "txt1": "Du hesch dich mit Google aagmeldet. Zum dini Passwort z'ändere, verwalt bitte din Google Account.",
-    "txt2": "Google Account",
+    "txt2": "Google-Konto",
     "txt3": "Apple ID verwalte",
     "txt4": "Du hesch dich mit Apple aagmeldet. Verwalt dini Passwort in dine Apple ID Istellige."
   },
@@ -591,7 +660,22 @@
     "txt1": "Lade Benachrichtigunge...",
     "txt2": "Wenn du Benachrichtigunge überchunsch, werded sie do erscheine",
     "txt3": "Bewertig:",
-    "txt4": "Benachrichtigunge"
+    "txt4": "Benachrichtigunge",
+    "none": "No kei Benachrichtigunge.",
+    "pullToRefresh": "Zum Aktualisiere abezieh",
+    "accepted": "het dini Ufgab aagnoh!",
+    "leftReview": "het e Bewertig zu dinere Ufgab hinterlah!",
+    "sent": "het dir e Benachrichtigung gschickt",
+    "taskCompleted": "het dini aagnohni Ufgab als abgschlosse markiert!",
+    "bulkTaskCompleted": "het de Gruppeuftrag als abgschlosse markiert!",
+    "bulkTaskCompletedMessage": "Alli bestätigte Helfer sind benachrichtigt worde",
+    "cancelledSpot": "het de bestätigt Platz bi dinere Ufgab abgseit",
+    "applied": "{{name}} het sich uf dini Aafrog „{{task}}“ beworbe",
+    "confirmedFor": "Du bisch für d Ufgab „{{task}}“ bestätigt worde",
+    "view": "Aaluege",
+    "viewTask": "Ufgab aaluege",
+    "viewPost": "Biitrag aaluege",
+    "viewApplicant": "Bewerber aaluege"
   },
   "completed": {
     "txt1": "REZENSIERT",
@@ -600,7 +684,12 @@
     "txt4": "Abgschlosseni Hilf",
     "txt5": " Rezensiert",
     "txt6": "Ausstahndi Rezension",
-    "txt7": "Lade vo dinere abgschlossene Hilf..."
+    "txt7": "Lade vo dinere abgschlossene Hilf...",
+    "noTasks": "No kei abgschlosseni Hilf",
+    "reviewPending": "Bewertig usstehend",
+    "reviewAdded": "Bewertig hinzuegfüegt",
+    "noReviewed": "No kei bewerteti Ufgabe",
+    "noPending": "Kei Ufgabe mit usstehender Bewertig"
   },
   "pushNotifications": {
     "txt1": "het dini Ufgabeafrog akzeptiert.",
@@ -609,7 +698,21 @@
     "txt4": "Dini akzeptierti Ufgabe",
     "txt5": "isch als abgschlosse markiert worde vo",
     "txt6": "Ufgabe Follow-up!",
-    "txt7": "Das isch en Erinnerig über dini jüngschti Ufgabeveröffentlichig. Bitte überprüef dini Fortschritt und aktualisier dr Status falls abgschlosse."
+    "txt7": "Das isch en Erinnerig über dini jüngschti Ufgabeveröffentlichig. Bitte überprüef dini Fortschritt und aktualisier dr Status falls abgschlosse.",
+    "bulkTaskCompleted": {
+      "title": "Ufgabe abgschlosse!",
+      "body": "D Ufgab \"{{taskName}}\" isch vo {{requesterName}} als abgschlosse markiert worde",
+      "message": "D Ufgab \"{{taskName}}\" isch als abgschlosse markiert worde"
+    },
+    "applicationConfirmedTitle": "🎉 Bewerbig bestätigt!",
+    "applicationConfirmedBody": "Du bisch für d Ufgab \"{{task}}\" bestätigt worde",
+    "statusUpdatedTitle": "Helferstatus aktualisiert",
+    "confirmationRemovedBody": "Dini Bestätigung für d Ufgab \"{{task}}\" isch entfernt worde",
+    "newApplicationTitle": "Neui Bewerbig",
+    "newApplicationBody": "{{name}} het sich uf dini Aafrog \"{{task}}\" beworbe",
+    "spotCancelledTitle": "Platz abgseit",
+    "spotCancelledBody": "{{name}} het de bestätigt Platz für \"{{task}}\" abgseit",
+    "leftReview": "{{name}} het dir e Bewertig hinterlah!"
   },
   "modal": {
     "txt1": "Ufgabe erfolgriich akzeptiert!",
@@ -786,7 +889,10 @@
     "txt47": "basierend uf",
     "txt48": "Nöchi zu",
     "txt49": "Rezension hinzfüege",
-    "txt50": "Rezensiert"
+    "txt50": "Rezensiert",
+    "memberSince": "Mitglied sit",
+    "kmAway": "{{distance}} km entfernt",
+    "bioFallback": "{{count}} Ufgabe mit hocher Effizienz abgschlosse."
   },
   "upgradePlan": {
     "upgradeYourPlan": "Upgrade din Plan",
@@ -818,7 +924,11 @@
       "benefit1": "Ei Zahlig, kei monetliche Ufwand",
       "benefit2": "Di gliiche Premium-Funktione",
       "footer": "Aagebot lauft am {{date}} ab · Wiehnachtspriis gilt nur im erschte Jahr"
-    }
+    },
+    "comparisonLabel": "PLANVERGLIICH",
+    "plansLabel": "PLÄN",
+    "active": "Aktiv",
+    "customerError": "S Chundekonto het nid chönne erstellt werde. Bitte versuechs nomol."
   },
   "taskApplicants": {
     "title": "Aufgabe Bewerber",
@@ -898,7 +1008,11 @@
     "deletedUser": {
       "title": "Bewerber nicht verfügbar",
       "message": "Dieser Bewerber hat sein Konto gelöscht und kann nicht mehr bestätigt werden."
-    }
+    },
+    "cannotConfirmApplicant": "Bewerber cha nid bestätigt werde",
+    "confirmApplicantFailed": "Bewerber het nid chönne bestätigt werde. Bitte versuechs nomol.",
+    "applicantConfirmed": "Bewerber bestätigt",
+    "applicantConfirmedCount": "{{name}} bestätigt! ({{confirmed}}/{{total}} Plätz bsetzt)"
   },
   "interestSelection": {
     "personalizeExperience": "Personalisier Dini Erfahrung",
@@ -910,13 +1024,16 @@
     "addCustomInterestSubtitle": "Nöd gfunde was du bruchsch? Füg es da zue.",
     "customInterestPlaceholder": "z.B. Poolreinigung, Yoga...",
     "alreadyAdded": "Schon derzue gfüegt!",
-    "alreadyAddedDesc": "\"{interest}\" isch scho in dinere List.",
+    "alreadyAddedDesc": "\"{{interest}}\" isch scho in dinere List.",
     "pickAFewMore": "Wähl no e paar meh!",
     "minSelectionDesc": "Wähl mindestens {{min}} Interessen zum witer mache.",
     "saving": "Am Spichere...",
     "continueCTA": "Witer zu Buez",
     "selectMoreCTA": "Interessen ussuehle",
-    "skipForNow": "Fürs Erste überspringe"
+    "skipForNow": "Fürs Erste überspringe",
+    "oops": "Hoppla!",
+    "failedToSave": "Spichere gscheiteret. Bitte versuechs nomol.",
+    "categories": "KATEGORIE"
   },
   "emailVerification": {
     "title": "Bestätige dini E-Mail",
@@ -1000,7 +1117,7 @@
     "dc3": "Lüt debii unterstütze, Sache z’erledige…",
     "dc4": "Gli bereit für Buez…",
     "tag": "Täglichi Ufgabe eifach gmacht!",
-    "footer": "Powered by Buez"
+    "footer": "Betribe vo Buez"
   },
   "postDashboard": {
     "header": "Anfragen",
@@ -1149,12 +1266,12 @@
     "boost": {
       "label": "Geboostet",
       "credits": "{{count}} Post-Boost",
-      "credits_plural": "{{count}} Post-Boosts",
+      "credits_other": "{{count}} Post-Boosts",
       "creditsBody": "Jeder Boost zeigt einen aktiven Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
       "use": "Nutzen",
       "pickTitle": "Post boosten",
       "pickBody": "Du hast {{count}} Boost. Wähle einen aktiven Post.",
-      "pickBody_plural": "Du hast {{count}} Boosts. Wähle einen aktiven Post.",
+      "pickBody_other": "Du hast {{count}} Boosts. Wähle einen aktiven Post.",
       "noPosts": "Du hast noch keine aktiven Posts.",
       "boost": "Boosten",
       "extend": "Verlängern",
@@ -1218,9 +1335,186 @@
     "boostThisPost": {
       "title": "Diesen Post boosten",
       "body": "Du hast {{count}} kostenlosen Post-Boost. Zeige diesen Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
-      "body_plural": "Du hast {{count}} kostenlose Post-Boosts. Zeige diesen Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
+      "body_other": "Du hast {{count}} kostenlose Post-Boosts. Zeige diesen Post {{hours}} Stunden lang ganz oben in den Angeboten in der Nähe.",
       "button": "Jetzt boosten",
       "doneTitle": "Post geboostet"
     }
+  },
+  "taskCatalog": {
+    "types": {
+      "cleaning": "Putze",
+      "moving": "Umzug",
+      "gardening": "Gärtnere",
+      "gaming": "Gaming",
+      "plumbing": "Sanitärarbete",
+      "electrical": "Elektroarbete",
+      "carpentry": "Schriinerarbete",
+      "painting": "Malerarbete",
+      "delivery": "Lieferig",
+      "tutoring": "Nahilf",
+      "eventSetup": "Event-Uufbau",
+      "photography": "Fotografiere",
+      "petCare": "Tierbetreuig",
+      "other": "Anderi"
+    },
+    "subTasks": {
+      "clean_1": "Grundreinigung",
+      "clean_2": "Abstaube",
+      "clean_3": "Staubsuuge",
+      "clean_4": "Bode uufnäh",
+      "clean_5": "Fänschter putze",
+      "clean_6": "Teppich reinige",
+      "clean_7": "Bad putze",
+      "clean_8": "Chuchi putze",
+      "move_1": "Iipacke",
+      "move_2": "Iilade",
+      "move_3": "Uuslade",
+      "move_4": "Möbel uufbaue",
+      "move_5": "Möbel abbaue",
+      "move_6": "Schwers träge",
+      "move_7": "Transport",
+      "move_8": "Klaviertransport",
+      "garden_1": "Pflanze",
+      "garden_2": "Jäte",
+      "garden_3": "Rase mäie",
+      "garden_4": "Trimme",
+      "garden_5": "Böim und Strücher schniide",
+      "garden_6": "Hecke schniide",
+      "garden_7": "Laub blase",
+      "garden_8": "Böim pflanze",
+      "garden_9": "Mulche",
+      "garden_10": "Dünge",
+      "game_1": "Spiel teschte",
+      "game_2": "Streaming iirichte",
+      "game_3": "Turnier",
+      "game_4": "LAN-Party uufbaue",
+      "plumb_1": "Leck repariere",
+      "plumb_2": "Rohr installiere",
+      "plumb_3": "Abfluss reinige",
+      "plumb_4": "Armature installiere",
+      "plumb_5": "Boiler",
+      "plumb_6": "WC repariere",
+      "elec_1": "Lampe montiere",
+      "elec_2": "Steckdose repariere",
+      "elec_3": "Deckeventilator",
+      "elec_4": "Schalter uustuusche",
+      "elec_5": "Sicherige",
+      "carp_1": "Möbel repariere",
+      "carp_2": "Schränk montiere",
+      "carp_3": "Regal montiere",
+      "carp_4": "Terrasse repariere",
+      "paint_1": "Wänd striiche",
+      "paint_2": "Decke striiche",
+      "paint_3": "Liischte striiche",
+      "paint_4": "Schränk striiche",
+      "paint_5": "Uusbesserige",
+      "del_1": "Päckli liefere",
+      "del_2": "Ässe liefere",
+      "del_3": "Iichäuf liefere",
+      "del_4": "Möbel liefere",
+      "tutor_1": "Mathi",
+      "tutor_2": "Naturwüsseschafte",
+      "tutor_3": "Änglisch",
+      "tutor_4": "Sprache",
+      "tutor_5": "Prüefigsvorbereitig",
+      "event_1": "Tisch uufstelle",
+      "event_2": "Stüehl uufstelle",
+      "event_3": "Dekoration",
+      "event_4": "Belüchtig",
+      "event_5": "Tontechnik",
+      "event_6": "Uufruume",
+      "photo_1": "Event-Fotografie",
+      "photo_2": "Porträt",
+      "photo_3": "Produktfotis",
+      "photo_4": "Bildbearbeitig",
+      "pet_1": "Hünd uusfüehre",
+      "pet_2": "Tiersitting",
+      "pet_3": "Fällpfläg",
+      "pet_4": "Füettere"
+    },
+    "durations": {
+      "less_than_1": "Weniger als 1 Stund",
+      "1_2_hours": "1–2 Stunde",
+      "2_4_hours": "2–4 Stunde",
+      "4_6_hours": "4–6 Stunde",
+      "6_8_hours": "6–8 Stunde",
+      "full_day": "Ganze Tag (8+ Stunde)",
+      "multiple_days": "Mehreri Täg",
+      "not_specified": "Duur nid aagäh"
+    }
+  },
+  "languages": {
+    "de-CH": "Schwiizerdütsch",
+    "de-DE": "Dütsch",
+    "fr": "Französisch",
+    "it": "Italiänisch",
+    "es": "Spanisch",
+    "en": "Änglisch",
+    "chooseTitle": "Wähl dini Sprach",
+    "chooseSubtitle": "Wähl d Sprach us, wo du i de App bruche wotsch.",
+    "chooseNote": "Du chasch das jederziit i de Istellige ändere.",
+    "continue": "Witer"
+  },
+  "reviewForm": {
+    "howExperience": "Wie isch dini Erfahrig gsi?",
+    "tapToRate": "Zum Bewerte tippe",
+    "writeReview": "Schriib dini Bewertig",
+    "shareThoughts": "Teil dini Gedanke...",
+    "characters": "Zeiche",
+    "taskCompleted": "Ufgabe abgschlosse",
+    "taskCompletedBy": "Dini Ufgab isch abgschlosse worde vo",
+    "completedOn": "Abgschlosse am",
+    "addingReview": "Bewertig hinzuefüege",
+    "pleaseWrite": "Bitte schriib e Bewertig.",
+    "success": "Erfolg",
+    "submitted": "Bewertig gschickt!",
+    "submitFailed": "Bewertig het nid chönne gschickt werde.",
+    "alreadyReviewedTitle": "Scho bewertet",
+    "alreadyReviewedOwner": "Du hesch dä Uftraggeber scho bewertet.",
+    "loginRequired": "Du muesch aagmäldet sii, zum e Bewertig z schicke.",
+    "invalidUser": "Bewertig nid möglich: Ungültige Benutzer.",
+    "noReviewText": "Kei Bewertigstext",
+    "bulkHelper": "Helfer vom Gruppeuftrag"
+  },
+  "confirmedHelpers": {
+    "loading": "Bestätigti Helfer werde glade...",
+    "count_one": "{{count}} bestätigte Helfer",
+    "count_other": "{{count}} bestätigti Helfer",
+    "note": "Du chasch Helfer bewerte und ne direkt schriibe",
+    "notFound": "Kei Helfer gfunde",
+    "emptyTitle": "Kei bestätigti Helfer",
+    "emptyText": "Die Ufgab het kei bestätigti Helfer",
+    "someReviewed": "Es paar Helfer bewertet",
+    "taskReviewed": "Ufgab bewertet"
+  },
+  "group": {
+    "chat": "Gruppechat",
+    "loading": "Gruppeinfos werde glade...",
+    "opening": "Chat wird göffnet...",
+    "broadcast": "Broadcast",
+    "members": "{{count}} Mitglieder",
+    "you": "du",
+    "helperRole": "Helfer"
+  },
+  "share": {
+    "message": "Lueg der die Ufgab uf Buez aa: {{title}}",
+    "dialogTitle": "Ufgab teile",
+    "subject": "Ufgab: {{title}}",
+    "newTask": "Neui Ufgab"
+  },
+  "auth": {
+    "emailNotVerifiedTitle": "E-Mail nid bestätigt",
+    "emailNotVerifiedDesc": "Bitte bestätig dini E-Mail, bevor du di aamäldisch.",
+    "accountCreatedTitle": "Konto erstellt!",
+    "accountCreatedDesc": "Bitte lueg i dini E-Mails, zum dis Konto z bestätige.",
+    "deviceLoadingTitle": "Grät-ID wird glade",
+    "deviceLoadingDesc": "Bitte wart en Momänt, bevor du di aamäldisch.",
+    "userDataFailed": "Benutzerdate händ nid chönne glade werde",
+    "notSupported": "Nid unterstützt",
+    "appleIosOnly": "Apple-Aamäldig isch nur uf iOS verfüegbar",
+    "appleIosVersion": "Mit Apple aamälde bruucht iOS 13 oder neuer.",
+    "appleDisabled": "Apple-Aamäldig isch momentan nid verfüegbar",
+    "appleInvalid": "Ungültigi Apple-Aamäldedate. Bitte versuechs nomol.",
+    "accountExists": "Es git scho es Konto mit andere Aamäldedate"
   }
 }

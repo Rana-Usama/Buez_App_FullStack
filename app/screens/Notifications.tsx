@@ -22,10 +22,10 @@ import { Icons } from "../config/theme";
 import { FIREBASE_DB } from "../../firebaseConfig";
 import { useUser } from "../contexts/user.context";
 import { useNotifications } from "../contexts/notification.context";
-import * as SecureStore from "expo-secure-store";
-import * as Localization from "expo-localization";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel } from "../utils/taskLabels";
+import i18next from "../translation/i18n";
 import {
   MaterialIcons,
   Feather,
@@ -38,15 +38,6 @@ import AvatarInitials from "../components/common/DefaultAvatars";
 import LottieView from "lottie-react-native";
 import { isChristmasCampaignActive } from "../config/christmas";
 
-const getTargetLanguage = async () => {
-  try {
-    const stored = await SecureStore.getItemAsync("appLanguage");
-    return stored || Localization.locale.split("-")[0] || "en";
-  } catch {
-    return "en";
-  }
-};
-
 const sameDay = (a, b) =>
   a.getDate() === b.getDate() &&
   a.getMonth() === b.getMonth() &&
@@ -57,8 +48,8 @@ const getSectionTitle = (dateObj, lang) => {
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
 
-  if (sameDay(dateObj, today)) return "Today";
-  if (sameDay(dateObj, yesterday)) return "Yesterday";
+  if (sameDay(dateObj, today)) return i18next.t("common.today");
+  if (sameDay(dateObj, yesterday)) return i18next.t("common.yesterday");
   return dateObj.toLocaleDateString(lang, {
     day: "numeric",
     month: "long",
@@ -66,63 +57,9 @@ const getSectionTitle = (dateObj, lang) => {
   });
 };
 
-interface Translations {
-  today: string;
-  yesterday: string;
-  accepted: string;
-  message: string;
-  noNotifications: string;
-  notifications: string;
-  translating: string;
-  leftReview: string;
-  noReviewText: string;
-  sentNotification: string;
-  view: string;
-  markAllRead: string;
-  pullToRefresh: string;
-  taskCompleted: string;
-  viewTask: string;
-  bulkApplication: string;
-  bulkConfirmation: string;
-  bulkview: string;
-  viewApplications: string;
-  viewPost: string;
-  helpersNeeded: string;
-  bulkTaskCompleted: string;
-  bulkTaskCompletedMessage: string;
-  /** Populated by the translation effect; absent from the initial state. */
-  cancelledTask?: string;
-}
-
 const SANTA_ANIMATION = require("../../assets/lottie/santa-animation.json");
 
 export default function Notifications({ navigation }) {
-  const [lang, setLang] = useState("en");
-  const [tr, setTr] = useState<Translations>({
-    today: "",
-    yesterday: "",
-    accepted: "",
-    message: "",
-    noNotifications: "",
-    notifications: "",
-    translating: "",
-    leftReview: "",
-    noReviewText: "",
-    sentNotification: "",
-    view: "",
-    markAllRead: "",
-    pullToRefresh: "",
-    taskCompleted: "",
-    viewTask: "",
-    bulkApplication: "",
-    bulkConfirmation: "",
-    bulkview: "",
-    viewApplications: "",
-    viewPost: "",
-    helpersNeeded: "",
-    bulkTaskCompleted: "",
-    bulkTaskCompletedMessage: "",
-  });
   const NOTIF_CACHE_KEY =
     "notifications_" + (getAuth().currentUser?.uid || "anon");
 
@@ -140,7 +77,8 @@ export default function Notifications({ navigation }) {
   const { theme } = useAppTheme();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const { notifications, markAsRead } = useNotifications();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const isChristmas = useRef(isChristmasCampaignActive()).current;
 
   // Animation refs
@@ -152,46 +90,6 @@ export default function Notifications({ navigation }) {
     const init = async () => {
       // Loader only on first-ever load; if we have cached data, refresh silently.
       if (getCachedData(NOTIF_CACHE_KEY) === undefined) setBusy(true);
-      const l = await getTargetLanguage();
-      setLang(l);
-      const phrases = {
-        today: "Today",
-        yesterday: "Yesterday",
-        accepted: "accepted your task!",
-        message: "Message",
-        noNotifications: "No notifications yet.",
-        notifications: "Notifications",
-        translating: "Translating...",
-        leftReview: "left a review on your task!",
-        noReviewText: "No review text",
-        sentNotification: "sent you a notification",
-        view: "View",
-        markAllRead: "Mark All Read",
-        pullToRefresh: "Pull to refresh",
-        taskCompleted: "marked your accepted task as completed!",
-        viewTask: "View Task",
-        bulkApplication: "has applied to your",
-        bulkConfirmation: "You have been confirmed for",
-        bulkview: "",
-        viewApplications: "View Applicant",
-        viewPost: "View Post",
-        helpersNeeded: "Helpers needed",
-        bulkTaskCompleted: "marked the bulk task as completed!",
-        bulkTaskCompletedMessage: "All confirmed helpers have been notified",
-        cancelledTask: "cancelled their confirmed spot on your task",
-      };
-
-      const translatedVals = await Promise.all(
-        Object.values(phrases).map((txt) => cachedTranslate(txt)),
-      );
-      const mapped: Translations = Object.keys(phrases).reduce(
-        (acc, key, idx) => {
-          acc[key as keyof Translations] = translatedVals[idx] || phrases[key];
-          return acc;
-        },
-        {} as Translations,
-      );
-      setTr(mapped);
       await fetchNotifications();
       setBusy(false);
     };
@@ -256,15 +154,16 @@ export default function Notifications({ navigation }) {
 
       await Promise.all(
         raw.map(async (item) => {
-          if (newCache[item.id] !== undefined) return;
+          const cacheKey = `${lang}-${item.id}`;
+          if (newCache[cacheKey] !== undefined) return;
 
           if (item.type === "review_added") {
             const reviewText = item.review?.text || "";
             const translatedReview = reviewText
               ? await cachedTranslate(reviewText)
-              : tr.noReviewText;
+              : t("reviewForm.noReviewText");
 
-            newCache[item.id] = {
+            newCache[cacheKey] = {
               kind: "review",
               text: translatedReview,
               rating: item.review?.rating ?? 0,
@@ -274,7 +173,7 @@ export default function Notifications({ navigation }) {
             const translatedDesc = original
               ? await cachedTranslate(original)
               : "";
-            newCache[item.id] = {
+            newCache[cacheKey] = {
               kind: "task",
               text: translatedDesc,
             };
@@ -463,11 +362,15 @@ export default function Notifications({ navigation }) {
   const renderItem = useCallback(({ item, index }) => {
     const isExpanded = expandedId === item.id;
     const animation = getAnimationValue(item.id);
-    const senderName = item.sender?.userName || "Someone";
+    const senderName = item.sender?.userName || t("common.someone");
+    // The task's own words: custom title, else its type in the app language
+    const taskTitle =
+      item.task?.customTaskTitle ||
+      getTaskTypeLabel(item.task?.title || item.task?.taskType);
     const profileImage = item.sender?.profileImage || null;
-    const cacheEntry = descCache[item.id];
+    const cacheEntry = descCache[`${lang}-${item.id}`];
     const translatedText =
-      cacheEntry && "text" in cacheEntry ? cacheEntry.text : tr.translating;
+      cacheEntry && "text" in cacheEntry ? cacheEntry.text : t("common.translating");
 
     const shortText =
       translatedText.length > 30
@@ -480,40 +383,39 @@ export default function Notifications({ navigation }) {
     let showHelpersInfo = false;
 
     if (item.type === "task_acceptance") {
-      mainText = `${senderName} ${tr.accepted}`;
+      mainText = `${senderName} ${t("notifications.accepted")}`;
       previewText = shortText;
       actionType = "chat";
     } else if (item.type === "review_added") {
-      mainText = `${senderName} ${tr.leftReview}`;
+      mainText = `${senderName} ${t("notifications.leftReview")}`;
       previewText = shortText;
       actionType = "view_reviews";
     } else if (item.type === "task_completion") {
-      mainText = `${senderName} ${tr.taskCompleted}`;
+      mainText = `${senderName} ${t("notifications.taskCompleted")}`;
       previewText = shortText;
       actionType = "view_completed";
     } else if (item.type === "bulk_task_completion") {
-      mainText = `${senderName} ${tr.bulkTaskCompleted || "marked the bulk task as completed!"}`;
-      previewText =
-        item.message ||
-        tr.bulkTaskCompletedMessage ||
-        "All confirmed helpers have been notified";
+      mainText = `${senderName} ${t("notifications.bulkTaskCompleted")}`;
+      previewText = t("notifications.bulkTaskCompletedMessage");
       actionType = "view_completed";
       showHelpersInfo = true;
     } else if (item.type === "bulk_request_application") {
-      const taskTitle = item.task?.description;
-      mainText = `${senderName} ${tr.bulkApplication} ${item.task?.title || item?.task?.customTaskTitle} task request`;
-      previewText = taskTitle;
+      mainText = t("notifications.applied", {
+        name: senderName,
+        task: taskTitle,
+      });
+      previewText = item.task?.description;
       actionType = "view_applications";
     } else if (item.type === "bulk_request_confirmation") {
-      mainText = `${tr.bulkConfirmation} ${item.task?.title || item?.task?.customTaskTitle} Task, ${tr.bulkview}`;
-      previewText = item.message || "";
+      mainText = t("notifications.confirmedFor", { task: taskTitle });
+      previewText = shortText;
       actionType = "view_post";
     } else if (item.type === "task_cancellation") {
-      mainText = `${senderName} ${tr.cancelledTask}`;
+      mainText = `${senderName} ${t("notifications.cancelledSpot")}`;
       previewText = shortText;
       actionType = "chat";
     } else {
-      mainText = `${senderName} ${tr.sentNotification}`;
+      mainText = `${senderName} ${t("notifications.sent")}`;
       previewText = shortText;
       actionType = "chat";
     }
@@ -690,7 +592,7 @@ export default function Notifications({ navigation }) {
                             },
                           ]}
                         >
-                          {tr.view || "View"}
+                          {t("notifications.view")}
                         </Text>
                       </>
                     ) : item.type === "task_completion" ||
@@ -709,7 +611,7 @@ export default function Notifications({ navigation }) {
                             },
                           ]}
                         >
-                          {tr.viewTask || "View Task"}
+                          {t("notifications.viewTask")}
                         </Text>
                       </>
                     ) : item.type === "bulk_request_application" ? (
@@ -727,7 +629,7 @@ export default function Notifications({ navigation }) {
                             },
                           ]}
                         >
-                          {tr.viewApplications || "View Applications"}
+                          {t("notifications.viewApplicant")}
                         </Text>
                       </>
                     ) : item.type === "bulk_request_confirmation" ? (
@@ -745,7 +647,7 @@ export default function Notifications({ navigation }) {
                             },
                           ]}
                         >
-                          {tr.viewPost || "View Post"}
+                          {t("notifications.viewPost")}
                         </Text>
                       </>
                     ) : (
@@ -763,7 +665,7 @@ export default function Notifications({ navigation }) {
                             },
                           ]}
                         >
-                          {tr.message || "Message"}
+                          {t("details.txt9")}
                         </Text>
                       </>
                     )}
@@ -775,15 +677,9 @@ export default function Notifications({ navigation }) {
         </View>
       </Animated.View>
     );
-  }, [descCache, expandedId, fadeAnim, getNotificationIcon, handleStartChat, lang, markAsRead, navigation, theme, tr]);
+  }, [descCache, expandedId, fadeAnim, getNotificationIcon, handleStartChat, lang, markAsRead, navigation, theme, t]);
 
   const renderHeader = ({ section: { title } }) => {
-    const show =
-      title === "Today"
-        ? tr.today || title
-        : title === "Yesterday"
-          ? tr.yesterday || title
-          : title;
     return (
       <View style={styles.sectionHeaderContainer}>
         <View
@@ -803,7 +699,7 @@ export default function Notifications({ navigation }) {
             color={theme.lightGrey}
           />
           <Text style={[styles.sectionHeaderText, { color: theme.heading }]}>
-            {show}
+            {title}
           </Text>
         </View>
       </View>
@@ -874,7 +770,7 @@ export default function Notifications({ navigation }) {
                 >
                   {isChristmas
                     ? t("emptyStates.xmas.notifications.title")
-                    : tr?.noNotifications || "No notifications yet."}
+                    : t("notifications.none")}
                 </Text>
                 <Text style={[styles.emptySubtext, { color: theme.grey }]}>
                   {isChristmas
@@ -891,7 +787,7 @@ export default function Notifications({ navigation }) {
                 onRefresh={onRefresh}
                 colors={[Colors.primary]}
                 tintColor={Colors.primary}
-                title={tr.pullToRefresh || "Pull to refresh"}
+                title={t("notifications.pullToRefresh")}
               />
             }
             showsVerticalScrollIndicator={false}

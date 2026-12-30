@@ -168,7 +168,7 @@ const ChristmasSubscription: React.FC<Props> = ({
             onPress={onBack}
             activeOpacity={0.7}
             accessibilityRole="button"
-            accessibilityLabel="Back"
+            accessibilityLabel={t("postRequest.back")}
             style={styles.backButton}
           >
             <Ionicons

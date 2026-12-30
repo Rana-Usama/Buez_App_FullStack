@@ -3,6 +3,7 @@ import * as Location from "expo-location";
 import axios from "axios";
 import { saveLocationToSecureStore, getLocationFromSecureStore } from "../services/Auth.service";
 import { createLogger } from "./logger";
+import i18n from "../translation/i18n";
 
 const log = createLogger("useLocation");
 
@@ -41,7 +42,7 @@ export function useLocation() {
       
       const results = response.data.results;
       if (results && results.length > 0) {
-        const address = results[0]?.formatted_address || "Current Location";
+        const address = results[0]?.formatted_address || i18n.t("location.current");
         const addressComponents = results[0]?.address_components;
         
         const addressInfo = extractAddressInfo(addressComponents);
@@ -64,7 +65,7 @@ export function useLocation() {
     return {
       latitude: coords.latitude,
       longitude: coords.longitude,
-      name: "Current Location",
+      name: i18n.t("location.current"),
       countryCode: null,
       country: null,
       city: null,

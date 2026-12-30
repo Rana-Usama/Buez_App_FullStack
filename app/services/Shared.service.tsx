@@ -2,6 +2,8 @@
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import uuid from "react-native-uuid";
 import { formatDistanceToNow, format } from "date-fns";
+import i18n from "../translation/i18n";
+import { formatShortDate, getDateLocale } from "../utils/dateLocale";
 
 const storage = getStorage();
 
@@ -70,7 +72,9 @@ export const getFormatedDate = (date: Timestamp | string | Date | null | undefin
     return "";
   }
   try {
-    return format(postDate, "MMM-d-yyyy");
+    return i18n.language?.startsWith("en")
+      ? format(postDate, "MMM-d-yyyy")
+      : formatShortDate(postDate);
   } catch (e) {
     console.log("Error formatting date:", e, date);
     return "";
@@ -85,7 +89,7 @@ export const getFormatedConfirmedDate = (date: Timestamp | string | Date | null 
   }
   try {
     // Format as "Dec 23, 2025" or similar
-    return format(postDate, "MMM d, yyyy");
+    return formatShortDate(postDate);
   } catch (e) {
     console.log("Error formatting confirmed date:", e, date);
     return "";
@@ -98,7 +102,9 @@ export const getDateTime = (date: Timestamp | string | Date | null | undefined):
     return "";
   }
   try {
-    return format(postDate, "MMM-d-yyyy HH:mm aaa");
+    return i18n.language?.startsWith("en")
+      ? format(postDate, "MMM-d-yyyy HH:mm aaa")
+      : `${formatShortDate(postDate)} ${format(postDate, "HH:mm")}`;
   } catch (e) {
     console.log("Error formatting date time:", e, date);
     return "";
@@ -116,18 +122,18 @@ export const getRelativeConfirmedTime = (date: Timestamp | string | Date | null 
     const diffInSeconds = (now.getTime() - postDate.getTime()) / 1000;
     
     if (diffInSeconds < 60) {
-      return "Just now";
+      return i18n.t("common.justNow");
     } else if (diffInSeconds < 3600) {
       const minutes = Math.floor(diffInSeconds / 60);
-      return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+      return i18n.t("common.minutesAgo", { count: minutes });
     } else if (diffInSeconds < 86400) {
       const hours = Math.floor(diffInSeconds / 3600);
-      return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+      return i18n.t("common.hoursAgo", { count: hours });
     } else if (diffInSeconds < 604800) {
       const days = Math.floor(diffInSeconds / 86400);
-      return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+      return i18n.t("common.daysAgo", { count: days });
     } else {
-      return format(postDate, "MMM d, yyyy");
+      return formatShortDate(postDate);
     }
   } catch (e) {
     console.log("Error getting relative confirmed time:", e, date);
@@ -182,11 +188,11 @@ export function formatChatTimestamp(date: Timestamp | string | Date) {
   if (isToday) {
     return timeStr; // e.g., 09:21 PM
   } else if (isYesterday) {
-    return "Yesterday";
+    return i18n.t("common.yesterday");
   } else if (daysAgo < 7) {
-    return msgDate.toLocaleDateString("en-US", { weekday: "long" }); // e.g., Monday
+    return msgDate.toLocaleDateString(getDateLocale(), { weekday: "long" }); // e.g., Monday
   } else {
-    return msgDate.toLocaleDateString("en-US", {
+    return msgDate.toLocaleDateString(getDateLocale(), {
       day: "numeric",
       month: "short",
       year: "numeric",

@@ -11,6 +11,7 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useAppTheme } from "../../contexts/themeContext";
 import Colors from "../../config/Colors";
+import { getTaskTypeLabel, isOtherTaskType } from "../../utils/taskLabels";
 import { TaskData, TranslatedTaskData } from "../../types/TaskApplicants/types";
 import GroupChatButton from "./GroupChatButton";
 
@@ -57,9 +58,9 @@ const TaskHeader: React.FC<TaskHeaderProps> = ({
     theme.mode === "dark" ? HEADER_GRADIENT_DARK : HEADER_GRADIENT_LIGHT;
 
   const taskTypeLabel =
-    taskData.taskType === "Other"
+    isOtherTaskType(taskData.taskType)
       ? translatedTaskData.customTaskTitle || taskData.customTaskTitle
-      : translatedTaskData.taskType || taskData.taskType;
+      : getTaskTypeLabel(taskData.taskType);
 
   return (
     <View style={styles.wrapper}>

@@ -24,7 +24,7 @@ import Toast from "react-native-toast-message";
 import Colors from "../config/Colors";
 import Feather from "@expo/vector-icons/Feather";
 import { useTranslation } from "react-i18next";
-import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel } from "../utils/taskLabels";
 
 const { width } = Dimensions.get("window");
 
@@ -355,9 +355,10 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
   const [customInterests, setCustomInterests] = useState<string[]>([]);
   const [inputText, setInputText] = useState("");
   const [saving, setSaving] = useState(false);
-  const [translatedOptions, setTranslatedOptions] = useState<
-    typeof taskOptions
-  >([]);
+  const translatedOptions = taskOptions.map((item) => ({
+    ...item,
+    displayName: getTaskTypeLabel(item.name),
+  }));
 
   const headerAnim = useRef(new Animated.Value(0)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -367,19 +368,6 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
   const MIN_SELECTIONS = 3;
   const totalSelected = selected.size + customInterests.length;
   const isReady = totalSelected >= MIN_SELECTIONS;
-
-  // ── Load translated task options 
-  useEffect(() => {
-    (async () => {
-      const translated = await Promise.all(
-        taskOptions.map(async (item) => ({
-          ...item,
-          displayName: await cachedTranslate(item.name),
-        })),
-      );
-      setTranslatedOptions(translated);
-    })();
-  }, []);
 
   // ── Mount animations 
   useEffect(() => {
@@ -476,10 +464,8 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
       console.log("Save interests error:", error);
       Toast.show({
         type: "error",
-        text1: t("interestSelection.oops") || "Oops!",
-        text2:
-          t("interestSelection.failedToSave") ||
-          "Failed to save. Please try again.",
+        text1: t("interestSelection.oops"),
+        text2: t("interestSelection.failedToSave"),
       });
     }
     setSaving(false);
@@ -680,7 +666,7 @@ export default function InterestSelectionScreen({ navigation, route }: any) {
                 { color: isDark ? Colors.blue4 : Colors.inputFieldPlaceholder },
               ]}
             >
-              CATEGORIES
+              {t("interestSelection.categories")}
             </Text>
           </View>
 

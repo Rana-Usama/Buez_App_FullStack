@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import { isChristmasCampaignActive } from "../config/christmas";
 
 import {
@@ -15,9 +15,6 @@ import {
 import { Image } from "expo-image";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useFocusEffect } from "@react-navigation/native";
-import moment from "moment";
-import * as SecureStore from "expo-secure-store";
-import * as Localization from "expo-localization";
 import Nav from "../components/common/Nav";
 import NotFound from "../components/common/NotFound";
 import Colors from "../config/Colors";
@@ -26,6 +23,8 @@ import { fetchMyReviewsFromFirebase } from "../services/Review.service";
 import { useAppTheme } from "../contexts/themeContext";
 import { useTranslation } from "react-i18next";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { formatShortDate } from "../utils/dateLocale";
+import i18n from "../translation/i18n";
 import CustomNav from "../components/common/CustomNav";
 import AvatarInitials from "../components/common/DefaultAvatars";
 import { getAvatarColors } from "../config/avatarColors";
@@ -37,17 +36,12 @@ const sameDay = (d1, d2) =>
   d1.getMonth() === d2.getMonth() &&
   d1.getFullYear() === d2.getFullYear();
 
-const getTargetLanguage = async () => {
-  const stored = await SecureStore.getItemAsync("appLanguage");
-  return stored || Localization.locale.split("-")[0] || "en";
-};
-
 const getSectionTitle = (date, lang) => {
   const today = new Date();
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
-  if (sameDay(date, today)) return "Today";
-  if (sameDay(date, yesterday)) return "Yesterday";
+  if (sameDay(date, today)) return i18n.t("common.today");
+  if (sameDay(date, yesterday)) return i18n.t("common.yesterday");
   return date.toLocaleDateString(lang, {
     day: "numeric",
     month: "long",
@@ -70,60 +64,43 @@ export default function Reviews({ navigation }) {
   const isChristmas = useRef(isChristmasCampaignActive()).current;
   // Seed from cache → instant render on re-entry; refresh silently after.
   const [sections, setSections] = useState(
-    () => getCachedData<any[]>(REVIEWS_CACHE_KEY) ?? [],
+    () => getCachedData<any[]>(`${REVIEWS_CACHE_KEY}-${i18n.language}`) ?? [],
   );
-  const [lang, setLang] = useState("en");
+  // Re-render + refetch when the app language changes
+  const lang = i18n.language;
   const [translations, setTranslations] = useState({});
   const [loading, setLoading] = useState(
-    () => getCachedData<any[]>(REVIEWS_CACHE_KEY) === undefined,
+    () =>
+      getCachedData<any[]>(`${REVIEWS_CACHE_KEY}-${i18n.language}`) === undefined,
   );
   const [refreshing, setRefreshing] = useState(false);
   const [averageRating, setAverageRating] = useState(null);
   const [totalReviews, setTotalReviews] = useState(0);
   const [ratingDistribution, setRatingDistribution] = useState([0, 0, 0, 0, 0]);
 
-  const [labels, setLabels] = useState({
-    today: "Today",
-    yesterday: "Yesterday",
-    dated: "Dated",
-    by: "By",
-    reviews: "Reviews",
-    noReviews: "No reviews yet",
-    translating: "Translating...",
-  });
+  const labels = {
+    today: t("common.today"),
+    yesterday: t("common.yesterday"),
+    noReviews: t("reviews.noReviews"),
+    translating: t("common.translating"),
+  };
 
   const { theme } = useAppTheme();
   const isDark = theme.mode === "dark";
-
-  useEffect(() => {
-    (async () => {
-      const userLang = await getTargetLanguage();
-      setLang(userLang);
-      const keys = Object.keys(labels);
-      const translated = await Promise.all(
-        keys.map((k) => cachedTranslate(labels[k])),
-      );
-      const newLabels = keys.reduce<Record<string, string>>((obj, key, i) => {
-        obj[key] = translated[i] || labels[key];
-        return obj;
-      }, {});
-      // Rebuilt from Object.keys(labels), so the shape is identical.
-      setLabels(newLabels as typeof labels);
-    })();
-  }, []);
 
   const fetchMyReviews = async () => {
     // Loader only on first-ever load (seeded from cache); refreshes are silent.
     try {
       const data = await fetchMyReviewsFromFirebase();
-      const translationMap = { ...translations };
+      const translationMap: Record<string, string> = { ...translations };
       const grouped = new Map();
       for (const review of data) {
         const createdAt =
           review.createdAt?.toDate?.() ?? review.createdAt ?? new Date();
         const title = getSectionTitle(new Date(createdAt), lang);
-        if (!translationMap[review.id]) {
-          translationMap[review.id] = await cachedTranslate(
+        const cacheKey = `${lang}-${review.id}`;
+        if (!translationMap[cacheKey]) {
+          translationMap[cacheKey] = await cachedTranslate(
             review.reviewText || "",
           );
         }
@@ -165,7 +142,7 @@ export default function Reviews({ navigation }) {
       }
       setTranslations(translationMap);
       setSections(finalSections);
-      setCachedData(REVIEWS_CACHE_KEY, finalSections);
+      setCachedData(`${REVIEWS_CACHE_KEY}-${lang}`, finalSections);
     } catch (err) {
       console.error("Error fetching reviews:", err);
     } finally {
@@ -258,8 +235,8 @@ export default function Reviews({ navigation }) {
   };
 
   const renderItem = ({ item, index }) => {
-    const created = moment(item.createdAt).format("MMM D, YYYY");
-    const translatedReview = translations[item.id] || labels.translating;
+    const created = formatShortDate(new Date(item.createdAt));
+    const translatedReview = translations[`${lang}-${item.id}`] || labels.translating;
     const firstLetter = item?.reviewer?.userName?.trim()?.[0] ?? "?";
     const [, groupTextColor] = getAvatarColors(firstLetter, isDark);
     const accentColor = getRatingColor(Math.round(item.rating || 0));

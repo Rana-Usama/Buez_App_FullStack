@@ -46,6 +46,12 @@ import { setLocation as setReduxLocation } from "../redux/Actions";
 import { fetchMyReviewsFromFirebase } from "../services/Review.service";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import {
+  getSubTaskLabel,
+  getTaskTypeLabel,
+  toTaskType,
+} from "../utils/taskLabels";
+import { getDateLocale } from "../utils/dateLocale";
 
 import {
   formatCurrency,
@@ -85,14 +91,12 @@ const TASK_IMAGE_KEYS: Record<string, string> = {
 };
 
 function PostRequest({ navigation, route }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { userData: user } = useUser();
   const profileImgUrl = user?.profileImage || "";
   const [showTaskDropdown, setShowTaskDropdown] = useState(false);
-  const [selectedTask, setSelectedTask] = useState("");
   const [showCompensationDropdown, setShowCompensationDropdown] =
     useState(false);
-  const [selectedCompensation, setSelectedCompensation] = useState("");
   const [imageUris, setImageUris] = useState([null, null, null]);
   const [indicator, showIndicator] = useState(false);
   const [description, setDescription] = useState("");
@@ -119,6 +123,9 @@ function PostRequest({ navigation, route }) {
   //   effect from wiping the sub-tasks we just hydrated.
   const hydratedEditRef = useRef(false);
   const isHydratingRef = useRef(false);
+  // Task type set by hydration: its "type changed" effect may only run after
+  // hydration has finished, and must not wipe the prefilled sub-tasks either.
+  const hydratedTaskTypeRef = useRef<string | null>(null);
   const [customTaskTitle, setCustomTaskTitle] = useState("");
 
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -135,18 +142,11 @@ function PostRequest({ navigation, route }) {
   const [showSubTaskDropdown, setShowSubTaskDropdown] = useState(false);
   const [customSubTask, setCustomSubTask] = useState("");
 
-  const [translatedTaskOptions, setTranslatedTaskOptions] = useState([]);
-  const [translatedCompensationOptions, setTranslatedCompensationOptions] =
-    useState([]);
   const [originalTaskType, setOriginalTaskType] = useState("");
   const [originalCompensationType, setOriginalCompensationType] = useState("");
 
   const [showDurationDropdown, setShowDurationDropdown] = useState(false);
   const [selectedDuration, setSelectedDuration] = useState("");
-  const [translatedSubTasks, setTranslatedSubTasks] = useState([]);
-  const [translatedDurationOptions, setTranslatedDurationOptions] = useState(
-    [],
-  );
   const [tempTime, setTempTime] = useState<Date>(new Date());
   const [tempDate, setTempDate] = useState<Date>(new Date());
   const durationOptions = [
@@ -282,54 +282,36 @@ function PostRequest({ navigation, route }) {
     Other: [],
   };
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const translateSubTasks = async () => {
-      if (!originalTaskType || originalTaskType === "Other") {
-        setTranslatedSubTasks([]);
-        return;
-      }
-      const subs = subTaskOptions?.[originalTaskType] || [];
-      const translated = await Promise.all(
-        subs.map(async (st) => ({
-          ...st,
-          originalName: st.name, // keep original
-          name: await cachedTranslate(st.name), // translated for UI
-        })),
-      );
-
-      if (isMounted) setTranslatedSubTasks(translated);
-    };
-    translateSubTasks();
-    return () => {
-      isMounted = false;
-    };
-  }, [originalTaskType]);
-
-  useEffect(() => {
-    let isMounted = true;
-    const translateDurations = async () => {
-      const translated = await Promise.all(
-        durationOptions.map(async (d) => ({
-          ...d,
-          originalLabel: d.label, // keep original
-          label: await cachedTranslate(d.label), // translated for UI
-        })),
-      );
-
-      if (isMounted) setTranslatedDurationOptions(translated);
-    };
-    translateDurations();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   const compensationOptions = [
     { id: 1, type: "Monitarely", icon: "money-bill-wave" },
     { id: 2, type: "Other", icon: "exchange-alt" },
   ];
+
+  // Labels follow the app language. Only the English originals (originalTaskType,
+  // originalCompensationType, sub-task ids) are kept in state and saved.
+  const selectedTask = getTaskTypeLabel(originalTaskType);
+  const translatedTaskOptions = taskOptions.map((option) => ({
+    ...option,
+    name: getTaskTypeLabel(option.name),
+  }));
+  const translatedSubTasks = (subTaskOptions[originalTaskType] || []).map(
+    (st) => ({ ...st, originalName: st.name, name: getSubTaskLabel(st) }),
+  );
+  const translatedDurationOptions = durationOptions.map((d) => ({
+    ...d,
+    label: t(`taskCatalog.durations.${d.value}`),
+  }));
+  const getCompensationLabel = (type: string) =>
+    type === "Monitarely"
+      ? t("postRequest.txt5")
+      : type === "Other"
+        ? t("postRequest.txt6")
+        : type;
+  const selectedCompensation = getCompensationLabel(originalCompensationType);
+  const translatedCompensationOptions = compensationOptions.map((option) => ({
+    ...option,
+    type: getCompensationLabel(option.type),
+  }));
 
   // Animation values
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -392,7 +374,7 @@ function PostRequest({ navigation, route }) {
 
   useEffect(() => {
     if (selectedDate) {
-      const dateStr = selectedDate.toLocaleDateString("en-US", {
+      const dateStr = selectedDate.toLocaleDateString(getDateLocale(), {
         weekday: "short",
         year: "numeric",
         month: "short",
@@ -400,22 +382,24 @@ function PostRequest({ navigation, route }) {
       });
       setFormattedDate(dateStr);
     }
-  }, [selectedDate]);
+  }, [selectedDate, i18n.language]);
 
   useEffect(() => {
     if (selectedTime) {
-      const timeStr = selectedTime.toLocaleTimeString("en-US", {
+      const timeStr = selectedTime.toLocaleTimeString(getDateLocale(), {
         hour: "2-digit",
         minute: "2-digit",
       });
       setFormattedTime(timeStr);
     }
-  }, [selectedTime]);
+  }, [selectedTime, i18n.language]);
 
   // Clear sub-tasks when task type changes (skipped while hydrating an
   // existing task, so prefilled sub-tasks aren't wiped)
   useEffect(() => {
-    if (isHydratingRef.current) return;
+    const isHydratedType = hydratedTaskTypeRef.current === originalTaskType;
+    if (isHydratedType) hydratedTaskTypeRef.current = null;
+    if (isHydratingRef.current || isHydratedType) return;
     setSelectedSubTasks(pendingHolidaySubTasks.current ?? []);
     pendingHolidaySubTasks.current = null;
     setCustomSubTask("");
@@ -472,32 +456,14 @@ function PostRequest({ navigation, route }) {
     useCallback(() => {
       const currentPostRequest = route.params?.postRequest;
       const translateAndSet = async () => {
-        const translatedTasks = await Promise.all(
-          taskOptions.map(async (option) => ({
-            ...option,
-            name: await cachedTranslate(option.name),
-          })),
-        );
-        setTranslatedTaskOptions(translatedTasks);
-
-        const translatedCompensations = await Promise.all(
-          compensationOptions.map(async (option) => ({
-            ...option,
-            type: await cachedTranslate(option.type),
-          })),
-        );
-        setTranslatedCompensationOptions(translatedCompensations);
-
         if (currentPostRequest && !hydratedEditRef.current) {
           hydratedEditRef.current = true;
           isHydratingRef.current = true;
           try {
-            setOriginalTaskType(currentPostRequest.taskType);
-            setSelectedTask(await cachedTranslate(currentPostRequest.taskType));
+            const storedTaskType = toTaskType(currentPostRequest.taskType);
+            hydratedTaskTypeRef.current = storedTaskType || null;
+            setOriginalTaskType(storedTaskType);
             setOriginalCompensationType(currentPostRequest.compensationType);
-            setSelectedCompensation(
-              await cachedTranslate(currentPostRequest.compensationType),
-            );
 
             // Prefill the location display AND sync it into redux: submit
             // reads the redux location, so without this the task's address
@@ -529,22 +495,13 @@ function PostRequest({ navigation, route }) {
                 ),
               );
             }
-            if (currentPostRequest.taskType === "Other") {
+            if (storedTaskType === "Other") {
               setCustomTaskTitle(currentPostRequest.customTaskTitle || "");
             }
 
             // Load sub-tasks if they exist
             if (currentPostRequest.selectedSubTasks?.length) {
-              const hydrated = await Promise.all(
-                currentPostRequest.selectedSubTasks.map(async (st) => ({
-                  ...st,
-                  originalName: st.originalName || st.name,
-                  translatedName: st.isCustom
-                    ? st.name
-                    : await cachedTranslate(st.name),
-                })),
-              );
-              setSelectedSubTasks(hydrated);
+              setSelectedSubTasks(currentPostRequest.selectedSubTasks);
             }
 
             // On repost, do NOT prefill the previous schedule — the user must
@@ -634,7 +591,6 @@ function PostRequest({ navigation, route }) {
   };
 
   const selectTask = (task) => {
-    setSelectedTask(task.name);
     const original = taskOptions.find((t) => t.id === task.id)?.name;
     setOriginalTaskType(original);
     if (original !== "Other") {
@@ -645,21 +601,15 @@ function PostRequest({ navigation, route }) {
 
   // Christmas idea → existing task type (+ sub-task / custom title), and a
   // starting description so Home's holiday filters find the request.
-  const selectHolidayIdea = async (idea: PostHolidayIdea, label: string) => {
+  const selectHolidayIdea = (idea: PostHolidayIdea, label: string) => {
     const option = taskOptions.find((o) => o.name === idea.taskType);
     if (!option) return;
-    const subTasks = await Promise.all(
-      (idea.subTaskIds || [])
-        .map((id) =>
-          (subTaskOptions[idea.taskType] || []).find((st) => st.id === id),
-        )
-        .filter(Boolean)
-        .map(async (st) => ({
-          ...st,
-          originalName: st.name,
-          name: await cachedTranslate(st.name),
-        })),
-    );
+    const subTasks = (idea.subTaskIds || [])
+      .map((id) =>
+        (subTaskOptions[idea.taskType] || []).find((st) => st.id === id),
+      )
+      .filter(Boolean)
+      .map((st) => ({ ...st, originalName: st.name }));
     const title = idea.customTitle ? label.slice(0, 20) : "";
     if (idea.taskType === originalTaskType) {
       setSelectedSubTasks(subTasks); // same type: the clear effect won't run
@@ -681,6 +631,11 @@ function PostRequest({ navigation, route }) {
     (!holidayIdea.customTitle || holidayIdea.customTitle === customTaskTitle)
       ? holidayIdea.key
       : null;
+
+  const getStoredSubTaskName = (subTask) =>
+    Object.values(subTaskOptions)
+      .flat()
+      .find((st) => st.id === subTask.id)?.name || subTask.name;
 
   const toggleSubTask = (subTask) => {
     setSelectedSubTasks((prev) => {
@@ -711,7 +666,6 @@ function PostRequest({ navigation, route }) {
   };
 
   const selectCompensation = (type) => {
-    setSelectedCompensation(type.type);
     const original = compensationOptions.find((c) => c.id === type.id)?.type;
     setOriginalCompensationType(original);
     setShowCompensationDropdown(false);
@@ -990,16 +944,16 @@ function PostRequest({ navigation, route }) {
     ) {
       Toast.show({
         type: "info",
-        text1: `Error`,
-        text2: `Please fill all fields including date, time, and estimated duration`,
+        text1: t("common.error"),
+        text2: t("postRequest.fillAllFields"),
       });
       return;
     }
     if (numberOfWorkers < 1 || numberOfWorkers > MAX_WORKERS) {
       Toast.show({
         type: "info",
-        text1: "Error",
-        text2: `Number of workers must be between 1 and ${MAX_WORKERS}`,
+        text1: t("common.error"),
+        text2: t("postRequest.workersRangeError", { max: MAX_WORKERS }),
       });
       return;
     }
@@ -1054,9 +1008,10 @@ function PostRequest({ navigation, route }) {
         isBulkRequest: numberOfWorkers > 1,
 
         // New fields for sub-tasks
+        // Stored in English (like taskType); every reader translates by id.
         selectedSubTasks: selectedSubTasks.map((st) => ({
           id: st.id,
-          name: st.name,
+          name: getStoredSubTaskName(st),
           isCustom: st.isCustom || false,
         })),
 
@@ -1185,8 +1140,8 @@ function PostRequest({ navigation, route }) {
       console.log("Error stack:", error?.stack);
       Toast.show({
         type: "error",
-        text1: `Error`,
-        text2: `${error}`,
+        text1: t("common.error"),
+        text2: t("validations.somethingWentWrong"),
       });
     } finally {
       showIndicator(false);
@@ -1241,7 +1196,7 @@ function PostRequest({ navigation, route }) {
     dismissAll();
     const error = validateStep(step);
     if (error) {
-      Toast.show({ type: "info", text1: "Error", text2: error });
+      Toast.show({ type: "info", text1: t("common.error"), text2: error });
       return;
     }
     setStep((prev) => Math.min(prev + 1, TOTAL_STEPS));
@@ -1562,7 +1517,7 @@ function PostRequest({ navigation, route }) {
                                 },
                               ]}
                             >
-                              {subTask.name}
+                              {getSubTaskLabel(subTask)}
                             </Text>
                             <TouchableOpacity
                               onPress={() => removeSubTask(subTask.id)}
@@ -1886,8 +1841,7 @@ function PostRequest({ navigation, route }) {
                   <Text
                     style={[styles.sectionTitle, { color: theme.darkGrey }]}
                   >
-                    {t("postRequest.numberOfWorkers") ||
-                      "Number of helpers needed"}
+                    {t("postRequest.numberOfWorkers")}
                   </Text>
                 </View>
 
@@ -1978,8 +1932,7 @@ function PostRequest({ navigation, route }) {
                 </View>
 
                 <Text style={[styles.helperText, { color: theme.darkGrey }]}>
-                  {t("postRequest.workersHelperText", { max: MAX_WORKERS }) ||
-                    `Select number of helpers needed (1-${MAX_WORKERS})`}
+                  {t("postRequest.workersHelperText", { max: MAX_WORKERS })}
                 </Text>
               </View>
 
@@ -2040,7 +1993,7 @@ function PostRequest({ navigation, route }) {
                       textAlign: "center",
                     }}
                   >
-                    {formattedDate || "Select Date"}
+                    {formattedDate || t("postRequest.date1")}
                   </Text>
                 </TouchableOpacity>
 
@@ -2193,7 +2146,7 @@ function PostRequest({ navigation, route }) {
                       textAlign: "center",
                     }}
                   >
-                    {formattedTime || "Select Time"}
+                    {formattedTime || t("postRequest.time1")}
                   </Text>
                 </TouchableOpacity>
 
@@ -2500,7 +2453,7 @@ function PostRequest({ navigation, route }) {
                   <Text
                     style={[styles.sectionTitle, { color: theme.darkGrey }]}
                   >
-                    {"Location"}
+                    {t("details.txt4")}
                   </Text>
                 </View>
 
@@ -2572,7 +2525,7 @@ function PostRequest({ navigation, route }) {
                     style={[styles.sectionTitle, { color: theme.darkGrey }]}
                   >
                     {originalCompensationType === "Other"
-                      ? `Compensation Details`
+                      ? t("postRequest.compensationDetails")
                       : t("postRequest.pr")}
                   </Text>
                 </View>
@@ -2656,7 +2609,7 @@ function PostRequest({ navigation, route }) {
                   <Text
                     style={[styles.sectionTitle, { color: theme.darkGrey }]}
                   >
-                    {`Upload Photos`}
+                    {t("postRequest.photo-1")}
                   </Text>
                   <Text style={[styles.optionalText, { color: theme.heading }]}>
                     ({t("postRequest.photo-1")})

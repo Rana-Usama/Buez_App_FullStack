@@ -279,7 +279,7 @@ export default function ProfileHeader({
         >
           {translatedBio ??
             userBasic?.biography ??
-            `${t("profileRank.txt23")} ${stats?.completedTasks} tasks with high efficiency.`}
+            t("profileRank.bioFallback", { count: stats?.completedTasks ?? 0 })}
         </Text>
 
         {applier && canConfirm ? (

@@ -9,6 +9,8 @@ import { ShareButton } from "../../job-sharing/ShareButton";
 import AvatarInitials from "../common/DefaultAvatars";
 import FounderBadgeById from "../common/FounderBadgeById";
 import { getAvatarColors } from "../../config/avatarColors";
+import { getTaskTitle } from "../../utils/taskLabels";
+import { getDateLocale } from "../../utils/dateLocale";
 
 type Props = {
   postRequest: any;
@@ -99,7 +101,7 @@ export default function UserCard({
               {t("myRequests.txt4")} •{" "}
               {postRequest?.createdAt
                 ? new Date(postRequest.createdAt.seconds * 1000)
-                    .toLocaleDateString("en-GB", {
+                    .toLocaleDateString(getDateLocale("en-GB"), {
                       day: "numeric",
                       month: "long",
                       year: "numeric",
@@ -116,11 +118,7 @@ export default function UserCard({
         <ShareButton
           jobId={postRequest?.id}
           color="white"
-          jobTitle={
-            postRequest?.taskType === "Other"
-              ? postRequest?.customTaskTitle || postRequest?.taskType
-              : postRequest?.taskType
-          }
+          jobTitle={getTaskTitle(postRequest)}
           jobDescription={postRequest?.description}
           companyName="Buez"
           style={styles.shareBtn}

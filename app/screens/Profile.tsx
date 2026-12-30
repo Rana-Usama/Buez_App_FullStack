@@ -25,6 +25,7 @@ import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import { fetchCompletedTasksFromFirebase } from "../services/Review.service";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel } from "../utils/taskLabels";
 import CustomNav from "../components/common/CustomNav";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 import { FIREBASE_AUTH, FIREBASE_DB } from "../../firebaseConfig";
@@ -257,7 +258,7 @@ const InterestPill = ({
 // ─── Main Component ────────────────────────────────────────────────────────────
 function Profile({ navigation }: any) {
   const { userData: user } = useUser();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useAppTheme();
 
   const isChristmas = useRef(isChristmasCampaignActive()).current;
@@ -269,12 +270,6 @@ function Profile({ navigation }: any) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [completedTasksCount, setCompletedTasksCount] = useState(0);
   const [userBadge, setUserBadge] = useState<any>(null);
-  const [translatedTasksText, setTranslatedTasksText] = useState("");
-  const [translatedReadMore, setTranslatedReadMore] = useState({
-    readMore: "",
-    readLess: "",
-  });
-  const [translatedAddBio, setTranslatedAddBio] = useState("");
   const [translatedBiography, setTranslatedBiography] = useState("");
 
   // ── Interests state ───────────────────────────────────────────────────────
@@ -291,35 +286,28 @@ function Profile({ navigation }: any) {
     custom: { original: string; display: string }[];
   }>({ categories: [], custom: [] });
 
-  const [modalChipLabels, setModalChipLabels] = useState<
-    Record<string, string>
-  >({});
-
-
-
   //  useEffect(() => {
   //    captureError(new Error("Client Sentry test"));
   //  }, []);
 
-  const [modalTx, setModalTx] = useState({
-    title: "Edit Interests",
-    selectedSuffix: "selected",
-    categoriesLabel: "CATEGORIES",
-    customLabel: "CUSTOM INTERESTS",
-    placeholder: "e.g. Pool Cleaning...",
-    saveBtn: "Save Interests",
-    savingBtn: "Saving...",
-    alreadyAdded: "Already added!",
-    alreadyInList: "is already in your list.",
-    minOne: "Select at least 1 interest.",
-    savedToast: "Interests Updated! 🎉",
-    failedToast: "Failed to save. Try again.",
-    myInterests: "My Interests",
-    edit: "Edit",
-    addInterests: "Add your interests",
-    addInterestsSub: "Tell us what services you love",
-    loading: "Loading...",
-  });
+  const modalTx = {
+    title: t("profile.interests.editTitle"),
+    selectedSuffix: t("profile.interests.selected"),
+    categoriesLabel: t("interestSelection.categories"),
+    customLabel: t("profile.interests.custom"),
+    placeholder: t("profile.interests.placeholder"),
+    saveBtn: t("profile.interests.save"),
+    savingBtn: t("interestSelection.saving"),
+    alreadyAdded: t("interestSelection.alreadyAdded"),
+    minOne: t("profile.interests.minOne"),
+    savedToast: t("profile.interests.updated"),
+    failedToast: t("interestSelection.failedToSave"),
+    myInterests: t("profile.interests.myInterests"),
+    edit: t("profile.interests.edit"),
+    addInterests: t("profile.interests.addPrompt"),
+    addInterestsSub: t("profile.interests.addPromptSub"),
+    loading: t("common.loading"),
+  };
 
   // ── Modal selection state ─────────────────────────────────────────────────
   const [modalSelected, setModalSelected] = useState<Set<string>>(new Set());
@@ -332,83 +320,6 @@ function Profile({ navigation }: any) {
   const displayBioText = isExpanded
     ? translatedBiography
     : translatedBiography.slice(0, 80) + (needsReadMore ? "..." : "");
-
-  // ── Translate ALL modal static strings + chip labels once on mount ────────
-  useEffect(() => {
-    const translateAll = async () => {
-      try {
-        // 1. Static UI strings
-        const [
-          title,
-          selectedSuffix,
-          categoriesLabel,
-          customLabel,
-          placeholder,
-          saveBtn,
-          savingBtn,
-          alreadyAdded,
-          alreadyInList,
-          minOne,
-          savedToast,
-          failedToast,
-          myInterests,
-          edit,
-          addInterests,
-          addInterestsSub,
-          loading,
-        ] = await Promise.all([
-          cachedTranslate("Edit Interests"),
-          cachedTranslate("selected"),
-          cachedTranslate("CATEGORIES"),
-          cachedTranslate("CUSTOM INTERESTS"),
-          cachedTranslate("e.g. Pool Cleaning..."),
-          cachedTranslate("Save Interests"),
-          cachedTranslate("Saving..."),
-          cachedTranslate("Already added!"),
-          cachedTranslate("is already in your list."),
-          cachedTranslate("Select at least 1 interest."),
-          cachedTranslate("Interests Updated! 🎉"),
-          cachedTranslate("Failed to save. Try again."),
-          cachedTranslate("My Interests"),
-          cachedTranslate("Edit"),
-          cachedTranslate("Add your interests"),
-          cachedTranslate("Tell us what services you love"),
-          cachedTranslate("Loading..."),
-        ]);
-        setModalTx({
-          title,
-          selectedSuffix,
-          categoriesLabel,
-          customLabel,
-          placeholder,
-          saveBtn,
-          savingBtn,
-          alreadyAdded,
-          alreadyInList,
-          minOne,
-          savedToast,
-          failedToast,
-          myInterests,
-          edit,
-          addInterests,
-          addInterestsSub,
-          loading,
-        });
-
-        // 2. Chip labels: English name → translated label
-        const chipEntries = await Promise.all(
-          taskOptions.map(
-            async (opt) =>
-              [opt.name, await cachedTranslate(opt.name)] as [string, string],
-          ),
-        );
-        setModalChipLabels(Object.fromEntries(chipEntries));
-      } catch (e) {
-        console.log("Modal/chip translation error:", e);
-      }
-    };
-    translateAll();
-  }, []);
 
   // ── Fetch interests ────────────────────────────────────────────────────────
   const fetchInterests = async () => {
@@ -436,12 +347,10 @@ function Profile({ navigation }: any) {
     if (!interests) return;
     const translatePills = async () => {
       try {
-        const cats = await Promise.all(
-          (interests.selectedCategories || []).map(async (original) => ({
-            original,
-            display: await cachedTranslate(original),
-          })),
-        );
+        const cats = (interests.selectedCategories || []).map((original) => ({
+          original,
+          display: getTaskTypeLabel(original),
+        }));
         const custom = await Promise.all(
           (interests.customInterests || []).map(async (original) => ({
             original,
@@ -463,7 +372,7 @@ function Profile({ navigation }: any) {
       }
     };
     translatePills();
-  }, [interests]);
+  }, [interests, i18n.language]);
 
   // ── Modal open/close ───────────────────────────────────────────────────────
   const openEditModal = () => {
@@ -502,7 +411,7 @@ function Profile({ navigation }: any) {
       Toast.show({
         type: "error",
         text1: modalTx.alreadyAdded,
-        text2: `"${trimmed}" ${modalTx.alreadyInList}`,
+        text2: t("interestSelection.alreadyAddedDesc", { interest: trimmed }),
       });
       return;
     }
@@ -586,27 +495,6 @@ function Profile({ navigation }: any) {
     fetchUserStats();
   }, []);
 
-  // ── General UI text translations ───────────────────────────────────────────
-  useEffect(() => {
-    const translateTexts = async () => {
-      try {
-        setTranslatedTasksText(await cachedTranslate("tasks completed"));
-        setTranslatedReadMore({
-          readMore: await cachedTranslate("Read more"),
-          readLess: await cachedTranslate("Read less"),
-        });
-        setTranslatedAddBio(await cachedTranslate("Add professional bio"));
-        if (userBio) setTranslatedBiography(await cachedTranslate(userBio));
-      } catch {
-        setTranslatedTasksText("tasks completed");
-        setTranslatedReadMore({ readMore: "Read more", readLess: "Read less" });
-        setTranslatedAddBio("Add professional bio");
-        setTranslatedBiography(userBio);
-      }
-    };
-    translateTexts();
-  }, [userBio]);
-
   useEffect(() => {
     const translateBio = async () => {
       if (userBio) {
@@ -620,7 +508,7 @@ function Profile({ navigation }: any) {
       }
     };
     translateBio();
-  }, [userBio]);
+  }, [userBio, i18n.language]);
 
   const navigationsList = [
     {
@@ -796,7 +684,7 @@ function Profile({ navigation }: any) {
                   style={[styles.tasksCountText, { color: theme.darkGrey }]}
                 >
                   {completedTasksCount}{" "}
-                  {translatedTasksText || "tasks completed"}
+                  {t("profile.tasksCompleted")}
                 </Text>
               </View>
             )}
@@ -823,8 +711,8 @@ function Profile({ navigation }: any) {
                       ]}
                     >
                       {isExpanded
-                        ? translatedReadMore.readLess || "Read less"
-                        : translatedReadMore.readMore || "Read more"}
+                        ? t("details.txt2")
+                        : t("details.txt3")}
                     </Text>
                   </TouchableOpacity>
                 )}
@@ -852,7 +740,7 @@ function Profile({ navigation }: any) {
                     },
                   ]}
                 >
-                  {translatedAddBio || "Add professional bio"}
+                  {t("profile.addBio")}
                 </Text>
               </TouchableOpacity>
             )}
@@ -1103,7 +991,7 @@ function Profile({ navigation }: any) {
                   <ModalChip
                     key={item.id}
                     item={item} // English obj → icon & color
-                    translatedLabel={modalChipLabels[item.name] || item.name} // translated label
+                    translatedLabel={getTaskTypeLabel(item.name)} // translated label
                     isSelected={modalSelected.has(item.name)} // English key for selection
                     onPress={() => toggleCategory(item.name)}
                     index={index}

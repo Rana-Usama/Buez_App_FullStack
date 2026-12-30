@@ -106,9 +106,6 @@ const Chat = ({ navigation, route }: any) => {
   // If the other participant deleted their account, the conversation history
   // stays visible but new messages can no longer be sent.
   const [otherUserDeleted, setOtherUserDeleted] = useState(false);
-  const [deletedNotice, setDeletedNotice] = useState(
-    "You can no longer reply to this conversation",
-  );
 
   useEffect(() => {
     if (!chatId || !currentUserId) return;
@@ -134,12 +131,6 @@ const Chat = ({ navigation, route }: any) => {
 
         if (deleted && !cancelled) {
           setOtherUserDeleted(true);
-          try {
-            const translated = await cachedTranslate(
-              "You can no longer reply to this conversation",
-            );
-            if (translated && !cancelled) setDeletedNotice(translated);
-          } catch {}
         }
       } catch (err) {
         console.log("deleted-account check error:", err);
@@ -597,7 +588,7 @@ const Chat = ({ navigation, route }: any) => {
                   <Text
                     style={[styles.deletedNoticeText, { color: theme.lightGrey }]}
                   >
-                    {deletedNotice}
+                    {t("chat.cannotReply")}
                   </Text>
                 </View>
               ) : (

@@ -13,6 +13,7 @@ import { getAuth } from "firebase/auth";
 import { FIREBASE_DB, FIREBASE_AUTH } from "../../firebaseConfig";
 import haversine from "haversine";
 import { WithId } from "../types/firestore.types";
+import i18n from "../translation/i18n";
 
 // services/ReviewService.js
 export const fetchMyReviewsFromFirebase = async () => {
@@ -90,7 +91,7 @@ export const fetchCompletedTasksFromFirebase = async () => {
           user: data.taskDetails?.user ||
             data.taskDetails?.requester || {
               userId: data.taskOwnerId || data.taskDetails?.userId,
-              userName: "Unknown User",
+              userName: i18n.t("messages.unknownUser"),
             },
           isBulkRequest:
             data.taskDetails?.numberOfWorkers > 1 ||
@@ -128,7 +129,7 @@ export const fetchCompletedTasksFromFirebase = async () => {
           user: data.user ||
             data.requester || {
               userId: data.userId,
-              userName: "Unknown User",
+              userName: i18n.t("messages.unknownUser"),
             },
           isBulkRequest: true,
           numberOfWorkers: data.numberOfWorkers || 1,
@@ -357,7 +358,7 @@ export const fetchUsersWithTaskStats = async (customLocation = null) => {
     userDocs.forEach((doc) => {
       const userData = doc.data();
       usersDataMap[userData.userId] = {
-        userName: userData.userName || "Unknown",
+        userName: userData.userName || i18n.t("messages.unknownUser"),
         email: userData.email || "",
         profileImage: userData.profileImage || null,
         isSubscribed: userData.isSubscribed || false,
@@ -438,7 +439,9 @@ export const fetchUsersWithTaskStats = async (customLocation = null) => {
         usersMap[helperUserId] = {
           userId: helperUserId,
           name:
-            usersDataMap[helperUserId]?.userName || taskUser.name || "Unknown",
+            usersDataMap[helperUserId]?.userName ||
+            taskUser.name ||
+            i18n.t("messages.unknownUser"),
           profileImage:
             usersDataMap[helperUserId]?.profileImage || taskUser.image || null,
           completedCount: 0,

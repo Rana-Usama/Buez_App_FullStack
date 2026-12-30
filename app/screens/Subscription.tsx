@@ -113,7 +113,9 @@ function Subscription({ navigation, route }) {
       (prices.monthly[userCurrency] * 12)) *
     100;
 
-  const highlightText = `Save ${Math.round(savingsPercentage)}%`;
+  const highlightText = t("subscriptionV2.saveLabel", {
+    percent: Math.round(savingsPercentage),
+  });
 
   const plans = [
     {

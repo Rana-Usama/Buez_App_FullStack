@@ -160,8 +160,8 @@ function Signup({ navigation }: any) {
       }
       Toast.show({
         type: "success",
-        text1: "Account Created!",
-        text2: "Please check your email to verify your account.",
+        text1: t("auth.accountCreatedTitle"),
+        text2: t("auth.accountCreatedDesc"),
       });
 
       // Navigate to verification screen, pass email for display

@@ -18,6 +18,12 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Task } from "../../types/home.types";
 import { getFormatedDate } from "../../services/Shared.service";
+import {
+  getDurationLabel as getTaskDurationLabel,
+  getSubTaskLabel,
+  getTaskTypeLabel,
+} from "../../utils/taskLabels";
+import { getDateLocale } from "../../utils/dateLocale";
 import { Icons } from "../../config/theme";
 import Colors from "../../config/Colors";
 import AvatarInitials from "./DefaultAvatars";
@@ -42,7 +48,7 @@ interface TaskCardProps {
   onImageScroll: (index: number, slideIndex: number) => void;
   getConvertedCompensation: (task: Task) => string | null;
   theme: any;
-  t: (key: string) => string;
+  t: (key: string, options?: Record<string, unknown>) => string;
 }
 
 const TaskCard: React.FC<TaskCardProps> = ({
@@ -103,7 +109,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
   const formatScheduledDateTime = () => {
     if (task.scheduledDateTime) {
       const date = new Date(task.scheduledDateTime);
-      return date.toLocaleString("en-US", {
+      return date.toLocaleString(getDateLocale(), {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -114,7 +120,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
       const date = new Date(task.selectedDate);
       const time = new Date(task.selectedTime);
       date.setHours(time.getHours(), time.getMinutes());
-      return date.toLocaleString("en-US", {
+      return date.toLocaleString(getDateLocale(), {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -126,27 +132,8 @@ const TaskCard: React.FC<TaskCardProps> = ({
   };
 
   // Format duration
-  const getDurationLabel = () => {
-    if (task.durationLabel) {
-      return task.durationLabel;
-    }
-    if (task.estimatedDuration) {
-      const durationOptions = [
-        { value: "less_than_1", label: "< 1 hour" },
-        { value: "1_2_hours", label: "1-2 hours" },
-        { value: "2_4_hours", label: "2-4 hours" },
-        { value: "4_6_hours", label: "4-6 hours" },
-        { value: "6_8_hours", label: "6-8 hours" },
-        { value: "full_day", label: "Full day" },
-        { value: "multiple_days", label: "Multiple days" },
-      ];
-      const duration = durationOptions.find(
-        (d) => d.value === task.estimatedDuration,
-      );
-      return duration?.label || "Duration not specified";
-    }
-    return "Duration not specified";
-  };
+  const getDurationLabel = () =>
+    getTaskDurationLabel(task) || t("taskCatalog.durations.not_specified");
 
   // Check if it's a bulk request
   const isBulkRequest =
@@ -162,13 +149,13 @@ const TaskCard: React.FC<TaskCardProps> = ({
   const getSlotStatus = () => {
     if (remainingSlots <= 0) {
       return {
-        text: t("offerDetail.full") || "Full",
+        text: t("offerDetail.full"),
         color: Colors.red,
         bgColor: Colors.red + "10",
       };
     }
     return {
-      text: `${remainingSlots} ${t("offerDetail.slotsAvailable") || "slots"}`,
+      text: t("offerDetail.slotsAvailable", { count: remainingSlots }),
       color: Colors.primary,
       bgColor: Colors.primary + "10",
     };
@@ -253,7 +240,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
           style={[styles.bulkBadgeText, styles.text]}
           numberOfLines={1}
         >
-          {task.taskType}
+          {getTaskTypeLabel(task.taskType)}
         </Text>
       </View>
 
@@ -440,7 +427,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
                   <Text
                     style={[styles.subTasksTitle, { color: theme.darkGrey }]}
                   >
-                    {"Sub-tasks"}:
+                    {t("common.subTasks")}:
                   </Text>
                 </View>
                 <View style={styles.subTasksList}>
@@ -473,7 +460,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
                         ]}
                         numberOfLines={1}
                       >
-                        {subTask.name}
+                        {getSubTaskLabel(subTask)}
                       </Text>
                     </View>
                   ))}
@@ -488,7 +475,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
                       <Text
                         style={[styles.subTaskText, { color: theme.darkGrey }]}
                       >
-                        +{selectedSubTasks.length - 3} more
+                        +{selectedSubTasks.length - 3} {t("common.more")}
                       </Text>
                     </TouchableOpacity>
                   )}

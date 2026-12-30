@@ -32,7 +32,6 @@ import messaging from "@react-native-firebase/messaging";
 import LanguageOnboardingModal, {
   useLanguageOnboarding,
 } from "./app/translation/OnBoardingSelection";
-import { initializeLanguage } from "./app/utils/cachedTranslations";
 import { useDeepLinking } from "./app/job-sharing/useDeepLinking";
 import { useReferralInvites } from "./app/hooks/useReferralInvites";
 import { navigate } from "./app/router/navigationRef";
@@ -187,13 +186,6 @@ export default function App() {
     });
 
     return unsubscribe;
-  }, []);
-
-  useEffect(() => {
-    const setupLanguage = async () => {
-      await initializeLanguage();
-    };
-    setupLanguage();
   }, []);
 
   if (!checked || !fontsLoaded) return null;

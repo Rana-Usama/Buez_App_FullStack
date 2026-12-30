@@ -4,9 +4,11 @@ import Feather from "@expo/vector-icons/Feather";
 import { RFPercentage } from "react-native-responsive-fontsize";
 import { useAppTheme } from "../contexts/themeContext";
 import Colors from "../config/Colors";
+import { useTranslation } from "react-i18next";
 
 const NetworkError: React.FC = () => {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   return (
     <View style={[styles.networkContainer, { backgroundColor: theme.white }]}>
       <StatusBar
@@ -16,7 +18,7 @@ const NetworkError: React.FC = () => {
       />
       <Feather name="wifi-off" size={RFPercentage(6)} color={theme.darkGrey} />
       <Text style={[styles.networkText, { color: theme.darkGrey }]}>
-        No Internet Connection
+        {t("common.noInternet")}
       </Text>
     </View>
   );

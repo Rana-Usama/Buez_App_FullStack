@@ -49,6 +49,7 @@ import { FIREBASE_DB } from "../../firebaseConfig";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../contexts/themeContext";
 import { cachedTranslate } from "../utils/cachedTranslations";
+import { getTaskTypeLabel, isOtherTaskType } from "../utils/taskLabels";
 import { Icons } from "../config/theme";
 import {
   resetUnreadCount,
@@ -101,7 +102,9 @@ const GroupChat = ({ navigation, route }: any) => {
   const [hasMore, setHasMore] = useState(true);
   const [groupMembers, setGroupMembers] = useState<any[]>([]);
   const [groupTitle, setGroupTitle] = useState(
-    customTaskTitle || taskType || t("taskApplicants.group"),
+    customTaskTitle ||
+      getTaskTypeLabel(taskType) ||
+      t("taskApplicants.group"),
   );
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(
@@ -118,9 +121,8 @@ const GroupChat = ({ navigation, route }: any) => {
   const senderMember = groupMembers.find((m) => m.userId === currentUserId);
 
   useEffect(() => {
-    const rawInitial = customTaskTitle || taskType || "";
-    if (!rawInitial) return;
-    cachedTranslate(rawInitial).then((translated) => {
+    if (!customTaskTitle) return;
+    cachedTranslate(customTaskTitle).then((translated) => {
       if (translated) setGroupTitle(translated);
     });
   }, []);
@@ -140,17 +142,14 @@ const GroupChat = ({ navigation, route }: any) => {
           token: m.token || "",
         }));
         setGroupMembers(members);
-        const rawTitle =
-          data.taskType === "Other"
-            ? data.customTaskTitle || ""
-            : data.taskType || "";
-
-        if (rawTitle) {
-          cachedTranslate(rawTitle).then((translated) => {
+        if (!isOtherTaskType(data.taskType)) {
+          setGroupTitle(
+            getTaskTypeLabel(data.taskType) || t("taskApplicants.group"),
+          );
+        } else {
+          cachedTranslate(data.customTaskTitle || "").then((translated) => {
             setGroupTitle(translated || t("taskApplicants.group"));
           });
-        } else {
-          setGroupTitle(t("taskApplicants.group"));
         }
       }
     });

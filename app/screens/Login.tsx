@@ -93,8 +93,8 @@ function Login({ navigation } : { navigation: any }) {
       if (!user.emailVerified) {
         Toast.show({
           type: "info",
-          text1: "Email Not Verified",
-          text2: "Please verify your email before logging in.",
+          text1: t("auth.emailNotVerifiedTitle"),
+          text2: t("auth.emailNotVerifiedDesc"),
         });
         navigation.navigate("EmailVerification", { email, password, deviceId });
         return null;
