@@ -34,8 +34,8 @@ defaultConfig {
     applicationId 'com.adamburg.buez'
     minSdkVersion rootProject.ext.minSdkVersion
     targetSdkVersion rootProject.ext.targetSdkVersion
-    versionCode 10
-    versionName "3.0.1"
+    versionCode 11
+    versionName "3.0.2"
 }
 
 signingConfigs {
